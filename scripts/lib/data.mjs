@@ -40,7 +40,7 @@ export function levels(layout) {
   return lv;
 }
 
-function checkCite(where, cite, quote, errors) {
+export function checkCite(where, cite, quote, errors) {
   if (!cite || typeof cite !== "object") { errors.push(`${where}: cite がない`); return; }
   if (cite.rfc != null) {
     if (!Number.isInteger(cite.rfc)) errors.push(`${where}: cite.rfc は整数`);

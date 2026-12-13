@@ -5,22 +5,29 @@ import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { loadNodes, loadLayout, validate, citeKey, ROOT, FACT_EDGES } from "./lib/data.mjs";
 import { fetchRfcText, locate } from "./lib/rfc.mjs";
+import { loadScenarios, validateScenarios, scenarioCiteItems } from "./lib/scenarios.mjs";
 
 const only = new Set(process.argv.slice(2));
 const nodes = await loadNodes();
 const layout = await loadLayout();
 
-const errors = validate(nodes, layout);
-const shown = (id) => only.size === 0 || only.has(id);
+const scenarios = await loadScenarios();
+const errors = [...validate(nodes, layout), ...validateScenarios(scenarios, nodes)];
+const shown = (id) => only.size === 0 || only.has(id) || only.has(id.replace(/^scenario:/, ""));
 for (const e of errors) if (only.size === 0 || [...only].some((id) => e.includes(`/${id}.json`) || e.includes(` ${id}`))) console.log("形式  ✗ " + e);
 
 const results = {};
 let ok = 0, ng = 0, ieee = 0;
-for (const n of nodes) {
-  const items = [
+// ノードとシナリオの引用を同じ流れで照合する。シナリオの照合キーは "scenario:<id>"
+const sources = [
+  ...nodes.map((n) => ({ id: n.id, items: [
     ...(n.facts || []).map((f, i) => ({ where: `facts[${i}]`, cite: f.cite, quote: f.quote })),
     ...(n.edges || []).filter((e) => FACT_EDGES.includes(e.type)).map((e, i) => ({ where: `edges(${e.type}→${e.to})`, cite: e.cite, quote: e.quote })),
-  ];
+  ] })),
+  ...scenarios.map((s) => ({ id: `scenario:${s.id}`, items: scenarioCiteItems(s) })),
+];
+for (const n of sources) {
+  const items = n.items;
   for (const it of items) {
     if (!it.cite) continue;
     const key = citeKey(n.id, it.cite, it.quote);

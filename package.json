@@ -7,7 +7,10 @@
     "verify": "node scripts/verify.mjs",
     "relations": "node scripts/relations.mjs",
     "build": "node scripts/build.mjs",
-    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "test": "node --test scripts/test/*.test.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

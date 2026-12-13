@@ -3,12 +3,14 @@ import { readFile, writeFile, mkdir, rm, cp } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { loadNodes, loadLayout, validate, citeKey, levels, ROOT, FACT_EDGES } from "./lib/data.mjs";
+import { loadScenarios, validateScenarios } from "./lib/scenarios.mjs";
 
 const DIST = path.join(ROOT, "dist");
 const nodes = await loadNodes();
 const layout = await loadLayout();
 
-const errors = validate(nodes, layout);
+const scenarios = await loadScenarios();
+const errors = [...validate(nodes, layout), ...validateScenarios(scenarios, nodes)];
 if (errors.length) {
   console.error(errors.map((e) => "✗ " + e).join("\n"));
   console.error(`\n形式エラー ${errors.length} 件。ビルドを中止した。`);
@@ -36,8 +38,35 @@ const outNodes = nodes.map((n) => {
   return { ...n, facts, edges };
 });
 
+// シナリオの事実と「仕様で決まる値」にも照合状態を付ける
+const outScenarios = scenarios.map((sc) => {
+  const key = `scenario:${sc.id}`;
+  return {
+    ...sc,
+    steps: sc.steps.map((st) => {
+      const facts = (st.facts || []).map((f) => {
+        const status = statusOf(key, f.cite, f.quote);
+        factCount++; if (status === "verified") verifiedCount++;
+        return { ...f, status };
+      });
+      const packet = st.packet && {
+        ...st.packet,
+        layers: st.packet.layers.map((l) => ({
+          ...l,
+          fields: l.fields.map((f) => (f.kind === "spec" ? { ...f, status: statusOf(key, f.cite, f.quote) } : f)),
+        })),
+      };
+      return { ...st, facts, packet };
+    }),
+  };
+});
+
 // 公開物に「未照合の RFC 引用」が残っていないことを保証する（IEEE は別扱い）
 const unverified = [];
+for (const sc of outScenarios) sc.steps.forEach((st, i) => {
+  st.facts.forEach((f, j) => f.status === "unverified" && unverified.push(`scenario ${sc.id} steps[${i}].facts[${j}]`));
+  (st.packet?.layers || []).forEach((l) => l.fields.forEach((f) => f.status === "unverified" && unverified.push(`scenario ${sc.id} steps[${i}] ${l.node}.${f.name}`)));
+});
 for (const n of outNodes) {
   n.facts.forEach((f, i) => f.status === "unverified" && unverified.push(`${n.id} facts[${i}]`));
   n.edges.forEach((e) => e.status === "unverified" && unverified.push(`${n.id} edge ${e.type}→${e.to}`));
@@ -70,6 +99,7 @@ const data = {
   layout,
   placement: Object.fromEntries([...lv].map(([id, p]) => [id, p])),
   nodes: outNodes,
+  scenarios: outScenarios,
   replaces,
   rfc: rfcIndex,
   stats: { nodes: nodes.length, facts: factCount, verified: verifiedCount },
@@ -80,4 +110,4 @@ await mkdir(DIST, { recursive: true });
 await cp(path.join(ROOT, "site"), DIST, { recursive: true });
 await writeFile(path.join(DIST, "data.js"), "window.ATLAS = " + JSON.stringify(data) + ";\n");
 await writeFile(path.join(DIST, ".nojekyll"), "");
-console.log(`dist/ を作成: ${nodes.length} ノード、事実 ${factCount} 件（照合済み ${verifiedCount} 件）、置き換えの線 ${replaces.length} 本`);
+console.log(`dist/ を作成: ${nodes.length} ノード、シナリオ ${scenarios.length} 本、事実 ${factCount} 件（照合済み ${verifiedCount} 件）、置き換えの線 ${replaces.length} 本`);

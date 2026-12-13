@@ -22,6 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --test scripts/test/*.test.mjs
       # 形式・置き場所のルール・照合結果をすべて満たさないとビルドは失敗する
       - run: node scripts/build.mjs
       - uses: actions/configure-pages@v5
