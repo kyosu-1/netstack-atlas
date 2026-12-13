@@ -17,7 +17,8 @@
     ],
     "app": [
       ["bgp", "ssh", "http11", "http2", "dot", "dns", "dnssec", "dhcp", "ntp", "http3", "ndp", null],
-      [null, null, null, "httpsem", "doh", null, null, null, null, null, null, null]
+      [null, null, null, "httpsem", null, null, null, null, null, null, null, null],
+      [null, null, null, null, "doh", null, null, null, null, null, null, null]
     ]
   }
 }

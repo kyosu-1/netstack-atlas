@@ -5,48 +5,76 @@
   "kind": "protocol",
   "role": "base",
   "band": "app",
-  "specs": [{ "rfc": 2131 }],
+  "specs": [
+    {
+      "rfc": 2131
+    }
+  ],
   "summary": "ネットワークにつないだ端末に、IP アドレスなどの設定をサーバーから期限付きで貸し出すプロトコル（IPv4 用）。",
   "placementNote": null,
   "facts": [
     {
       "text": "インターネット上のホストに設定パラメータを提供する。",
-      "cite": { "rfc": 2131, "section": "1" },
+      "cite": {
+        "rfc": 2131,
+        "section": "1"
+      },
       "quote": "provides configuration parameters to Internet hosts"
     },
     {
       "text": "クライアントから見ると、DHCP は BOOTP の仕組みを拡張したものである。",
-      "cite": { "rfc": 2131, "section": "2" },
+      "cite": {
+        "rfc": 2131,
+        "section": "2"
+      },
       "quote": "From the client's point of view, DHCP is an extension of the BOOTP mechanism"
     },
     {
       "text": "アドレスがクライアントに割り当てられている期間を「リース」と呼ぶ。クライアントはリースを延長したり、不要になれば返却したりできる。",
-      "cite": { "rfc": 2131, "section": "2.2" },
+      "cite": {
+        "rfc": 2131,
+        "section": "2.2"
+      },
       "quote": "the period over which a network address is allocated to a client is referred to as a \"lease\""
     },
     {
       "text": "① DISCOVER：クライアントは自分のつながる物理サブネットに DHCPDISCOVER をブロードキャストする。",
-      "cite": { "rfc": 2131, "section": "3.1" },
+      "cite": {
+        "rfc": 2131,
+        "section": "3.1"
+      },
       "quote": "The client broadcasts a DHCPDISCOVER message on its local physical subnet"
     },
     {
       "text": "② OFFER：各サーバーは、使えるアドレスを含む DHCPOFFER で応えることができる。",
-      "cite": { "rfc": 2131, "section": "3.1" },
+      "cite": {
+        "rfc": 2131,
+        "section": "3.1"
+      },
       "quote": "Each server may respond with a DHCPOFFER message"
     },
     {
       "text": "③ REQUEST：クライアントは 1 台のサーバーを選び、どのサーバーを選んだかを示す DHCPREQUEST をブロードキャストする。",
-      "cite": { "rfc": 2131, "section": "3.1" },
+      "cite": {
+        "rfc": 2131,
+        "section": "3.1"
+      },
       "quote": "The client broadcasts a DHCPREQUEST message that MUST include the 'server identifier' option to indicate which server it has selected"
     },
     {
       "text": "④ ACK：選ばれたサーバーは割り当て（binding）を確定して保存し、設定パラメータを載せた DHCPACK を返す。",
-      "cite": { "rfc": 2131, "section": "3.1" },
+      "cite": {
+        "rfc": 2131,
+        "section": "3.1"
+      },
       "quote": "commits the binding for the client to persistent storage and responds with a DHCPACK message"
     },
     {
       "text": "リレーエージェントは、DHCP クライアントとサーバーの間でメッセージを中継するホストまたはルーター。これによりサーバーが別のサブネットにあってもよい。",
-      "cite": { "rfc": 2131, "section": "1.5" },
+      "cite": {
+        "rfc": 2131,
+        "section": "1.5"
+      },
       "quote": "passes DHCP messages between DHCP clients and DHCP servers"
     }
   ],
@@ -55,7 +83,10 @@
       "type": "ridesOn",
       "to": "udp",
       "text": "DHCP は UDP で運ばれる。クライアント→サーバーは「DHCP server」ポート 67、サーバー→クライアントは「DHCP client」ポート 68 宛て。",
-      "cite": { "rfc": 2131, "section": "4.1" },
+      "cite": {
+        "rfc": 2131,
+        "section": "4.1"
+      },
       "quote": "DHCP uses UDP as its transport protocol"
     },
     {
@@ -65,7 +96,7 @@
     }
   ],
   "memo": [
-    "4 往復は頭文字で DORA（Discover → Offer → Request → Ack）と覚えるのが定番。",
+    "4 つのメッセージ（2 往復）は頭文字で DORA（Discover → Offer → Request → Ack）と覚えるのが定番。",
     "まだ IP アドレスを持たない端末が話し始めるので、最初はブロードキャストに頼る。サブネットを越えられない問題をリレーエージェントが埋める、という流れで理解すると構成が見える。",
     "ポート 67/68 は BOOTP から引き継いだ番号。IPv6 では別プロトコルの DHCPv6（RFC 8415）や、NDP のルーター広告を使ったアドレス自動設定がある。"
   ]

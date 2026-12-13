@@ -70,7 +70,7 @@
       "quote": "this is from the set of type fields ether_typ$<protocol>"
     },
     {
-      "text": "ARP には認証がなく、悪意のあるホストが偽の ARP パケットを送って他のホストの動作を妨げられる。",
+      "text": "ARP には既知の脆弱性があり、悪意のあるホストが偽の ARP パケットを送って他のホストの正しい動作を妨げられる。",
       "cite": {
         "rfc": 5227,
         "section": "5"

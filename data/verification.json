@@ -677,6 +677,9 @@
   "ssh|{\"rfc\":4251,\"section\":\"4.1\"}|it becomes vulnerable to active man-in-the-middle attacks": {
     "status": "verified"
   },
+  "ssh|{\"rfc\":4251,\"section\":\"4.1\"}|Implementations SHOULD NOT normally allow such connections by default": {
+    "status": "verified"
+  },
   "ssh|{\"rfc\":4253,\"section\":\"1\"}|The key exchange method, public key algorithm, symmetric encryption algorithm, message authentication algorithm, and hash algorithm are all negotiated": {
     "status": "verified"
   },

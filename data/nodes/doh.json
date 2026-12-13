@@ -5,64 +5,108 @@
   "kind": "protocol",
   "role": "naming",
   "band": "app",
-  "specs": [{ "rfc": 8484 }],
+  "specs": [
+    {
+      "rfc": 8484
+    }
+  ],
   "summary": "DNS の問い合わせと応答を、HTTPS のリクエストと応答に入れてやり取りする方式。",
   "placementNote": "名前解決の仕組みだが、DNS メッセージは HTTP（HTTP/2 以上を推奨）のメッセージとして運ばれる。そのため UDP や TCP に直接乗る DNS とは違い、HTTP の上の行に置く。",
   "facts": [
     {
       "text": "DNS の問い合わせと応答の 1 組が、HTTP のやり取り 1 回に対応づけられる。",
-      "cite": { "rfc": 8484, "section": "1" },
+      "cite": {
+        "rfc": 8484,
+        "section": "1"
+      },
       "quote": "Each DNS query-response pair is mapped into an HTTP exchange."
     },
     {
       "text": "主な用途の一つは、経路上の機器が DNS の動作に干渉するのを防ぐこと。",
-      "cite": { "rfc": 8484, "section": "1" },
+      "cite": {
+        "rfc": 8484,
+        "section": "1"
+      },
       "quote": "preventing on-path devices from interfering with DNS operations"
     },
     {
       "text": "DoH クライアントは、1 つの DNS 問い合わせを HTTP の GET か POST のリクエストに入れる。",
-      "cite": { "rfc": 8484, "section": "4.1" },
+      "cite": {
+        "rfc": 8484,
+        "section": "4.1"
+      },
       "quote": "encodes a single DNS query into an HTTP request using either the HTTP GET or POST method"
     },
     {
       "text": "GET の場合、DNS の問い合わせは base64url で符号化され、URI テンプレートの変数 dns に入る。",
-      "cite": { "rfc": 8484, "section": "4.1" },
+      "cite": {
+        "rfc": 8484,
+        "section": "4.1"
+      },
       "quote": "the single variable \"dns\" is defined as the content of the DNS request (as described in Section 6), encoded with base64url"
     },
     {
       "text": "メディアタイプ application/dns-message の中身は、DNS のワイヤ形式のメッセージ 1 つである。",
-      "cite": { "rfc": 8484, "section": "6" },
+      "cite": {
+        "rfc": 8484,
+        "section": "6"
+      },
       "quote": "The data payload for the \"application/dns-message\" media type is a single message of the DNS on-the-wire format"
     },
     {
       "text": "https の URI スキームで使わなければならない。",
-      "cite": { "rfc": 8484, "section": "5" },
+      "cite": {
+        "rfc": 8484,
+        "section": "5"
+      },
       "quote": "This protocol MUST be used with the https URI scheme [RFC7230]."
     },
     {
       "text": "有効な DNS 応答であれば、DNS の応答コードが失敗（NXDOMAIN など）でも、HTTP としては 2xx の成功応答で返す。",
-      "cite": { "rfc": 8484, "section": "4.2.1" },
+      "cite": {
+        "rfc": 8484,
+        "section": "4.2.1"
+      },
       "quote": "is used for any valid DNS response, regardless of the DNS response code"
     },
     {
       "text": "HTTP キャッシュの鮮度の有効期間は、DNS 応答の Answer セクションの最小 TTL 以下でなければならない。",
-      "cite": { "rfc": 8484, "section": "5.1" },
+      "cite": {
+        "rfc": 8484,
+        "section": "5.1"
+      },
       "quote": "MUST be less than or equal to the smallest TTL in the Answer section of the DNS response"
     }
   ],
   "edges": [
     {
       "type": "ridesOn",
+      "to": "httpsem",
+      "text": "DNS の問い合わせと応答の 1 組が、HTTP の 1 回のやり取り（リクエストとレスポンス）に対応づけられる。HTTP のバージョンには依存しない。",
+      "cite": {
+        "rfc": 8484,
+        "section": "1"
+      },
+      "quote": "Each DNS query-response pair is mapped into an HTTP exchange."
+    },
+    {
+      "type": "ridesOn",
       "to": "http2",
-      "text": "DoH で使う HTTP は、HTTP/2 が推奨される最低のバージョン。",
-      "cite": { "rfc": 8484, "section": "5.2" },
+      "text": "バージョンとしては、HTTP/2 が DoH で使う推奨の最低バージョン。",
+      "cite": {
+        "rfc": 8484,
+        "section": "5.2"
+      },
       "quote": "HTTP/2 [RFC7540] is the minimum RECOMMENDED version of HTTP for use with DoH."
     },
     {
       "type": "uses",
       "to": "dns",
       "text": "DoH は、DNS の問い合わせを送り DNS の応答を受け取るための方式で、運ぶ中身は DNS のメッセージそのもの。",
-      "cite": { "rfc": 8484, "section": "1" },
+      "cite": {
+        "rfc": 8484,
+        "section": "1"
+      },
       "quote": "for sending DNS [RFC1035] queries and getting DNS responses over HTTP [RFC7540]"
     },
     {

@@ -5,48 +5,87 @@
   "kind": "protocol",
   "role": "security",
   "band": "app",
-  "specs": [{ "rfc": 4251 }, { "rfc": 4253 }],
+  "specs": [
+    {
+      "rfc": 4251
+    },
+    {
+      "rfc": 4253
+    }
+  ],
   "summary": "安全でないネットワーク越しに、暗号化された通信路を作ってリモートログインなどを行うプロトコル。トランスポート層・ユーザー認証・コネクションの三層で組み立てる。",
   "placementNote": null,
   "facts": [
     {
       "text": "安全でないネットワーク越しに、安全なリモートログインやその他のサービスを提供するプロトコルである。",
-      "cite": { "rfc": 4251, "section": "1" },
+      "cite": {
+        "rfc": 4251,
+        "section": "1"
+      },
       "quote": "a protocol for secure remote login and other secure network services over an insecure network"
     },
     {
       "text": "構成要素 1：トランスポート層プロトコルが、サーバー認証・機密性・完全性を提供する。",
-      "cite": { "rfc": 4251, "section": "1" },
+      "cite": {
+        "rfc": 4251,
+        "section": "1"
+      },
       "quote": "The Transport Layer Protocol [SSH-TRANS] provides server authentication, confidentiality, and integrity"
     },
     {
       "text": "構成要素 2：ユーザー認証プロトコルが、クライアント側のユーザーをサーバーに対して認証する。トランスポート層の上で動く。",
-      "cite": { "rfc": 4251, "section": "1" },
+      "cite": {
+        "rfc": 4251,
+        "section": "1"
+      },
       "quote": "The User Authentication Protocol [SSH-USERAUTH] authenticates the client-side user to the server"
     },
     {
       "text": "構成要素 3：コネクションプロトコルが、暗号化されたトンネルを複数の論理的なチャネルに多重化する。ユーザー認証プロトコルの上で動く。",
-      "cite": { "rfc": 4251, "section": "1" },
+      "cite": {
+        "rfc": 4251,
+        "section": "1"
+      },
       "quote": "multiplexes the encrypted tunnel into several logical channels"
     },
     {
       "text": "サーバーのホスト鍵は、鍵交換の際に「クライアントが本当に正しいサーバーと話しているか」を確かめるために使う。",
-      "cite": { "rfc": 4251, "section": "4.1" },
+      "cite": {
+        "rfc": 4251,
+        "section": "4.1"
+      },
       "quote": "used during key exchange to verify that the client is really talking to the correct server"
     },
     {
       "text": "初回接続時にホスト鍵を確かめない選択肢もある。その場合も受動的な盗聴には守られるが、能動的な中間者攻撃には弱くなる。",
-      "cite": { "rfc": 4251, "section": "4.1" },
+      "cite": {
+        "rfc": 4251,
+        "section": "4.1"
+      },
       "quote": "it becomes vulnerable to active man-in-the-middle attacks"
     },
     {
+      "text": "ただし実装は、初回接続時にホスト鍵を確かめない接続を既定で許すべきではない（SHOULD NOT）。",
+      "cite": {
+        "rfc": 4251,
+        "section": "4.1"
+      },
+      "quote": "Implementations SHOULD NOT normally allow such connections by default"
+    },
+    {
       "text": "鍵交換方式・公開鍵アルゴリズム・共通鍵暗号・メッセージ認証・ハッシュのアルゴリズムは、すべて接続時に交渉で決める。",
-      "cite": { "rfc": 4253, "section": "1" },
+      "cite": {
+        "rfc": 4253,
+        "section": "1"
+      },
       "quote": "The key exchange method, public key algorithm, symmetric encryption algorithm, message authentication algorithm, and hash algorithm are all negotiated"
     },
     {
       "text": "TCP/IP 上で使う場合、サーバーは通常 22 番ポートで接続を待ち受ける。",
-      "cite": { "rfc": 4253, "section": "4.1" },
+      "cite": {
+        "rfc": 4253,
+        "section": "4.1"
+      },
       "quote": "the server normally listens for connections on port 22"
     }
   ],
@@ -55,7 +94,10 @@
       "type": "ridesOn",
       "to": "tcp",
       "text": "SSH のトランスポート層は、通常 TCP/IP の接続の上で動く（仕様上は他の信頼できるバイトストリームでもよい）。",
-      "cite": { "rfc": 4251, "section": "1" },
+      "cite": {
+        "rfc": 4251,
+        "section": "1"
+      },
       "quote": "The transport layer will typically be run over a TCP/IP connection"
     },
     {

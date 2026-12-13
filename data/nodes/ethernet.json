@@ -40,7 +40,7 @@
       "quote": "If it is a one, the address is groupcast (multicast or broadcast)."
     },
     {
-      "text": "宛先・送信元の MAC アドレスの直後に EtherType が置かれ、フレームの中身のプロトコル（IPv4 や IPv6 など）を示す。",
+      "text": "最も単純な場合、宛先・送信元の MAC アドレスの直後に EtherType が置かれ、フレームの中身のプロトコル（IPv4 や IPv6 など）を示す。",
       "cite": {
         "rfc": 9542,
         "section": "3"
