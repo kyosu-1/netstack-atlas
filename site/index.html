@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>netstack-atlas — 「何の上に乗るか」で積んだネットワークの地図</title>
+  <meta name="description" content="ネットワークのプロトコルを、何の上に乗って運ばれるかで層に積んだ学習用の地図。事実はすべて RFC の節番号つきで、原文と機械的に照合しています。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='22' width='24' height='6' fill='%236B7785'/%3E%3Crect x='4' y='14' width='24' height='6' fill='%232B63B8'/%3E%3Crect x='4' y='6' width='24' height='6' fill='%23E07B1F'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>netstack-atlas</h1>
+      <p class="lede">ネットワークのプロトコルを、<strong>何の上に乗って運ばれるか</strong>で積んだ地図</p>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <span class="visually-hidden">プロトコルを探す</span>
+        <input id="search" type="search" placeholder="探す：TCP、9293、名前解決…" autocomplete="off">
+      </label>
+      <label class="toggle"><input id="toggle-readfirst" type="checkbox"> 先に読むと良い順を重ねる</label>
+      <button id="open-about" class="link-button" type="button">このサイトについて</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-wrap" aria-label="プロトコルの地図">
+      <div id="map" class="map"></div>
+      <div class="legend" aria-label="凡例">
+        <div class="legend-group" id="role-legend"></div>
+        <div class="legend-group lines">
+          <span class="line-sample rides"></span>上に乗る
+          <span class="line-sample uses"></span>内部で使う・拡張する
+          <span class="line-sample readfirst"></span>先に読むと良い（解釈）
+        </div>
+      </div>
+    </section>
+
+    <aside id="panel" class="panel" aria-live="polite"></aside>
+  </main>
+
+  <dialog id="about" class="about">
+    <form method="dialog"><button class="close" aria-label="閉じる">閉じる</button></form>
+    <h2>このサイトについて</h2>
+    <p>ネットワークのプロトコルを体系として理解するための、個人の学習用の地図です。</p>
+
+    <h3>置き場所のルール</h3>
+    <p>縦の位置は「そのプロトコルのメッセージが、何の中身として運ばれるか」で決めています。各プロトコルは、自分を運ぶものより必ず上の段に置かれます。段の名前（リンク・IP・トランスポートなど）は慣習的な呼び方ですが、慣習と運ばれ方がずれるときは運ばれ方を優先し、「なぜここ？」に理由を書いています。たとえば BGP は経路制御の技術ですが、TCP の上で動くのでアプリの段にあります。</p>
+    <p>色は役割を表します。色はツイストペアケーブル（T568B）の撚り線の色から取りました。</p>
+
+    <h3>事実と解釈</h3>
+    <p>詳細欄の「事実」には、すべて RFC の節番号つきの出典があります。各事実には原文の短い引用が添えてあり、ビルドのたびにスクリプトが「その節の本文に引用が一字一句含まれるか」を確かめています。確かめられたものだけに「原文と照合済み」の印が付きます。IEEE の規格（Ethernet・VLAN・Wi-Fi）は本文を照合できないため「未照合」と表示しています。</p>
+    <p>点線で囲んだ「メモ」と「先に読むと良い順」は解釈です。事実と同じ扱いはしていません。</p>
+    <p>「置き換えた・更新した」の関係は手で書かず、RFC Editor の公式索引から自動で生成しています。</p>
+
+    <h3>引用と権利</h3>
+    <p>RFC からの引用は IETF Trust Legal Provisions に基づき、改変せず RFC 番号を明記して掲載しています。要約・地図・メモはこのサイト独自のものです。誤りを見つけたら GitHub の Issue で教えてください。</p>
+    <p><a href="https://github.com/kyosu-1/netstack-atlas">ソースコードとデータ（GitHub）</a></p>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "netstack-atlas",
+  "private": true,
+  "type": "module",
+  "description": "ネットワークのプロトコルを『何の上に乗るか』の層で並べた学習用の地図",
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "relations": "node scripts/relations.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

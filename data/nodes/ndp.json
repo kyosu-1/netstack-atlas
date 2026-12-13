@@ -1,0 +1,72 @@
+{
+  "id": "ndp",
+  "name": "NDP",
+  "fullName": "Neighbor Discovery for IPv6",
+  "kind": "protocol",
+  "role": "base",
+  "band": "app",
+  "specs": [{ "rfc": 4861 }],
+  "summary": "IPv6 で同じリンク上の相手（隣接ノード・ルーター）を見つけ、リンク層アドレスを調べる仕組み。IPv4 の ARP などの役割をまとめて引き受ける。",
+  "placementNote": "慣習的には IPv6（L3）の補助プロトコルで、ARP の代わりとして IP 段に並べられることが多い。しかし NDP のメッセージは ICMPv6 のメッセージとして運ばれるので、運ばれ方を優先して ICMPv6 より上（アプリ段）に置く。",
+  "facts": [
+    {
+      "text": "ノードは NDP を使って、どの隣接ノードに到達でき、どれに到達できないかを能動的に追跡する（到達不能の検出）。",
+      "cite": { "rfc": 4861, "section": "1" },
+      "quote": "actively keep track of which neighbors are reachable and which are not"
+    },
+    {
+      "text": "NDP は 5 種類の ICMP パケットを定める：ルーター要請（RS）と広告（RA）、近隣要請（NS）と広告（NA）、リダイレクト。",
+      "cite": { "rfc": 4861, "section": "3" },
+      "quote": "Neighbor Discovery defines five different ICMP packet types"
+    },
+    {
+      "text": "ルーター広告（RA）：ルーターは、リンクやインターネットに関するパラメータとともに自分の存在を広告する。",
+      "cite": { "rfc": 4861, "section": "3" },
+      "quote": "Routers advertise their presence together with various link and Internet parameters"
+    },
+    {
+      "text": "近隣要請（NS）：隣接ノードのリンク層アドレスを調べるため（アドレス解決）や、まだ到達できるかを確かめるために送る。重複アドレス検出にも使う。",
+      "cite": { "rfc": 4861, "section": "3" },
+      "quote": "Sent by a node to determine the link-layer address of a neighbor"
+    },
+    {
+      "text": "リダイレクト：ルーターがホストに、ある宛先へのより良い最初の中継先を知らせる。",
+      "cite": { "rfc": 4861, "section": "3" },
+      "quote": "Used by routers to inform hosts of a better first hop for a destination"
+    },
+    {
+      "text": "IPv4 の ARP、ICMP ルーター発見、ICMP リダイレクトを組み合わせたものに相当する。",
+      "cite": { "rfc": 4861, "section": "3.1" },
+      "quote": "corresponds to a combination of the IPv4 protocols Address Resolution Protocol [ARP], ICMP Router Discovery [RDISC], and ICMP Redirect"
+    },
+    {
+      "text": "Hop Limit を 255 にして送ることで、リンクの外から送られた ND メッセージを受け付けずに済む。",
+      "cite": { "rfc": 4861, "section": "3.1" },
+      "quote": "By setting the Hop Limit to 255, Neighbor Discovery is immune to off-link senders"
+    },
+    {
+      "text": "アドレス解決を ICMP の層に置いたことで、ARP よりリンクの種類に依存しにくくなっている。",
+      "cite": { "rfc": 4861, "section": "3.1" },
+      "quote": "Placing address resolution at the ICMP layer makes the protocol more media-independent than ARP"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "icmpv6",
+      "text": "NDP の 5 種のメッセージは ICMPv6 のメッセージ型（133〜137）として割り当てられている。つまり ICMPv6 に運ばれる。",
+      "cite": { "rfc": 4861, "section": "13" },
+      "quote": "continues to use the following ICMPv6 message types"
+    },
+    {
+      "type": "readFirst",
+      "to": "arp",
+      "text": "IPv4 で同じ役目を担う ARP を先に知っておくと、NDP が何を置き換え、何を改善したかが分かりやすい。"
+    }
+  ],
+  "memo": [
+    "ARP は Ethernet に直接乗るが、NDP は ICMPv6 → IPv6 に乗る。「同じ役割でも運ばれ方が違う」ので地図上の高さが大きく違う、という好例。",
+    "受信側は Hop Limit が 255 でないメッセージを捨てる（§6.1 などの検証規則）。ルーターを一つでも越えると 255 から減るので、「同じリンクから来た」ことの確認になる。",
+    "IPv6 のアドレス自動設定（SLAAC, RFC 4862）は RA で配られるプレフィックスを使う。NDP を先に読むとつながりが見える。"
+  ]
+}

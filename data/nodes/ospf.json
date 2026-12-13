@@ -1,0 +1,104 @@
+{
+  "id": "ospf",
+  "name": "OSPFv2",
+  "fullName": "Open Shortest Path First Version 2",
+  "kind": "protocol",
+  "role": "routing",
+  "band": "transport",
+  "specs": [
+    {
+      "rfc": 2328
+    }
+  ],
+  "summary": "1 つの組織のネットワーク（AS）の中で、ルーターどうしがリンクの状態を共有し、各自が最短経路を計算する経路制御プロトコル（IPv4 用）。",
+  "placementNote": "経路制御の技術なので慣習的には「L3 の話」とされるが、OSPF のパケットは IP（プロトコル番号 89）に直接入れて運ばれる。運ばれ方を優先してトランスポートの高さに置く。",
+  "facts": [
+    {
+      "text": "IGP（内部ゲートウェイプロトコル）に分類され、1 つの AS に属するルーターの間で経路情報を配る。",
+      "cite": {
+        "rfc": 2328,
+        "section": "1"
+      },
+      "quote": "distributes routing information between routers belonging to a single Autonomous System"
+    },
+    {
+      "text": "リンクステート（SPF）方式にもとづく。",
+      "cite": {
+        "rfc": 2328,
+        "section": "1"
+      },
+      "quote": "The OSPF protocol is based on link-state or SPF technology"
+    },
+    {
+      "text": "ルーターは Hello プロトコルを使って隣接するルーター（ネイバー）を見つける。",
+      "cite": {
+        "rfc": 2328,
+        "section": "4"
+      },
+      "quote": "A router then uses the OSPF's Hello Protocol to acquire neighbors"
+    },
+    {
+      "text": "リンクの状態（LSA）はエリア全体に洪水的に配られ（フラッディング）、エリア内の全ルーターがまったく同じリンクステートデータベースを持つ。",
+      "cite": {
+        "rfc": 2328,
+        "section": "4"
+      },
+      "quote": "ensuring that all routers in an area have exactly the same link-state database"
+    },
+    {
+      "text": "各ルーターはこのデータベースから、自分を根とする最短経路木を計算する。",
+      "cite": {
+        "rfc": 2328,
+        "section": "4"
+      },
+      "quote": "From this database each router calculates a shortest-path tree, with itself as root"
+    },
+    {
+      "text": "基本の経路計算アルゴリズムは、エリアごとに別々に動く。",
+      "cite": {
+        "rfc": 2328,
+        "section": "4"
+      },
+      "quote": "A separate copy of OSPF's basic routing algorithm runs in each area"
+    },
+    {
+      "text": "IP のネットワーク層の上で直接動く。IP プロトコル番号は 89。",
+      "cite": {
+        "rfc": 2328,
+        "section": "A.1"
+      },
+      "quote": "OSPF is IP protocol number 89"
+    },
+    {
+      "text": "一部のメッセージはマルチキャストで送り、全 OSPF ルーター宛てのアドレス AllSPFRouters は 224.0.0.5。",
+      "cite": {
+        "rfc": 2328,
+        "section": "A.1"
+      },
+      "quote": "This multicast address has been assigned the value 224.0.0.5"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "ipv4",
+      "text": "OSPF のパケットは TCP や UDP を挟まず、IP に直接入れて運ばれる。",
+      "cite": {
+        "rfc": 2328,
+        "section": "A.1"
+      },
+      "quote": "OSPF runs directly over the Internet Protocol's network layer"
+    },
+    {
+      "type": "readFirst",
+      "to": "ipv4",
+      "text": "IP アドレスとサブネット（マスク）の考え方を先に押さえておくと、OSPF が何を配っているのか読みやすい。"
+    }
+  ],
+  "memo": [
+    "同じ経路制御でも、BGP は TCP 179 番の上に乗るのでアプリ段、OSPF は IP に直接乗るのでトランスポートの高さ。「役割」と「運ばれ方」は別物、を見比べられる組。",
+    "BGP が AS と AS の間（外側）、OSPF が AS の中（内側）を受け持つ、という役割分担もセットで覚えるとよい。",
+    "TCP を使わないので、確実に届けるための仕組み（確認応答・再送）を OSPF 自身が持っている。RFC 2328 §4 の「フラッディングは信頼性がある」という記述はそれを指す。",
+    "OSPFv2 は IPv4 用。IPv6 用は OSPFv3（RFC 5340）で、別のノードとして扱うべきもの。"
+  ]
+}

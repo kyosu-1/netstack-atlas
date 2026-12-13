@@ -1,0 +1,56 @@
+{
+  "id": "bgp",
+  "name": "BGP-4",
+  "fullName": "Border Gateway Protocol 4",
+  "kind": "protocol",
+  "role": "routing",
+  "band": "app",
+  "specs": [{ "rfc": 4271 }],
+  "summary": "インターネットを構成する組織のネットワーク（AS）同士が、どの宛先にどの経路で届くかを交換するプロトコル。",
+  "placementNote": "経路制御の技術なので慣習的には「L3 の話」とされるが、BGP のメッセージ自体は TCP の上で運ばれる。運ばれ方を優先してアプリ段に置く。",
+  "facts": [
+    {
+      "text": "AS（自律システム）の間で経路を交換するためのプロトコルである。",
+      "cite": { "rfc": 4271, "section": "1" },
+      "quote": "an inter-Autonomous System routing protocol"
+    },
+    {
+      "text": "主な役割は、到達可能性の情報（どの宛先に届くか）を他の BGP ルーターと交換すること。",
+      "cite": { "rfc": 4271, "section": "1" },
+      "quote": "exchange network reachability information with other BGP systems"
+    },
+    {
+      "text": "交換する情報には、経路が通過する AS の列が含まれ、そこから経路のループを取り除ける。",
+      "cite": { "rfc": 4271, "section": "1" },
+      "quote": "from which routing loops may be pruned"
+    },
+    {
+      "text": "IP プレフィックス単位で宛先を広告でき、アドレスの「クラス」の概念を持たない（CIDR 対応）。",
+      "cite": { "rfc": 4271, "section": "1" },
+      "quote": "eliminating the concept of network \"class\" within BGP"
+    },
+    {
+      "text": "TCP の 179 番ポートで待ち受ける。",
+      "cite": { "rfc": 4271, "section": "3" },
+      "quote": "BGP listens on TCP port 179"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "tcp",
+      "text": "BGP は TCP を運び役として使う。分割・再送・順序制御を BGP 自身が持たずに済む。",
+      "cite": { "rfc": 4271, "section": "3" },
+      "quote": "BGP uses TCP [RFC793] as its transport protocol"
+    },
+    {
+      "type": "readFirst",
+      "to": "ipv4",
+      "text": "IP アドレスとプレフィックスの考え方を先に押さえておくと読みやすい。"
+    }
+  ],
+  "memo": [
+    "経路制御の技術だが、置き場所は IP 段ではなくアプリ段。「役割」と「運ばれ方」は別物、の代表例。",
+    "同じ経路制御でも OSPF は IP に直接乗る。両者の置き場所の違いを見比べると面白い。"
+  ]
+}

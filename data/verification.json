@@ -1,0 +1,845 @@
+{
+  "arp|{\"rfc\":826,\"section\":\"whole\"}|to convert the <protocol type, target protocol address> pair to a 48.bit Ethernet address": {
+    "status": "verified"
+  },
+  "arp|{\"rfc\":826,\"section\":\"whole\"}|The Address Resolution module tries to find this pair in a table.": {
+    "status": "verified"
+  },
+  "arp|{\"rfc\":826,\"section\":\"whole\"}|It then causes this packet to be broadcast to all stations on the Ethernet cable": {
+    "status": "verified"
+  },
+  "arp|{\"rfc\":826,\"section\":\"whole\"}|ares_op$REQUEST (= 1, high byte transmitted first) and ares_op$REPLY (= 2)": {
+    "status": "verified"
+  },
+  "arp|{\"rfc\":826,\"section\":\"whole\"}|Send the packet to the (new) target hardware address": {
+    "status": "verified"
+  },
+  "arp|{\"rfc\":826,\"section\":\"whole\"}|triplet is merged into the table before the opcode is looked at": {
+    "status": "verified"
+  },
+  "arp|{\"rfc\":826,\"section\":\"whole\"}|this is from the set of type fields ether_typ$<protocol>": {
+    "status": "verified"
+  },
+  "arp|{\"rfc\":5227,\"section\":\"5\"}|A malicious host may send fraudulent ARP packets on the network": {
+    "status": "verified"
+  },
+  "arp|{\"rfc\":826,\"section\":\"whole\"}|generates an Ethernet packet with a type field of ether_type$ADDRESS_RESOLUTION": {
+    "status": "verified"
+  },
+  "bgp|{\"rfc\":4271,\"section\":\"1\"}|an inter-Autonomous System routing protocol": {
+    "status": "verified"
+  },
+  "bgp|{\"rfc\":4271,\"section\":\"1\"}|exchange network reachability information with other BGP systems": {
+    "status": "verified"
+  },
+  "bgp|{\"rfc\":4271,\"section\":\"1\"}|from which routing loops may be pruned": {
+    "status": "verified"
+  },
+  "bgp|{\"rfc\":4271,\"section\":\"1\"}|eliminating the concept of network \"class\" within BGP": {
+    "status": "verified"
+  },
+  "bgp|{\"rfc\":4271,\"section\":\"3\"}|BGP listens on TCP port 179": {
+    "status": "verified"
+  },
+  "bgp|{\"rfc\":4271,\"section\":\"3\"}|BGP uses TCP [RFC793] as its transport protocol": {
+    "status": "verified"
+  },
+  "congestion|{\"rfc\":5681,\"section\":\"1\"}|four TCP [RFC793] congestion control algorithms: slow start, congestion avoidance, fast retransmit and fast recovery": {
+    "status": "verified"
+  },
+  "congestion|{\"rfc\":5681,\"section\":\"3.1\"}|is a sender-side limit on the amount of data the sender can transmit into the network": {
+    "status": "verified"
+  },
+  "congestion|{\"rfc\":5681,\"section\":\"3.1\"}|The minimum of cwnd and rwnd governs data transmission": {
+    "status": "verified"
+  },
+  "congestion|{\"rfc\":5681,\"section\":\"3.1\"}|requires TCP to slowly probe the network to determine the available capacity": {
+    "status": "verified"
+  },
+  "congestion|{\"rfc\":5681,\"section\":\"3.1\"}|The slow start algorithm is used when cwnd < ssthresh, while the congestion avoidance algorithm is used when cwnd > ssthresh": {
+    "status": "verified"
+  },
+  "congestion|{\"rfc\":5681,\"section\":\"3.2\"}|TCP performs a retransmission of what appears to be the missing segment, without waiting for the retransmission timer to expire": {
+    "status": "verified"
+  },
+  "congestion|{\"rfc\":9438,\"section\":\"1\"}|CUBIC uses a cubic function instead of the linear window increase function of Reno": {
+    "status": "verified"
+  },
+  "congestion|{\"rfc\":9002,\"section\":\"7\"}|This document specifies a sender-side congestion controller for QUIC similar to TCP NewReno": {
+    "status": "verified"
+  },
+  "congestion|{\"rfc\":9293,\"section\":\"3.8.2\"}|A TCP endpoint MUST implement the basic congestion control algorithms slow start, congestion avoidance, and exponential backoff of RTO": {
+    "status": "verified"
+  },
+  "dhcp|{\"rfc\":2131,\"section\":\"1\"}|provides configuration parameters to Internet hosts": {
+    "status": "verified"
+  },
+  "dhcp|{\"rfc\":2131,\"section\":\"2\"}|From the client's point of view, DHCP is an extension of the BOOTP mechanism": {
+    "status": "verified"
+  },
+  "dhcp|{\"rfc\":2131,\"section\":\"2.2\"}|the period over which a network address is allocated to a client is referred to as a \"lease\"": {
+    "status": "verified"
+  },
+  "dhcp|{\"rfc\":2131,\"section\":\"3.1\"}|The client broadcasts a DHCPDISCOVER message on its local physical subnet": {
+    "status": "verified"
+  },
+  "dhcp|{\"rfc\":2131,\"section\":\"3.1\"}|Each server may respond with a DHCPOFFER message": {
+    "status": "verified"
+  },
+  "dhcp|{\"rfc\":2131,\"section\":\"3.1\"}|The client broadcasts a DHCPREQUEST message that MUST include the 'server identifier' option to indicate which server it has selected": {
+    "status": "verified"
+  },
+  "dhcp|{\"rfc\":2131,\"section\":\"3.1\"}|commits the binding for the client to persistent storage and responds with a DHCPACK message": {
+    "status": "verified"
+  },
+  "dhcp|{\"rfc\":2131,\"section\":\"1.5\"}|passes DHCP messages between DHCP clients and DHCP servers": {
+    "status": "verified"
+  },
+  "dhcp|{\"rfc\":2131,\"section\":\"4.1\"}|DHCP uses UDP as its transport protocol": {
+    "status": "verified"
+  },
+  "dns|{\"rfc\":1034,\"section\":\"2.4\"}|specifications for a tree structured name space and data associated with the names": {
+    "status": "verified"
+  },
+  "dns|{\"rfc\":1034,\"section\":\"3.1\"}|the list of the labels on the path from the node to the root of the tree": {
+    "status": "verified"
+  },
+  "dns|{\"rfc\":1034,\"section\":\"2.4\"}|Authoritative information is organized into units called ZONEs": {
+    "status": "verified"
+  },
+  "dns|{\"rfc\":1034,\"section\":\"2.4\"}|RESOLVERS are programs that extract information from name servers in response to client requests": {
+    "status": "verified"
+  },
+  "dns|{\"rfc\":1034,\"section\":\"4.2\"}|delegate new subzones under its zone": {
+    "status": "verified"
+  },
+  "dns|{\"rfc\":1034,\"section\":\"3.6\"}|associated with a particular name is composed of separate resource records": {
+    "status": "verified"
+  },
+  "dns|{\"rfc\":1035,\"section\":\"4.2\"}|datagrams are preferred for queries due to their lower overhead and better performance": {
+    "status": "verified"
+  },
+  "dns|{\"rfc\":1035,\"section\":\"4.2.1\"}|Messages carried by UDP are restricted to 512 bytes": {
+    "status": "verified"
+  },
+  "dns|{\"rfc\":1035,\"section\":\"4.2\"}|datagram access using UDP [RFC-768] on UDP port 53 (decimal)": {
+    "status": "verified"
+  },
+  "dns|{\"rfc\":1035,\"section\":\"4.2\"}|name server access using TCP [RFC-793] on server port 53 (decimal)": {
+    "status": "verified"
+  },
+  "dnssec|{\"rfc\":4033,\"section\":\"3\"}|provide origin authentication and integrity assurance services for DNS data": {
+    "status": "verified"
+  },
+  "dnssec|{\"rfc\":4033,\"section\":\"3.1\"}|These digital signatures are stored in a new resource record, the RRSIG record": {
+    "status": "verified"
+  },
+  "dnssec|{\"rfc\":4034,\"section\":\"2\"}|A zone signs its authoritative RRsets by using a private key and stores the corresponding public key in a DNSKEY RR": {
+    "status": "verified"
+  },
+  "dnssec|{\"rfc\":4033,\"section\":\"3.1\"}|concerned with object security of DNS data, not channel security of DNS transactions": {
+    "status": "verified"
+  },
+  "dnssec|{\"rfc\":4033,\"section\":\"3.1\"}|The DS RRset resides at a delegation point in a parent zone": {
+    "status": "verified"
+  },
+  "dnssec|{\"rfc\":4033,\"section\":\"3.1\"}|constructs this authentication chain from the root of the DNS hierarchy down to the leaf zones": {
+    "status": "verified"
+  },
+  "dnssec|{\"rfc\":4033,\"section\":\"3.2\"}|authenticate a negative reply for either name or type non-existence": {
+    "status": "verified"
+  },
+  "dnssec|{\"rfc\":4033,\"section\":\"4\"}|DNSSEC is not designed to provide confidentiality": {
+    "status": "verified"
+  },
+  "dnssec|{\"rfc\":4033,\"section\":\"1\"}|consist of a set of new resource record types and modifications to the existing DNS protocol": {
+    "status": "verified"
+  },
+  "doh|{\"rfc\":8484,\"section\":\"1\"}|Each DNS query-response pair is mapped into an HTTP exchange.": {
+    "status": "verified"
+  },
+  "doh|{\"rfc\":8484,\"section\":\"1\"}|preventing on-path devices from interfering with DNS operations": {
+    "status": "verified"
+  },
+  "doh|{\"rfc\":8484,\"section\":\"4.1\"}|encodes a single DNS query into an HTTP request using either the HTTP GET or POST method": {
+    "status": "verified"
+  },
+  "doh|{\"rfc\":8484,\"section\":\"4.1\"}|the single variable \"dns\" is defined as the content of the DNS request (as described in Section 6), encoded with base64url": {
+    "status": "verified"
+  },
+  "doh|{\"rfc\":8484,\"section\":\"6\"}|The data payload for the \"application/dns-message\" media type is a single message of the DNS on-the-wire format": {
+    "status": "verified"
+  },
+  "doh|{\"rfc\":8484,\"section\":\"5\"}|This protocol MUST be used with the https URI scheme [RFC7230].": {
+    "status": "verified"
+  },
+  "doh|{\"rfc\":8484,\"section\":\"4.2.1\"}|is used for any valid DNS response, regardless of the DNS response code": {
+    "status": "verified"
+  },
+  "doh|{\"rfc\":8484,\"section\":\"5.1\"}|MUST be less than or equal to the smallest TTL in the Answer section of the DNS response": {
+    "status": "verified"
+  },
+  "doh|{\"rfc\":8484,\"section\":\"5.2\"}|HTTP/2 [RFC7540] is the minimum RECOMMENDED version of HTTP for use with DoH.": {
+    "status": "verified"
+  },
+  "doh|{\"rfc\":8484,\"section\":\"1\"}|for sending DNS [RFC1035] queries and getting DNS responses over HTTP [RFC7540]": {
+    "status": "verified"
+  },
+  "dot|{\"rfc\":7858,\"section\":\"1\"}|nearly all DNS queries [RFC1034] [RFC1035] are sent unencrypted": {
+    "status": "verified"
+  },
+  "dot|{\"rfc\":7858,\"section\":\"1\"}|By intention, DNSSEC does not protect request and response privacy": {
+    "status": "verified"
+  },
+  "dot|{\"rfc\":7858,\"section\":\"1\"}|works for queries and responses between stub clients and recursive servers": {
+    "status": "verified"
+  },
+  "dot|{\"rfc\":7858,\"section\":\"3.1\"}|MUST listen for and accept TCP connections on port 853": {
+    "status": "verified"
+  },
+  "dot|{\"rfc\":7858,\"section\":\"3.1\"}|MUST NOT use port 853 to transport cleartext DNS messages": {
+    "status": "verified"
+  },
+  "dot|{\"rfc\":7858,\"section\":\"3.2\"}|the connection will be encrypted and is now protected from eavesdropping": {
+    "status": "verified"
+  },
+  "dot|{\"rfc\":7858,\"section\":\"3.3\"}|MUST use the two-octet length field described in Section 4.2.2 of [RFC1035]": {
+    "status": "verified"
+  },
+  "dot|{\"rfc\":7858,\"section\":\"4\"}|two usage profiles: (1) opportunistic privacy and (2) out-of-band key-pinned authentication": {
+    "status": "verified"
+  },
+  "dot|{\"rfc\":7858,\"section\":\"3.1\"}|initiating a TLS handshake using the procedure described in [RFC5246]": {
+    "status": "verified"
+  },
+  "dot|{\"rfc\":7858,\"section\":\"1\"}|This document describes using DNS over TLS on a well-known port": {
+    "status": "verified"
+  },
+  "ethernet|{\"rfc\":9542,\"section\":\"2.1\"}|48-bit MAC \"addresses\" are the most commonly used Ethernet interface identifiers": {
+    "status": "verified"
+  },
+  "ethernet|{\"rfc\":9542,\"section\":\"2.1\"}|an initial prefix assigned by the IEEE Registration Authority and additional bits assigned by the prefix owner": {
+    "status": "verified"
+  },
+  "ethernet|{\"rfc\":9542,\"section\":\"2.1.1\"}|If it is a one, the address is groupcast (multicast or broadcast).": {
+    "status": "verified"
+  },
+  "ethernet|{\"rfc\":9542,\"section\":\"3\"}|appears immediately after the destination and source MAC addresses": {
+    "status": "verified"
+  },
+  "ethernet|{\"rfc\":9542,\"section\":\"3\"}|16-bit identifiers that, when considered as an unsigned integer, are equal to or larger than 0x0600": {
+    "status": "verified"
+  },
+  "ethernet|{\"rfc\":9542,\"section\":\"3\"}|be less than 0x5DD, or it could be mistaken as an EtherType": {
+    "status": "verified"
+  },
+  "ethernet|{\"rfc\":9542,\"section\":\"3\"}|Neither EtherTypes nor LSAPs are assigned by IANA": {
+    "status": "verified"
+  },
+  "ethernet|{\"rfc\":894,\"section\":\"whole\"}|the maximum length of an IP datagram sent over an Ethernet is 1500 octets": {
+    "status": "verified"
+  },
+  "http11|{\"rfc\":9112,\"section\":\"2.1\"}|an empty line indicating the end of the header section, and an optional message body": {
+    "status": "verified"
+  },
+  "http11|{\"rfc\":9112,\"section\":\"3\"}|request-line = method SP request-target SP HTTP-version": {
+    "status": "verified"
+  },
+  "http11|{\"rfc\":9112,\"section\":\"7.1\"}|Chunked enables content streams of unknown size to be transferred as a sequence of length-delimited buffers": {
+    "status": "verified"
+  },
+  "http11|{\"rfc\":9112,\"section\":\"9.1\"}|Each HTTP connection maps to one underlying transport connection.": {
+    "status": "verified"
+  },
+  "http11|{\"rfc\":9112,\"section\":\"9.2\"}|relies on the order of response arrival to correspond exactly to the order in which requests are made on the same connection": {
+    "status": "verified"
+  },
+  "http11|{\"rfc\":9112,\"section\":\"9.3\"}|HTTP/1.1 defaults to the use of \"persistent connections\", allowing multiple requests and responses to be carried over a single connection": {
+    "status": "verified"
+  },
+  "http11|{\"rfc\":9112,\"section\":\"9.3.2\"}|it MUST send the corresponding responses in the same order that the requests were received": {
+    "status": "verified"
+  },
+  "http11|{\"rfc\":9112,\"section\":\"9\"}|indicates a default connection of TCP over IP, with a default TCP port of 80": {
+    "status": "verified"
+  },
+  "http11|{\"rfc\":9112,\"section\":\"9.7\"}|HTTP/TLS is simply sending HTTP messages over a connection secured via TLS [TLS13]": {
+    "status": "verified"
+  },
+  "http2|{\"rfc\":9113,\"section\":\"1\"}|enables more efficient processing of messages through use of binary message framing": {
+    "status": "verified"
+  },
+  "http2|{\"rfc\":9113,\"section\":\"4.1\"}|All frames begin with a fixed 9-octet header": {
+    "status": "verified"
+  },
+  "http2|{\"rfc\":9113,\"section\":\"5\"}|A single HTTP/2 connection can contain multiple concurrently open streams, with either endpoint interleaving frames from multiple streams": {
+    "status": "verified"
+  },
+  "http2|{\"rfc\":9113,\"section\":\"2\"}|Streams are largely independent of each other, so a blocked or stalled request or response does not prevent progress on other streams": {
+    "status": "verified"
+  },
+  "http2|{\"rfc\":9113,\"section\":\"1\"}|TCP head-of-line blocking is not addressed by this protocol": {
+    "status": "verified"
+  },
+  "http2|{\"rfc\":9113,\"section\":\"1\"}|fewer TCP connections can be used in comparison to HTTP/1.x": {
+    "status": "verified"
+  },
+  "http2|{\"rfc\":9113,\"section\":\"8.2\"}|are conveyed by HTTP/2 in the HEADERS, CONTINUATION, and PUSH_PROMISE frames, compressed with HPACK": {
+    "status": "verified"
+  },
+  "http2|{\"rfc\":9113,\"section\":\"3.1\"}|The string \"h2\" identifies the protocol where HTTP/2 uses Transport Layer Security (TLS)": {
+    "status": "verified"
+  },
+  "http2|{\"rfc\":9113,\"section\":\"2\"}|HTTP/2 is a connection-oriented application-layer protocol that runs over a TCP connection ([TCP])": {
+    "status": "verified"
+  },
+  "http2|{\"rfc\":9113,\"section\":\"9.2\"}|Implementations of HTTP/2 MUST use TLS version 1.2 [TLS12] or higher for HTTP/2 over TLS.": {
+    "status": "verified"
+  },
+  "http2|{\"rfc\":9113,\"section\":\"3.2\"}|A client that makes a request to an \"https\" URI uses TLS [TLS13] with the ALPN extension [TLS-ALPN].": {
+    "status": "verified"
+  },
+  "http3|{\"rfc\":9114,\"section\":\"2\"}|Each request-response pair consumes a single QUIC stream.": {
+    "status": "verified"
+  },
+  "http3|{\"rfc\":9114,\"section\":\"2\"}|one stream that is blocked or suffers packet loss does not prevent progress on other streams": {
+    "status": "verified"
+  },
+  "http3|{\"rfc\":9114,\"section\":\"6\"}|HTTP does not need to do any separate multiplexing when using QUIC": {
+    "status": "verified"
+  },
+  "http3|{\"rfc\":9114,\"section\":\"6\"}|the stream data containing HTTP frames is carried by QUIC STREAM frames": {
+    "status": "verified"
+  },
+  "http3|{\"rfc\":9114,\"section\":\"2\"}|relies on in-order transmission of compressed field sections (a guarantee not provided by QUIC), HTTP/3 replaces HPACK with QPACK": {
+    "status": "verified"
+  },
+  "http3|{\"rfc\":9114,\"section\":\"3.1.1\"}|An HTTP origin can advertise the availability of an equivalent HTTP/3 endpoint via the Alt-Svc HTTP response header field": {
+    "status": "verified"
+  },
+  "http3|{\"rfc\":9114,\"section\":\"3.2\"}|HTTP/3 support is indicated by selecting the ALPN token \"h3\" in the TLS handshake": {
+    "status": "verified"
+  },
+  "http3|{\"rfc\":9114,\"section\":\"3.1\"}|clients SHOULD attempt to use TCP-based versions of HTTP in this case": {
+    "status": "verified"
+  },
+  "http3|{\"rfc\":9114,\"section\":\"3.2\"}|HTTP/3 relies on QUIC version 1 as the underlying transport.": {
+    "status": "verified"
+  },
+  "httpsem|{\"rfc\":9110,\"section\":\"1.1\"}|a family of stateless, application-level, request/response protocols": {
+    "status": "verified"
+  },
+  "httpsem|{\"rfc\":9110,\"section\":\"1.2\"}|All three major versions of HTTP rely on the semantics defined by this document.": {
+    "status": "verified"
+  },
+  "httpsem|{\"rfc\":9110,\"section\":\"6\"}|Each major version of HTTP defines its own syntax for communicating messages.": {
+    "status": "verified"
+  },
+  "httpsem|{\"rfc\":9110,\"section\":\"6\"}|a message in one version can be relayed through other versions without changing its meaning": {
+    "status": "verified"
+  },
+  "httpsem|{\"rfc\":9110,\"section\":\"3.3\"}|HTTP is a client/server protocol that operates over a reliable transport- or session-layer \"connection\".": {
+    "status": "verified"
+  },
+  "httpsem|{\"rfc\":9110,\"section\":\"3.3\"}|each request message's semantics can be understood in isolation": {
+    "status": "verified"
+  },
+  "httpsem|{\"rfc\":9110,\"section\":\"9.1\"}|The request method token is the primary source of request semantics": {
+    "status": "verified"
+  },
+  "httpsem|{\"rfc\":9110,\"section\":\"15\"}|The first digit of the status code defines the class of response.": {
+    "status": "verified"
+  },
+  "httpsem|{\"rfc\":9112,\"section\":\"1\"}|This document specifies how HTTP semantics are conveyed using the HTTP/1.1 message syntax, framing, and connection management mechanisms.": {
+    "status": "verified"
+  },
+  "httpsem|{\"rfc\":9113,\"section\":\"2\"}|HTTP/2 provides an optimized transport for HTTP semantics.": {
+    "status": "verified"
+  },
+  "httpsem|{\"rfc\":9114,\"section\":\"2\"}|HTTP/3 provides a transport for HTTP semantics using the QUIC transport protocol": {
+    "status": "verified"
+  },
+  "icmp|{\"rfc\":792,\"section\":\"whole\"}|uses the basic support of IP as if it were a higher level protocol, however, ICMP is actually an integral part of IP": {
+    "status": "verified"
+  },
+  "icmp|{\"rfc\":792,\"section\":\"whole\"}|provide feedback about problems in the communication environment, not to make IP reliable": {
+    "status": "verified"
+  },
+  "icmp|{\"rfc\":792,\"section\":\"whole\"}|Protocol ICMP = 1": {
+    "status": "verified"
+  },
+  "icmp|{\"rfc\":1812,\"section\":\"4.3.1\"}|ICMP messages are grouped in two classes": {
+    "status": "verified"
+  },
+  "icmp|{\"rfc\":1812,\"section\":\"4.3.3.1\"}|the router MUST generate a Destination Unreachable, Code 0 (Network Unreachable) ICMP message": {
+    "status": "verified"
+  },
+  "icmp|{\"rfc\":1812,\"section\":\"5.3.1\"}|router MUST send an ICMP Time Exceeded message, Code 0 (TTL Exceeded in Transit) message to the source": {
+    "status": "verified"
+  },
+  "icmp|{\"rfc\":1812,\"section\":\"4.3.3.6\"}|A router MUST implement an ICMP Echo server function that receives Echo Requests sent to the router": {
+    "status": "verified"
+  },
+  "icmp|{\"rfc\":1812,\"section\":\"4.3.2.7\"}|An ICMP error message MUST NOT be sent as the result of receiving: o An ICMP error message": {
+    "status": "verified"
+  },
+  "icmp|{\"rfc\":792,\"section\":\"whole\"}|ICMP messages are sent using the basic IP header": {
+    "status": "verified"
+  },
+  "icmpv6|{\"rfc\":4443,\"section\":\"1\"}|uses the Internet Control Message Protocol (ICMP) as defined for IPv4 [RFC-792], with a number of changes": {
+    "status": "verified"
+  },
+  "icmpv6|{\"rfc\":4443,\"section\":\"1\"}|The resulting protocol is called ICMPv6 and has an IPv6 Next Header value of 58": {
+    "status": "verified"
+  },
+  "icmpv6|{\"rfc\":4443,\"section\":\"2\"}|report errors encountered in processing packets, and to perform other internet-layer functions, such as diagnostics (ICMPv6 \"ping\")": {
+    "status": "verified"
+  },
+  "icmpv6|{\"rfc\":4443,\"section\":\"2\"}|ICMPv6 is an integral part of IPv6": {
+    "status": "verified"
+  },
+  "icmpv6|{\"rfc\":4443,\"section\":\"2.1\"}|error messages have message types from 0 to 127; informational messages have message types from 128 to 255": {
+    "status": "verified"
+  },
+  "icmpv6|{\"rfc\":4443,\"section\":\"2.3\"}|The inclusion of a pseudo-header in the ICMPv6 checksum is a change from IPv4": {
+    "status": "verified"
+  },
+  "icmpv6|{\"rfc\":4443,\"section\":\"3.2\"}|The information in this message is used as part of the Path MTU Discovery process": {
+    "status": "verified"
+  },
+  "icmpv6|{\"rfc\":4443,\"section\":\"2.4\"}|MUST NOT be originated as a result of receiving the following: (e.1) An ICMPv6 error message": {
+    "status": "verified"
+  },
+  "icmpv6|{\"rfc\":4443,\"section\":\"2.1\"}|Every ICMPv6 message is preceded by an IPv6 header and zero or more IPv6 extension headers": {
+    "status": "verified"
+  },
+  "ipv4|{\"rfc\":791,\"section\":\"1.4\"}|The internet protocol implements two basic functions: addressing and fragmentation.": {
+    "status": "verified"
+  },
+  "ipv4|{\"rfc\":791,\"section\":\"1.2\"}|There are no mechanisms to augment end-to-end data reliability, flow control, sequencing": {
+    "status": "verified"
+  },
+  "ipv4|{\"rfc\":791,\"section\":\"2.3\"}|Addresses are fixed length of four octets (32 bits).": {
+    "status": "verified"
+  },
+  "ipv4|{\"rfc\":791,\"section\":\"3.1\"}|This field indicates the next level protocol used in the data portion": {
+    "status": "verified"
+  },
+  "ipv4|{\"rfc\":791,\"section\":\"3.1\"}|If this field contains the value zero, then the datagram must be destroyed.": {
+    "status": "verified"
+  },
+  "ipv4|{\"rfc\":791,\"section\":\"3.1\"}|A checksum on the header only.": {
+    "status": "verified"
+  },
+  "ipv4|{\"rfc\":791,\"section\":\"3.1\"}|(DF) 0 = May Fragment, 1 = Don't Fragment": {
+    "status": "verified"
+  },
+  "ipv4|{\"rfc\":791,\"section\":\"3.1\"}|All hosts must be prepared to accept datagrams of up to 576 octets": {
+    "status": "verified"
+  },
+  "ipv4|{\"rfc\":894,\"section\":\"whole\"}|The type field of the Ethernet frame must contain the value hexadecimal 0800.": {
+    "status": "verified"
+  },
+  "ipv6|{\"rfc\":8200,\"section\":\"1\"}|designed as the successor to IP version 4 (IPv4)": {
+    "status": "verified"
+  },
+  "ipv6|{\"rfc\":8200,\"section\":\"1\"}|IPv6 increases the IP address size from 32 bits to 128 bits": {
+    "status": "verified"
+  },
+  "ipv6|{\"rfc\":8200,\"section\":\"1\"}|Some IPv4 header fields have been dropped or made optional": {
+    "status": "verified"
+  },
+  "ipv6|{\"rfc\":8200,\"section\":\"4\"}|optional internet-layer information is encoded in separate headers": {
+    "status": "verified"
+  },
+  "ipv6|{\"rfc\":8200,\"section\":\"3\"}|Uses the same values as the IPv4 Protocol field": {
+    "status": "verified"
+  },
+  "ipv6|{\"rfc\":8200,\"section\":\"3\"}|Decremented by 1 by each node that forwards the packet.": {
+    "status": "verified"
+  },
+  "ipv6|{\"rfc\":8200,\"section\":\"4.5\"}|fragmentation in IPv6 is performed only by source nodes, not by routers": {
+    "status": "verified"
+  },
+  "ipv6|{\"rfc\":8200,\"section\":\"5\"}|every link in the Internet have an MTU of 1280 octets or greater": {
+    "status": "verified"
+  },
+  "ipv6|{\"rfc\":2464,\"section\":\"3\"}|the Ethernet type code, which must contain the value 86DD hexadecimal": {
+    "status": "verified"
+  },
+  "nat|{\"rfc\":3022,\"section\":\"1\"}|internal IP addresses cannot be used outside the network": {
+    "status": "verified"
+  },
+  "nat|{\"rfc\":3022,\"section\":\"2\"}|translation in Basic NAT is limited to IP addresses alone": {
+    "status": "verified"
+  },
+  "nat|{\"rfc\":3022,\"section\":\"2\"}|extended to include IP address and Transport identifier": {
+    "status": "verified"
+  },
+  "nat|{\"rfc\":3022,\"section\":\"2.2\"}|using the single registered IP address with the aid of NAPT": {
+    "status": "verified"
+  },
+  "nat|{\"rfc\":3022,\"section\":\"2\"}|sessions are uni-directional, outbound from the private network": {
+    "status": "verified"
+  },
+  "nat|{\"rfc\":3022,\"section\":\"4.1\"}|TCP/UDP checksum also covers a pseudo header which contains the source and destination IP addresses": {
+    "status": "verified"
+  },
+  "nat|{\"rfc\":4787,\"section\":\"2\"}|very significant problems with applications that carry IP addresses in the payload": {
+    "status": "verified"
+  },
+  "nat|{\"rfc\":4787,\"section\":\"4.1\"}|A NAT MUST have an \"Endpoint-Independent Mapping\" behavior.": {
+    "status": "verified"
+  },
+  "ndp|{\"rfc\":4861,\"section\":\"1\"}|actively keep track of which neighbors are reachable and which are not": {
+    "status": "verified"
+  },
+  "ndp|{\"rfc\":4861,\"section\":\"3\"}|Neighbor Discovery defines five different ICMP packet types": {
+    "status": "verified"
+  },
+  "ndp|{\"rfc\":4861,\"section\":\"3\"}|Routers advertise their presence together with various link and Internet parameters": {
+    "status": "verified"
+  },
+  "ndp|{\"rfc\":4861,\"section\":\"3\"}|Sent by a node to determine the link-layer address of a neighbor": {
+    "status": "verified"
+  },
+  "ndp|{\"rfc\":4861,\"section\":\"3\"}|Used by routers to inform hosts of a better first hop for a destination": {
+    "status": "verified"
+  },
+  "ndp|{\"rfc\":4861,\"section\":\"3.1\"}|corresponds to a combination of the IPv4 protocols Address Resolution Protocol [ARP], ICMP Router Discovery [RDISC], and ICMP Redirect": {
+    "status": "verified"
+  },
+  "ndp|{\"rfc\":4861,\"section\":\"3.1\"}|By setting the Hop Limit to 255, Neighbor Discovery is immune to off-link senders": {
+    "status": "verified"
+  },
+  "ndp|{\"rfc\":4861,\"section\":\"3.1\"}|Placing address resolution at the ICMP layer makes the protocol more media-independent than ARP": {
+    "status": "verified"
+  },
+  "ndp|{\"rfc\":4861,\"section\":\"13\"}|continues to use the following ICMPv6 message types": {
+    "status": "verified"
+  },
+  "ntp|{\"rfc\":5905,\"section\":\"1\"}|widely used to synchronize system clocks among a set of distributed time servers and clients": {
+    "status": "verified"
+  },
+  "ntp|{\"rfc\":5905,\"section\":\"2\"}|A primary server is synchronized to a reference clock directly traceable to UTC": {
+    "status": "verified"
+  },
+  "ntp|{\"rfc\":5905,\"section\":\"3\"}|Primary servers are assigned stratum one; secondary servers at each lower level are assigned stratum numbers one greater than the preceding level": {
+    "status": "verified"
+  },
+  "ntp|{\"rfc\":5905,\"section\":\"3\"}|There are three NTP protocol variants: symmetric, client/server, and broadcast": {
+    "status": "verified"
+  },
+  "ntp|{\"rfc\":5905,\"section\":\"6\"}|the prime epoch, or base date of era 0, is 0 h 1 January 1900 UTC": {
+    "status": "verified"
+  },
+  "ntp|{\"rfc\":5905,\"section\":\"8\"}|The on-wire protocol uses four timestamps numbered t1 through t4": {
+    "status": "verified"
+  },
+  "ntp|{\"rfc\":5905,\"section\":\"1\"}|Reliable message delivery such as TCP [RFC0793] can actually make the delivered NTP packet less reliable": {
+    "status": "verified"
+  },
+  "ntp|{\"rfc\":5905,\"section\":\"9.1\"}|the NTP port number PORT (123) assigned by the IANA": {
+    "status": "verified"
+  },
+  "ntp|{\"rfc\":5905,\"section\":\"7.3\"}|The NTP packet is a UDP datagram [RFC0768]": {
+    "status": "verified"
+  },
+  "ospf|{\"rfc\":2328,\"section\":\"1\"}|distributes routing information between routers belonging to a single Autonomous System": {
+    "status": "verified"
+  },
+  "ospf|{\"rfc\":2328,\"section\":\"1\"}|The OSPF protocol is based on link-state or SPF technology": {
+    "status": "verified"
+  },
+  "ospf|{\"rfc\":2328,\"section\":\"4\"}|A router then uses the OSPF's Hello Protocol to acquire neighbors": {
+    "status": "verified"
+  },
+  "ospf|{\"rfc\":2328,\"section\":\"4\"}|ensuring that all routers in an area have exactly the same link-state database": {
+    "status": "verified"
+  },
+  "ospf|{\"rfc\":2328,\"section\":\"4\"}|From this database each router calculates a shortest-path tree, with itself as root": {
+    "status": "verified"
+  },
+  "ospf|{\"rfc\":2328,\"section\":\"4\"}|A separate copy of OSPF's basic routing algorithm runs in each area": {
+    "status": "verified"
+  },
+  "ospf|{\"rfc\":2328,\"section\":\"A.1\"}|OSPF is IP protocol number 89": {
+    "status": "verified"
+  },
+  "ospf|{\"rfc\":2328,\"section\":\"A.1\"}|This multicast address has been assigned the value 224.0.0.5": {
+    "status": "verified"
+  },
+  "ospf|{\"rfc\":2328,\"section\":\"A.1\"}|OSPF runs directly over the Internet Protocol's network layer": {
+    "status": "verified"
+  },
+  "pmtud|{\"rfc\":1191,\"section\":\"1\"}|it is equal to the minimum of the MTUs of each hop in the path": {
+    "status": "verified"
+  },
+  "pmtud|{\"rfc\":1191,\"section\":\"1\"}|use the lesser of 576 and the first-hop MTU as the PMTU": {
+    "status": "verified"
+  },
+  "pmtud|{\"rfc\":1191,\"section\":\"2\"}|using the Don't Fragment (DF) bit in the IP header to dynamically discover the PMTU": {
+    "status": "verified"
+  },
+  "pmtud|{\"rfc\":1191,\"section\":\"4\"}|the router MUST include the MTU of that next-hop network": {
+    "status": "verified"
+  },
+  "pmtud|{\"rfc\":8201,\"section\":\"4\"}|A node must not reduce its estimate of the Path MTU below the IPv6 minimum link MTU": {
+    "status": "verified"
+  },
+  "pmtud|{\"rfc\":8201,\"section\":\"4\"}|must not be done less than 5 minutes after a Packet Too Big message has been received": {
+    "status": "verified"
+  },
+  "pmtud|{\"rfc\":8201,\"section\":\"4\"}|must not increase its estimate of the Path MTU in response to the contents of a Packet Too Big message": {
+    "status": "verified"
+  },
+  "pmtud|{\"rfc\":1191,\"section\":\"2\"}|return ICMP Destination Unreachable messages with a code meaning \"fragmentation needed and DF set\"": {
+    "status": "verified"
+  },
+  "pmtud|{\"rfc\":8201,\"section\":\"3\"}|that node will discard them and return ICMPv6 Packet Too Big messages": {
+    "status": "verified"
+  },
+  "quic|{\"rfc\":9000,\"section\":\"1\"}|QUIC is a secure general-purpose transport protocol": {
+    "status": "verified"
+  },
+  "quic|{\"rfc\":9000,\"section\":\"1\"}|QUIC is a connection-oriented protocol that creates a stateful interaction between a client and server": {
+    "status": "verified"
+  },
+  "quic|{\"rfc\":9000,\"section\":\"1\"}|QUIC integrates the TLS handshake [TLS13], although using a customized framing for protecting packets": {
+    "status": "verified"
+  },
+  "quic|{\"rfc\":9000,\"section\":\"1\"}|an option for clients to send data immediately (0-RTT), which requires some form of prior communication or configuration to enable": {
+    "status": "verified"
+  },
+  "quic|{\"rfc\":9000,\"section\":\"1\"}|QUIC authenticates the entirety of each packet and encrypts as much of each packet as is practical": {
+    "status": "verified"
+  },
+  "quic|{\"rfc\":9000,\"section\":\"2\"}|Streams in QUIC provide a lightweight, ordered byte-stream abstraction to an application": {
+    "status": "verified"
+  },
+  "quic|{\"rfc\":9000,\"section\":\"13\"}|One of the benefits of QUIC is avoidance of head-of-line blocking across multiple streams": {
+    "status": "verified"
+  },
+  "quic|{\"rfc\":9000,\"section\":\"9\"}|The use of a connection ID allows connections to survive changes to endpoint addresses (IP address and port)": {
+    "status": "verified"
+  },
+  "quic|{\"rfc\":9000,\"section\":\"1\"}|QUIC packets are carried in UDP datagrams [UDP] to better facilitate deployment in existing systems and networks": {
+    "status": "verified"
+  },
+  "quic|{\"rfc\":9001,\"section\":\"1\"}|This document describes how TLS acts as a security component of QUIC": {
+    "status": "verified"
+  },
+  "quictls|{\"rfc\":9001,\"section\":\"3\"}|instead of carrying TLS records over QUIC (as with TCP), TLS handshake and alert messages are carried directly over the QUIC transport": {
+    "status": "verified"
+  },
+  "quictls|{\"rfc\":9001,\"section\":\"3\"}|QUIC uses the TLS handshake; TLS uses the reliability, ordered delivery, and record layer provided by QUIC": {
+    "status": "verified"
+  },
+  "quictls|{\"rfc\":9001,\"section\":\"4\"}|Those frames are packaged into QUIC packets and encrypted under the current encryption level": {
+    "status": "verified"
+  },
+  "quictls|{\"rfc\":9001,\"section\":\"5\"}|QUIC protects packets with keys derived from the TLS handshake": {
+    "status": "verified"
+  },
+  "quictls|{\"rfc\":9001,\"section\":\"3\"}|they send it as QUIC STREAM frames or other frame types": {
+    "status": "verified"
+  },
+  "quictls|{\"rfc\":9001,\"section\":\"4.2\"}|Clients MUST NOT offer TLS versions older than 1.3.": {
+    "status": "verified"
+  },
+  "quictls|{\"rfc\":9001,\"section\":\"8.2\"}|QUIC transport parameters are carried in a TLS extension.": {
+    "status": "verified"
+  },
+  "quictls|{\"rfc\":9001,\"section\":\"8.1\"}|Unless another mechanism is used for agreeing on an application protocol, endpoints MUST use ALPN for this purpose.": {
+    "status": "verified"
+  },
+  "quictls|{\"rfc\":9001,\"section\":\"4\"}|QUIC carries TLS handshake data in CRYPTO frames": {
+    "status": "verified"
+  },
+  "quictls|{\"rfc\":9001,\"section\":\"4.2\"}|This document describes how TLS 1.3 [TLS13] is used with QUIC.": {
+    "status": "verified"
+  },
+  "ssh|{\"rfc\":4251,\"section\":\"1\"}|a protocol for secure remote login and other secure network services over an insecure network": {
+    "status": "verified"
+  },
+  "ssh|{\"rfc\":4251,\"section\":\"1\"}|The Transport Layer Protocol [SSH-TRANS] provides server authentication, confidentiality, and integrity": {
+    "status": "verified"
+  },
+  "ssh|{\"rfc\":4251,\"section\":\"1\"}|The User Authentication Protocol [SSH-USERAUTH] authenticates the client-side user to the server": {
+    "status": "verified"
+  },
+  "ssh|{\"rfc\":4251,\"section\":\"1\"}|multiplexes the encrypted tunnel into several logical channels": {
+    "status": "verified"
+  },
+  "ssh|{\"rfc\":4251,\"section\":\"4.1\"}|used during key exchange to verify that the client is really talking to the correct server": {
+    "status": "verified"
+  },
+  "ssh|{\"rfc\":4251,\"section\":\"4.1\"}|it becomes vulnerable to active man-in-the-middle attacks": {
+    "status": "verified"
+  },
+  "ssh|{\"rfc\":4253,\"section\":\"1\"}|The key exchange method, public key algorithm, symmetric encryption algorithm, message authentication algorithm, and hash algorithm are all negotiated": {
+    "status": "verified"
+  },
+  "ssh|{\"rfc\":4253,\"section\":\"4.1\"}|the server normally listens for connections on port 22": {
+    "status": "verified"
+  },
+  "ssh|{\"rfc\":4251,\"section\":\"1\"}|The transport layer will typically be run over a TCP/IP connection": {
+    "status": "verified"
+  },
+  "tcp|{\"rfc\":9293,\"section\":\"2.2\"}|TCP provides a reliable, in-order, byte-stream service to applications": {
+    "status": "verified"
+  },
+  "tcp|{\"rfc\":9293,\"section\":\"2.2\"}|TCP is connection oriented, though it does not inherently include a liveness detection capability": {
+    "status": "verified"
+  },
+  "tcp|{\"rfc\":9293,\"section\":\"2.2\"}|TCP uses port numbers to identify application services and to multiplex distinct flows between hosts": {
+    "status": "verified"
+  },
+  "tcp|{\"rfc\":9293,\"section\":\"2.2\"}|detecting packet losses (via sequence numbers) and errors (via per-segment checksums), as well as correction via retransmission": {
+    "status": "verified"
+  },
+  "tcp|{\"rfc\":9293,\"section\":\"3.4\"}|every octet of data sent over a TCP connection has a sequence number": {
+    "status": "verified"
+  },
+  "tcp|{\"rfc\":9293,\"section\":\"3.5\"}|The \"three-way handshake\" is the procedure used to establish a connection": {
+    "status": "verified"
+  },
+  "tcp|{\"rfc\":9293,\"section\":\"3.5\"}|The principal reason for the three-way handshake is to prevent old duplicate connection initiations from causing confusion": {
+    "status": "verified"
+  },
+  "tcp|{\"rfc\":9293,\"section\":\"3.8.6\"}|indicates the range of sequence numbers the sender of the window (the data receiver) is currently prepared to accept": {
+    "status": "verified"
+  },
+  "tcp|{\"rfc\":9293,\"section\":\"2.2\"}|with each TCP segment sent as an Internet Protocol (IP) datagram": {
+    "status": "verified"
+  },
+  "tcp|{\"rfc\":8200,\"section\":\"2\"}|a protocol layer immediately above IPv6. Examples are transport protocols such as TCP and UDP": {
+    "status": "verified"
+  },
+  "tls12|{\"rfc\":5246,\"section\":\"1\"}|composed of two layers: the TLS Record Protocol and the TLS Handshake Protocol": {
+    "status": "verified"
+  },
+  "tls12|{\"rfc\":5246,\"section\":\"1\"}|negotiate an encryption algorithm and cryptographic keys before the application protocol transmits or receives its first byte of data": {
+    "status": "verified"
+  },
+  "tls12|{\"rfc\":5246,\"section\":\"1\"}|Higher-level protocols can layer on top of the TLS protocol transparently.": {
+    "status": "verified"
+  },
+  "tls12|{\"rfc\":5246,\"section\":\"7.3\"}|Exchange hello messages to agree on algorithms, exchange random values, and check for session resumption": {
+    "status": "verified"
+  },
+  "tls12|{\"rfc\":5246,\"section\":\"7.3\"}|both client and server MUST send ChangeCipherSpec messages and proceed directly to Finished messages": {
+    "status": "verified"
+  },
+  "tls12|{\"rfc\":5246,\"section\":\"6.2.1\"}|carrying data in chunks of 2^14 bytes or less": {
+    "status": "verified"
+  },
+  "tls12|{\"rfc\":5246,\"section\":\"1.2\"}|Addition of support for authenticated encryption with additional data modes.": {
+    "status": "verified"
+  },
+  "tls12|{\"rfc\":5246,\"section\":\"9\"}|a TLS-compliant application MUST implement the cipher suite TLS_RSA_WITH_AES_128_CBC_SHA": {
+    "status": "verified"
+  },
+  "tls12|{\"rfc\":5246,\"section\":\"1\"}|layered on top of some reliable transport protocol (e.g., TCP [TCP])": {
+    "status": "verified"
+  },
+  "tls13|{\"rfc\":9846,\"section\":\"1\"}|the only requirement from the underlying transport is a reliable, in-order data stream": {
+    "status": "verified"
+  },
+  "tls13|{\"rfc\":9846,\"section\":\"1\"}|authenticates the communicating parties, negotiates cryptographic algorithms and parameters, and establishes shared keying material": {
+    "status": "verified"
+  },
+  "tls13|{\"rfc\":9846,\"section\":\"1\"}|divides traffic up into a series of records, each of which is independently protected": {
+    "status": "verified"
+  },
+  "tls13|{\"rfc\":9001,\"section\":\"1\"}|Absent packet loss, most new connections can be established and secured within a single round trip": {
+    "status": "verified"
+  },
+  "tls13|{\"rfc\":9846,\"section\":\"1.3\"}|saving a round trip at connection setup for some application data, at the cost of certain security properties": {
+    "status": "verified"
+  },
+  "tls13|{\"rfc\":9846,\"section\":\"1.3\"}|Static RSA and Diffie-Hellman cipher suites have been removed; all public-key based key exchange mechanisms now provide forward secrecy.": {
+    "status": "verified"
+  },
+  "tls13|{\"rfc\":9846,\"section\":\"1.3\"}|pruned of all algorithms that are considered legacy. Those that remain are all Authenticated Encryption with Associated Data (AEAD) algorithms": {
+    "status": "verified"
+  },
+  "tls13|{\"rfc\":9846,\"section\":\"1.3\"}|All handshake messages after the ServerHello are now encrypted.": {
+    "status": "verified"
+  },
+  "tls13|{\"rfc\":9001,\"section\":\"2.1\"}|Records are individually cryptographically protected and then transmitted over a reliable transport (typically TCP)": {
+    "status": "verified"
+  },
+  "udp|{\"rfc\":8085,\"section\":\"1\"}|provides a minimal, unreliable, best-effort, message-passing transport to applications": {
+    "status": "verified"
+  },
+  "udp|{\"rfc\":8085,\"section\":\"1\"}|they do not establish end-to-end connections between communicating end systems": {
+    "status": "verified"
+  },
+  "udp|{\"rfc\":8085,\"section\":\"3.3\"}|UDP does not provide any reliability, e.g., it does not retransmit any lost packets": {
+    "status": "verified"
+  },
+  "udp|{\"rfc\":768,\"section\":\"whole\"}|delivery and duplicate protection are not guaranteed": {
+    "status": "verified"
+  },
+  "udp|{\"rfc\":8085,\"section\":\"1\"}|it provides no inherent congestion control mechanisms": {
+    "status": "verified"
+  },
+  "udp|{\"rfc\":8085,\"section\":\"1\"}|limited to a maximum payload of 65,507 bytes for IPv4 and 65,527 bytes for IPv6": {
+    "status": "verified"
+  },
+  "udp|{\"rfc\":768,\"section\":\"whole\"}|An all zero transmitted checksum value means that the transmitter generated no checksum": {
+    "status": "verified"
+  },
+  "udp|{\"rfc\":8200,\"section\":\"8.1\"}|originated by an IPv6 node is that the UDP checksum is not optional": {
+    "status": "verified"
+  },
+  "udp|{\"rfc\":768,\"section\":\"whole\"}|This is protocol 17 (21 octal) when used in the Internet Protocol": {
+    "status": "verified"
+  },
+  "udp|{\"rfc\":8200,\"section\":\"2\"}|a protocol layer immediately above IPv6. Examples are transport protocols such as TCP and UDP": {
+    "status": "verified"
+  },
+  "vlan|{\"rfc\":7348,\"section\":\"3.1\"}|Virtual LANs (VLANs) to provide broadcast isolation": {
+    "status": "verified"
+  },
+  "vlan|{\"rfc\":7348,\"section\":\"3.1\"}|A 12-bit VLAN ID is used in the Ethernet data frames to divide the larger Layer 2 network into multiple broadcast domains.": {
+    "status": "verified"
+  },
+  "vlan|{\"rfc\":7348,\"section\":\"3.1\"}|many data centers that require fewer than 4094 VLANs": {
+    "status": "verified"
+  },
+  "vlan|{\"rfc\":9542,\"section\":\"3\"}|a prefix whose type is identified by an EtherType": {
+    "status": "verified"
+  },
+  "vlan|{\"rfc\":9542,\"section\":\"3\"}|It provides customer VLAN and priority information for a frame.": {
+    "status": "verified"
+  },
+  "vlan|{\"rfc\":7042,\"section\":\"B.2\"}|0x8100 IEEE Std 802.1Q - Customer VLAN Tag Type": {
+    "status": "verified"
+  },
+  "vlan|{\"rfc\":7042,\"section\":\"B.2\"}|0x88A8 IEEE Std 802.1Q - Service VLAN tag identifier (S-Tag)": {
+    "status": "verified"
+  },
+  "vlan|{\"rfc\":9542,\"section\":\"3\"}|The concept of EtherType labeling has been extended to labeling by Ethernet \"tags\".": {
+    "status": "verified"
+  },
+  "wifi|{\"rfc\":5416,\"section\":\"1\"}|the IEEE 802.11 Wireless Local Area Network protocol": {
+    "status": "verified"
+  },
+  "wifi|{\"rfc\":5416,\"section\":\"1.3\"}|A device that contains an IEEE 802.11 conformant medium access control (MAC) and physical layer (PHY) interface": {
+    "status": "verified"
+  },
+  "wifi|{\"rfc\":5416,\"section\":\"1.3\"}|A set of stations controlled by a single coordination function.": {
+    "status": "verified"
+  },
+  "wifi|{\"rfc\":5416,\"section\":\"1.3\"}|an existing, non-IEEE 802.11 local area network (via a portal)": {
+    "status": "verified"
+  },
+  "wifi|{\"rfc\":5416,\"section\":\"1\"}|the WiFi Alliance created interim pseudo-standards specifications": {
+    "status": "verified"
+  },
+  "wifi|{\"ieee\":\"802.11\"}|": {
+    "status": "ieee"
+  }
+}

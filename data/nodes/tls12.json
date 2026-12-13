@@ -1,0 +1,71 @@
+{
+  "id": "tls12",
+  "name": "TLS 1.2",
+  "fullName": "Transport Layer Security Version 1.2",
+  "kind": "protocol",
+  "role": "security",
+  "band": "tls",
+  "specs": [{ "rfc": 5246 }],
+  "summary": "TCP などの信頼できる運び役の上で、二者間の通信を暗号化・改ざん検知・相手認証する仕組み（2008 年版）。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "下のレコードプロトコルと、その上のハンドシェイクプロトコルの 2 層で構成される。",
+      "cite": { "rfc": 5246, "section": "1" },
+      "quote": "composed of two layers: the TLS Record Protocol and the TLS Handshake Protocol"
+    },
+    {
+      "text": "ハンドシェイクでは、アプリケーションが最初の 1 バイトを送受信する前に、暗号アルゴリズムと鍵を取り決め、互いを認証できる。",
+      "cite": { "rfc": 5246, "section": "1" },
+      "quote": "negotiate an encryption algorithm and cryptographic keys before the application protocol transmits or receives its first byte of data"
+    },
+    {
+      "text": "特定のアプリケーションプロトコルに依存せず、上位のプロトコルは TLS の上に透過的に載れる。",
+      "cite": { "rfc": 5246, "section": "1" },
+      "quote": "Higher-level protocols can layer on top of the TLS protocol transparently."
+    },
+    {
+      "text": "ハンドシェイクは hello メッセージの交換で始まり、アルゴリズムの合意・乱数の交換・セッション再開の確認を行う。",
+      "cite": { "rfc": 5246, "section": "7.3" },
+      "quote": "Exchange hello messages to agree on algorithms, exchange random values, and check for session resumption"
+    },
+    {
+      "text": "以前のセッションを再開する場合は、ServerHello の後すぐに双方が ChangeCipherSpec を送って Finished に進む、短縮したハンドシェイクになる。",
+      "cite": { "rfc": 5246, "section": "7.3" },
+      "quote": "both client and server MUST send ChangeCipherSpec messages and proceed directly to Finished messages"
+    },
+    {
+      "text": "レコード層は、運ぶデータを 2^14 バイト以下の塊に分ける。",
+      "cite": { "rfc": 5246, "section": "6.2.1" },
+      "quote": "carrying data in chunks of 2^14 bytes or less"
+    },
+    {
+      "text": "TLS 1.1 からの主な変更の一つとして、認証付き暗号（AEAD）のモードに対応した。",
+      "cite": { "rfc": 5246, "section": "1.2" },
+      "quote": "Addition of support for authenticated encryption with additional data modes."
+    },
+    {
+      "text": "アプリケーション側の規格で別の定めがない限り、暗号スイート TLS_RSA_WITH_AES_128_CBC_SHA の実装が必須。",
+      "cite": { "rfc": 5246, "section": "9" },
+      "quote": "a TLS-compliant application MUST implement the cipher suite TLS_RSA_WITH_AES_128_CBC_SHA"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "tcp",
+      "text": "TLS のレコードプロトコルは、TCP のような信頼できるトランスポートの上に載る。",
+      "cite": { "rfc": 5246, "section": "1" },
+      "quote": "layered on top of some reliable transport protocol (e.g., TCP [TCP])"
+    },
+    {
+      "type": "readFirst",
+      "to": "tcp",
+      "text": "TLS が「信頼できる運び役」に何を任せているかは、TCP を先に知っておくと分かりやすい。"
+    }
+  ],
+  "memo": [
+    "必須の暗号スイートが RSA 鍵交換（TLS_RSA_...）である点は、TLS 1.3 で静的 RSA が削除されたことと見比べると、両バージョンの設計の違いがよく分かる。",
+    "フルハンドシェイクの図（§7.3 Figure 1）と TLS 1.3 のハンドシェイクの図を並べて、往復の数と暗号化される範囲の違いを確かめると学びが多い。"
+  ]
+}

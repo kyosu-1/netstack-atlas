@@ -1,0 +1,104 @@
+{
+  "id": "icmp",
+  "name": "ICMP",
+  "fullName": "Internet Control Message Protocol",
+  "kind": "protocol",
+  "role": "base",
+  "band": "transport",
+  "specs": [
+    {
+      "rfc": 792
+    }
+  ],
+  "summary": "IPv4 の配送で起きた問題（宛先に届かない、TTL 切れなど）の報告や、到達確認（ping）に使う制御用のメッセージ。",
+  "placementNote": "慣習的には IP 層（L3）の一部として扱われ、RFC でも IP と不可分のものとされる。ただし ICMP のメッセージ自体は IP データグラムに入れて運ばれるので、運ばれ方を優先してトランスポートの高さに置く。",
+  "facts": [
+    {
+      "text": "IP をあたかも上位のプロトコルであるかのように使って運ばれるが、実際には IP と不可分の一部である。",
+      "cite": {
+        "rfc": 792,
+        "section": "whole"
+      },
+      "quote": "uses the basic support of IP as if it were a higher level protocol, however, ICMP is actually an integral part of IP"
+    },
+    {
+      "text": "目的は通信環境で起きた問題を知らせることであり、IP を信頼性のあるものにすることではない。",
+      "cite": {
+        "rfc": 792,
+        "section": "whole"
+      },
+      "quote": "provide feedback about problems in the communication environment, not to make IP reliable"
+    },
+    {
+      "text": "ICMP メッセージを運ぶ IP ヘッダの Protocol フィールドの値は 1。",
+      "cite": {
+        "rfc": 792,
+        "section": "whole"
+      },
+      "quote": "Protocol ICMP = 1"
+    },
+    {
+      "text": "メッセージはエラーメッセージ（Destination Unreachable、Time Exceeded など）と問い合わせメッセージ（Echo など）の 2 種類に分かれる。",
+      "cite": {
+        "rfc": 1812,
+        "section": "4.3.1"
+      },
+      "quote": "ICMP messages are grouped in two classes"
+    },
+    {
+      "text": "ルーターは、宛先への経路が一切なく（デフォルト経路もなく）転送できないパケットについて、Destination Unreachable（Code 0: Network Unreachable）を生成しなければならない。",
+      "cite": {
+        "rfc": 1812,
+        "section": "4.3.3.1"
+      },
+      "quote": "the router MUST generate a Destination Unreachable, Code 0 (Network Unreachable) ICMP message"
+    },
+    {
+      "text": "転送中に TTL が 0 になったパケットは捨てられ、宛先がマルチキャストでなければ、ルーターは送信元に Time Exceeded を送らなければならない。",
+      "cite": {
+        "rfc": 1812,
+        "section": "5.3.1"
+      },
+      "quote": "router MUST send an ICMP Time Exceeded message, Code 0 (TTL Exceeded in Transit) message to the source"
+    },
+    {
+      "text": "ルーターは Echo Request を受け取って Echo Reply を返す機能を実装しなければならない。",
+      "cite": {
+        "rfc": 1812,
+        "section": "4.3.3.6"
+      },
+      "quote": "A router MUST implement an ICMP Echo server function that receives Echo Requests sent to the router"
+    },
+    {
+      "text": "ICMP エラーメッセージを受け取ったことに対して、ICMP エラーメッセージを送ってはならない。",
+      "cite": {
+        "rfc": 1812,
+        "section": "4.3.2.7"
+      },
+      "quote": "An ICMP error message MUST NOT be sent as the result of receiving: o An ICMP error message"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "ipv4",
+      "text": "ICMP メッセージは基本の IP ヘッダを付けて送られる（IP データグラムのデータ部分に入る）。",
+      "cite": {
+        "rfc": 792,
+        "section": "whole"
+      },
+      "quote": "ICMP messages are sent using the basic IP header"
+    },
+    {
+      "type": "readFirst",
+      "to": "ipv4",
+      "text": "TTL やフラグメントなど IPv4 ヘッダの役割を先に知っておくと、どの ICMP メッセージが何を報告しているのか読みやすい。"
+    }
+  ],
+  "memo": [
+    "主たる仕様は RFC 792（1981 年、節番号なし）。ルーターでの具体的な振る舞い（いつどのメッセージを送るか）は RFC 1812（IPv4 ルーターの要件）が詳しく、事実の一部はそちらを出典にしている。",
+    "IP プロトコル番号 1 で IP に直接乗る、というのがトランスポートの高さに置く根拠。「IP の一部」という慣習的な説明と、「IP に運ばれる」という事実は両立する。",
+    "ping は Echo Request / Echo Reply、traceroute は TTL を 1 ずつ増やして Time Exceeded を集める、と道具と結びつけると覚えやすい（RFC 1812 §5.3.1 には traceroute が Time Exceeded に依存しているとある）。",
+    "IPv6 版は別のプロトコル（ICMPv6）。番号も変わり、近隣探索（NDP）まで担うなど役割が広い。"
+  ]
+}

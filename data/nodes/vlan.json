@@ -1,0 +1,70 @@
+{
+  "id": "vlan",
+  "name": "VLAN",
+  "fullName": "Virtual LAN (IEEE 802.1Q)",
+  "kind": "protocol",
+  "role": "base",
+  "band": "link",
+  "specs": [
+    { "ieee": "802.1Q", "title": "IEEE 802.1Q Bridges and Bridged Networks", "url": "https://standards.ieee.org/ieee/802.1Q/" }
+  ],
+  "summary": "Ethernet フレームに「タグ」を差し込み、1 つの物理的な LAN を複数のブロードキャストドメインに分ける仕組み。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "VLAN は、レイヤ 2 のネットワークでブロードキャストの届く範囲を分離するために使われる。",
+      "cite": { "rfc": 7348, "section": "3.1" },
+      "quote": "Virtual LANs (VLANs) to provide broadcast isolation"
+    },
+    {
+      "text": "Ethernet フレームに 12 ビットの VLAN ID を入れ、大きなレイヤ 2 ネットワークを複数のブロードキャストドメインに分ける。",
+      "cite": { "rfc": 7348, "section": "3.1" },
+      "quote": "A 12-bit VLAN ID is used in the Ethernet data frames to divide the larger Layer 2 network into multiple broadcast domains."
+    },
+    {
+      "text": "VLAN の数は 4094 までで、これより少ない数で足りるデータセンターでは問題なく使われてきた。",
+      "cite": { "rfc": 7348, "section": "3.1" },
+      "quote": "many data centers that require fewer than 4094 VLANs"
+    },
+    {
+      "text": "Ethernet の「タグ」とは、種類を EtherType で示す前置きの部分で、その後ろに別のタグか、本来の EtherType などが続く。",
+      "cite": { "rfc": 9542, "section": "3" },
+      "quote": "a prefix whose type is identified by an EtherType"
+    },
+    {
+      "text": "代表的なタグが C-Tag（以前の呼び名は Q-Tag）で、フレームに顧客 VLAN と優先度の情報を与える。",
+      "cite": { "rfc": 9542, "section": "3" },
+      "quote": "It provides customer VLAN and priority information for a frame."
+    },
+    {
+      "text": "C-Tag を示す EtherType は 0x8100 である。",
+      "cite": { "rfc": 7042, "section": "B.2" },
+      "quote": "0x8100 IEEE Std 802.1Q - Customer VLAN Tag Type"
+    },
+    {
+      "text": "サービス事業者向けの S-Tag には別の EtherType 0x88A8 が割り当てられている。",
+      "cite": { "rfc": 7042, "section": "B.2" },
+      "quote": "0x88A8 IEEE Std 802.1Q - Service VLAN tag identifier (S-Tag)"
+    }
+  ],
+  "edges": [
+    {
+      "type": "extends",
+      "to": "ethernet",
+      "text": "Ethernet の EtherType による種別表示を「タグ」に広げたもの。タグも EtherType で識別される。",
+      "cite": { "rfc": 9542, "section": "3" },
+      "quote": "The concept of EtherType labeling has been extended to labeling by Ethernet \"tags\"."
+    },
+    {
+      "type": "readFirst",
+      "to": "ethernet",
+      "text": "EtherType とフレームの並びを先に押さえると、タグがどこに入るかが分かる。"
+    }
+  ],
+  "memo": [
+    "0x8100 は本来 EtherType が来る位置に入る。VLAN を知らない機器から見ると「見知らぬ種別のフレーム」に見える。",
+    "S-Tag の外側に C-Tag を重ねる二重タグは俗に QinQ と呼ばれる。",
+    "4094 という上限が、VXLAN（24 ビットの識別子）のような仕組みが生まれた動機の一つ（RFC 7348 §3.1）。",
+    "EtherType の一覧（0x8100 など）は RFC 7042 の付録にあったが、後継の RFC 9542 では一覧が削られたため、旧版を出典にしている。"
+  ]
+}

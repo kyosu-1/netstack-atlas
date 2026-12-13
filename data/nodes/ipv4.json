@@ -1,0 +1,97 @@
+{
+  "id": "ipv4",
+  "name": "IPv4",
+  "fullName": "Internet Protocol version 4",
+  "kind": "protocol",
+  "role": "base",
+  "band": "ip",
+  "specs": [
+    {
+      "rfc": 791
+    }
+  ],
+  "summary": "32 ビットのアドレスで宛先を指定し、ネットワークをまたいでデータグラムを届けるインターネットの土台。信頼性は上の層に任せる。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "IP の基本機能は、アドレス付けと分割（フラグメンテーション）の 2 つである。",
+      "cite": {
+        "rfc": 791,
+        "section": "1.4"
+      },
+      "quote": "The internet protocol implements two basic functions: addressing and fragmentation."
+    },
+    {
+      "text": "到達の信頼性・フロー制御・順序制御などを補う仕組みは持たない（それらは TCP など上の層の役目）。",
+      "cite": {
+        "rfc": 791,
+        "section": "1.2"
+      },
+      "quote": "There are no mechanisms to augment end-to-end data reliability, flow control, sequencing"
+    },
+    {
+      "text": "アドレスは 4 オクテット（32 ビット）の固定長である。",
+      "cite": {
+        "rfc": 791,
+        "section": "2.3"
+      },
+      "quote": "Addresses are fixed length of four octets (32 bits)."
+    },
+    {
+      "text": "ヘッダの Protocol フィールドは、データ部分に入っている次の層のプロトコル（TCP、UDP など）を示す。",
+      "cite": {
+        "rfc": 791,
+        "section": "3.1"
+      },
+      "quote": "This field indicates the next level protocol used in the data portion"
+    },
+    {
+      "text": "TTL（Time to Live）は、データグラムを処理するたびに少なくとも 1 減らされ、0 になったデータグラムは破棄される。",
+      "cite": {
+        "rfc": 791,
+        "section": "3.1"
+      },
+      "quote": "If this field contains the value zero, then the datagram must be destroyed."
+    },
+    {
+      "text": "ヘッダチェックサムはヘッダだけを対象とし、データ部分は検査しない。",
+      "cite": {
+        "rfc": 791,
+        "section": "3.1"
+      },
+      "quote": "A checksum on the header only."
+    },
+    {
+      "text": "ヘッダの DF ビットが 1 のデータグラムは、途中で分割してはならない（Don't Fragment）。",
+      "cite": {
+        "rfc": 791,
+        "section": "3.1"
+      },
+      "quote": "(DF) 0 = May Fragment, 1 = Don't Fragment"
+    },
+    {
+      "text": "すべてのホストは、576 オクテットまでのデータグラムを受け取れなければならない。",
+      "cite": {
+        "rfc": 791,
+        "section": "3.1"
+      },
+      "quote": "All hosts must be prepared to accept datagrams of up to 576 octets"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "ethernet",
+      "text": "Ethernet 上では、IPv4 データグラムは種別欄が 0x0800 の Ethernet フレームの中身として運ばれる。",
+      "cite": {
+        "rfc": 894,
+        "section": "whole"
+      },
+      "quote": "The type field of the Ethernet frame must contain the value hexadecimal 0800."
+    }
+  ],
+  "memo": [
+    "RFC 791 にはアドレスの「クラス A/B/C」が書かれているが、現在は CIDR（RFC 4632）でプレフィックス長を自由に決める方式に置き換わっている。",
+    "DF ビットは PMTUD（経路 MTU 探索）の要。分割を禁じておき、通れなかったら ICMP で知らせてもらう。"
+  ]
+}

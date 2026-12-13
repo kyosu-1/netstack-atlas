@@ -1,0 +1,85 @@
+{
+  "id": "quic",
+  "name": "QUIC",
+  "fullName": "QUIC: A UDP-Based Multiplexed and Secure Transport",
+  "kind": "protocol",
+  "role": "base",
+  "band": "transport",
+  "specs": [{ "rfc": 9000 }],
+  "summary": "UDP の上に作られた、暗号化が組み込まれた多重化トランスポートプロトコル。HTTP/3 の運び役。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "安全な汎用トランスポートプロトコルである。",
+      "cite": { "rfc": 9000, "section": "1" },
+      "quote": "QUIC is a secure general-purpose transport protocol"
+    },
+    {
+      "text": "コネクション型のプロトコルで、クライアントとサーバーの間に状態を持ったやり取りを作る。",
+      "cite": { "rfc": 9000, "section": "1" },
+      "quote": "QUIC is a connection-oriented protocol that creates a stateful interaction between a client and server"
+    },
+    {
+      "text": "ハンドシェイクに TLS（1.3）のハンドシェイクを組み込み、暗号と通信条件の交渉を一度に行う。パケットの保護には独自の枠組みを使う。",
+      "cite": { "rfc": 9000, "section": "1" },
+      "quote": "QUIC integrates the TLS handshake [TLS13], although using a customized framing for protecting packets"
+    },
+    {
+      "text": "クライアントがすぐにデータを送れる選択肢（0-RTT）があるが、それには事前のやり取りや設定が必要。",
+      "cite": { "rfc": 9000, "section": "1" },
+      "quote": "an option for clients to send data immediately (0-RTT), which requires some form of prior communication or configuration to enable"
+    },
+    {
+      "text": "各パケット全体を認証し、パケットのできるかぎり多くの部分を暗号化する。",
+      "cite": { "rfc": 9000, "section": "1" },
+      "quote": "QUIC authenticates the entirety of each packet and encrypts as much of each packet as is practical"
+    },
+    {
+      "text": "1 つのコネクションの中に複数のストリームを持つ。ストリームは軽量で順序づけられたバイトストリームで、単方向と双方向がある。",
+      "cite": { "rfc": 9000, "section": "2" },
+      "quote": "Streams in QUIC provide a lightweight, ordered byte-stream abstraction to an application"
+    },
+    {
+      "text": "ストリームをまたいだ head-of-line ブロッキングを避けられる。パケットが失われても、止まるのはそのパケットにデータを載せていたストリームだけで、他のストリームは進める。",
+      "cite": { "rfc": 9000, "section": "13" },
+      "quote": "One of the benefits of QUIC is avoidance of head-of-line blocking across multiple streams"
+    },
+    {
+      "text": "コネクション ID を使うことで、IP アドレスやポートが変わっても（新しいネットワークへの移動など）コネクションを保ち続けられる（コネクションマイグレーション）。",
+      "cite": { "rfc": 9000, "section": "9" },
+      "quote": "The use of a connection ID allows connections to survive changes to endpoint addresses (IP address and port)"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "udp",
+      "text": "QUIC のパケットは UDP データグラムに入れて運ばれる。既存のシステムやネットワークに展開しやすくするため。",
+      "cite": { "rfc": 9000, "section": "1" },
+      "quote": "QUIC packets are carried in UDP datagrams [UDP] to better facilitate deployment in existing systems and networks"
+    },
+    {
+      "type": "uses",
+      "to": "quictls",
+      "text": "QUIC の安全性は TLS を部品として使って実現する。その組み込み方を定めるのが RFC 9001。",
+      "cite": { "rfc": 9001, "section": "1" },
+      "quote": "This document describes how TLS acts as a security component of QUIC"
+    },
+    {
+      "type": "readFirst",
+      "to": "tcp",
+      "text": "TCP のコネクション・再送・順序制御を先に知っておくと、QUIC がそれを UDP の上でどう作り直したかが見える。"
+    },
+    {
+      "type": "readFirst",
+      "to": "tls13",
+      "text": "TLS 1.3 のハンドシェイク（1-RTT、0-RTT）を先に押さえると、QUIC のハンドシェイクが読みやすい。"
+    }
+  ],
+  "memo": [
+    "TCP の上の HTTP/2 は、1 つのパケットが失われると全ストリームが待たされる（TCP は 1 本のバイトストリームなので）。QUIC はストリームごとに順序を管理することでこれを避けた。",
+    "TCP + TLS では「TCP のハンドシェイク → TLS のハンドシェイク」と往復が重なるが、QUIC は 1 回のハンドシェイクで両方を済ませる。新規接続は多くの場合 1 往復（1-RTT）で暗号化した通信を始められる（RFC 9001 §1 の TLS 1.3 の説明）。",
+    "UDP の上に作ったのは、新しい IP プロトコル番号では途中の機器（NAT やファイアウォール）を通れないことが多いため、と読める（RFC 9000 §1 の「展開しやすくするため」）。",
+    "輻輳制御と損失回復は別の仕様（RFC 9002）。TCP の輻輳制御とほぼ同じ考え方なので、輻輳制御のノードと合わせて読むとよい。"
+  ]
+}

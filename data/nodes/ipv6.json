@@ -1,0 +1,102 @@
+{
+  "id": "ipv6",
+  "name": "IPv6",
+  "fullName": "Internet Protocol version 6",
+  "kind": "protocol",
+  "role": "base",
+  "band": "ip",
+  "specs": [
+    {
+      "rfc": 8200
+    }
+  ],
+  "summary": "IPv4 の後継。アドレスを 128 ビットに広げ、ヘッダを簡素化し、オプションを拡張ヘッダとして外に出した。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "IPv6 は IPv4 の後継として設計された新しい版の IP である。",
+      "cite": {
+        "rfc": 8200,
+        "section": "1"
+      },
+      "quote": "designed as the successor to IP version 4 (IPv4)"
+    },
+    {
+      "text": "IP アドレスの長さを 32 ビットから 128 ビットに広げた。",
+      "cite": {
+        "rfc": 8200,
+        "section": "1"
+      },
+      "quote": "IPv6 increases the IP address size from 32 bits to 128 bits"
+    },
+    {
+      "text": "IPv4 のヘッダにあったフィールドの一部を削るか任意にして、ヘッダを簡素化した。",
+      "cite": {
+        "rfc": 8200,
+        "section": "1"
+      },
+      "quote": "Some IPv4 header fields have been dropped or made optional"
+    },
+    {
+      "text": "任意の情報は、IPv6 ヘッダと上位層ヘッダの間に置かれる別のヘッダ（拡張ヘッダ）に入れる。",
+      "cite": {
+        "rfc": 8200,
+        "section": "4"
+      },
+      "quote": "optional internet-layer information is encoded in separate headers"
+    },
+    {
+      "text": "Next Header フィールドは IPv6 ヘッダの直後に続くヘッダの種類を示し、IPv4 の Protocol フィールドと同じ番号を使う。",
+      "cite": {
+        "rfc": 8200,
+        "section": "3"
+      },
+      "quote": "Uses the same values as the IPv4 Protocol field"
+    },
+    {
+      "text": "Hop Limit は、パケットを転送するノードごとに 1 ずつ減らされる（IPv4 の TTL に相当）。",
+      "cite": {
+        "rfc": 8200,
+        "section": "3"
+      },
+      "quote": "Decremented by 1 by each node that forwards the packet."
+    },
+    {
+      "text": "IPv4 と違い、分割（フラグメンテーション）は送信元だけが行い、途中のルーターは行わない。",
+      "cite": {
+        "rfc": 8200,
+        "section": "4.5"
+      },
+      "quote": "fragmentation in IPv6 is performed only by source nodes, not by routers"
+    },
+    {
+      "text": "インターネットのすべてのリンクは 1280 オクテット以上の MTU を持つことが求められる（IPv6 の最小リンク MTU）。",
+      "cite": {
+        "rfc": 8200,
+        "section": "5"
+      },
+      "quote": "every link in the Internet have an MTU of 1280 octets or greater"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "ethernet",
+      "text": "Ethernet 上では、IPv6 パケットは EtherType 86DD（16 進）のフレームの中身として運ばれる。",
+      "cite": {
+        "rfc": 2464,
+        "section": "3"
+      },
+      "quote": "the Ethernet type code, which must contain the value 86DD hexadecimal"
+    },
+    {
+      "type": "readFirst",
+      "to": "ipv4",
+      "text": "IPv4 のヘッダ（TTL、Protocol、分割）を知っていると、IPv6 で何を変えたのかが読み取りやすい。"
+    }
+  ],
+  "memo": [
+    "ルーターが分割しないので、送信元は経路の MTU を知る必要がある。そのため IPv6 では PMTUD（RFC 8201）の重要度が IPv4 より高い。",
+    "Next Header の連鎖で拡張ヘッダを数珠つなぎにする設計は、IPv4 のオプション欄より読み飛ばしやすい（ルーターが見なくて済む）のが狙い。"
+  ]
+}

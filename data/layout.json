@@ -1,0 +1,23 @@
+{
+  "_comment": "地図上の配置。bands の各段は下の行から順に並んだ行の配列。行は 12 列のグリッドで、null は空きマス。縦の位置は『何の上に乗るか』のルールで scripts/lib/data.mjs が検査する。",
+  "columns": 12,
+  "bands": {
+    "link": [
+      [null, null, null, "ethernet", null, "vlan", null, "wifi", null, null, null, null]
+    ],
+    "ip": [
+      ["arp", null, "ipv4", null, "pmtud", "nat", null, null, null, "ipv6", null, null]
+    ],
+    "transport": [
+      ["ospf", "icmp", null, "tcp", "congestion", null, null, "udp", null, null, "icmpv6", null],
+      [null, null, null, null, null, null, null, null, null, "quic", null, null]
+    ],
+    "tls": [
+      [null, null, "tls12", "tls13", null, null, null, null, null, "quictls", null, null]
+    ],
+    "app": [
+      ["bgp", "ssh", "http11", "http2", "dot", "dns", "dnssec", "dhcp", "ntp", "http3", "ndp", null],
+      [null, null, null, "httpsem", "doh", null, null, null, null, null, null, null]
+    ]
+  }
+}

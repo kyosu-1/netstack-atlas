@@ -1,0 +1,113 @@
+{
+  "id": "udp",
+  "name": "UDP",
+  "fullName": "User Datagram Protocol",
+  "kind": "protocol",
+  "role": "base",
+  "band": "transport",
+  "specs": [
+    {
+      "rfc": 768
+    }
+  ],
+  "summary": "コネクションを張らず、データグラムを 1 つずつ送るだけの最小限のトランスポートプロトコル。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "最小限で、信頼性のない、ベストエフォートのメッセージ（データグラム）単位の運び役を、IP の上で動きたいアプリケーションに提供する。",
+      "cite": {
+        "rfc": 8085,
+        "section": "1"
+      },
+      "quote": "provides a minimal, unreliable, best-effort, message-passing transport to applications"
+    },
+    {
+      "text": "通信する端末どうしの間でエンドツーエンドのコネクションを確立しない。",
+      "cite": {
+        "rfc": 8085,
+        "section": "1"
+      },
+      "quote": "they do not establish end-to-end connections between communicating end systems"
+    },
+    {
+      "text": "信頼性を提供せず、失われたパケットを再送しない。信頼性が必要なアプリケーションは自分で仕組みを実装する必要がある。",
+      "cite": {
+        "rfc": 8085,
+        "section": "3.3"
+      },
+      "quote": "UDP does not provide any reliability, e.g., it does not retransmit any lost packets"
+    },
+    {
+      "text": "配達も、重複の防止も保証されない。順序どおりの確実な配達が必要なアプリケーションは TCP を使うべきとされる。",
+      "cite": {
+        "rfc": 768,
+        "section": "whole"
+      },
+      "quote": "delivery and duplicate protection are not guaranteed"
+    },
+    {
+      "text": "UDP 自体には輻輳制御の仕組みがない。",
+      "cite": {
+        "rfc": 8085,
+        "section": "1"
+      },
+      "quote": "it provides no inherent congestion control mechanisms"
+    },
+    {
+      "text": "1 つの UDP データグラムは 1 つの IP パケットで運ばれるため、ペイロードの上限は IPv4 で 65,507 バイト、IPv6 で 65,527 バイト。",
+      "cite": {
+        "rfc": 8085,
+        "section": "1"
+      },
+      "quote": "limited to a maximum payload of 65,507 bytes for IPv4 and 65,527 bytes for IPv6"
+    },
+    {
+      "text": "（IPv4 では）送られてきたチェックサムが全部 0 なら、それは送信側がチェックサムを計算しなかったことを意味する。",
+      "cite": {
+        "rfc": 768,
+        "section": "whole"
+      },
+      "quote": "An all zero transmitted checksum value means that the transmitter generated no checksum"
+    },
+    {
+      "text": "IPv6 上では、UDP のチェックサムは原則として省略できない。",
+      "cite": {
+        "rfc": 8200,
+        "section": "8.1"
+      },
+      "quote": "originated by an IPv6 node is that the UDP checksum is not optional"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "ipv4",
+      "text": "IP で使うときのプロトコル番号は 17。",
+      "cite": {
+        "rfc": 768,
+        "section": "whole"
+      },
+      "quote": "This is protocol 17 (21 octal) when used in the Internet Protocol"
+    },
+    {
+      "type": "ridesOn",
+      "to": "ipv6",
+      "text": "IPv6 の仕様は、IPv6 の直上の層（upper layer）の例として UDP を挙げている。",
+      "cite": {
+        "rfc": 8200,
+        "section": "2"
+      },
+      "quote": "a protocol layer immediately above IPv6. Examples are transport protocols such as TCP and UDP"
+    },
+    {
+      "type": "readFirst",
+      "to": "tcp",
+      "text": "TCP が提供するもの（コネクション・信頼性・順序・輻輳制御）を先に知ると、UDP が「何をしないか」がはっきりする。"
+    }
+  ],
+  "memo": [
+    "主たる仕様の RFC 768（1980 年）は 3 ページしかなく、節番号もない。一度通読するとよい。UDP の性質を今の言葉で整理した RFC 8085（UDP の使い方の指針、BCP 145）も事実の出典に使っている。",
+    "UDP は「ポート番号付きの IP」くらいに薄い。信頼性や輻輳制御が要るなら上に乗るもの（QUIC、DNS の再送など）が自分で持つ。QUIC が UDP の上に作られているのはこの薄さのため。",
+    "IPv4 の 0 = チェックサムなし、IPv6 では原則必須、という違いは IPv6 のヘッダにチェックサムがないことと関係している（RFC 8200 §8.1）。"
+  ]
+}

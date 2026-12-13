@@ -1,0 +1,85 @@
+{
+  "id": "http2",
+  "name": "HTTP/2",
+  "fullName": "HTTP/2",
+  "kind": "protocol",
+  "role": "web",
+  "band": "app",
+  "specs": [{ "rfc": 9113 }],
+  "summary": "HTTP の意味論をバイナリのフレームで運び、1 本の TCP 接続の上で複数のリクエストを並行してやり取りする HTTP のバージョン。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "バイナリ形式のフレームを使うことで、メッセージをより効率よく処理できる。",
+      "cite": { "rfc": 9113, "section": "1" },
+      "quote": "enables more efficient processing of messages through use of binary message framing"
+    },
+    {
+      "text": "すべてのフレームは固定長 9 オクテットのヘッダで始まる。",
+      "cite": { "rfc": 9113, "section": "4.1" },
+      "quote": "All frames begin with a fixed 9-octet header"
+    },
+    {
+      "text": "1 本の HTTP/2 接続の中に複数のストリームを同時に開き、両端は複数のストリームのフレームを混ぜて送れる（多重化）。",
+      "cite": { "rfc": 9113, "section": "5" },
+      "quote": "A single HTTP/2 connection can contain multiple concurrently open streams, with either endpoint interleaving frames from multiple streams"
+    },
+    {
+      "text": "ストリームはおおむね互いに独立しており、ある要求や応答が止まっても他のストリームは進められる。",
+      "cite": { "rfc": 9113, "section": "2" },
+      "quote": "Streams are largely independent of each other, so a blocked or stalled request or response does not prevent progress on other streams"
+    },
+    {
+      "text": "ただし TCP レベルの head-of-line blocking はこのプロトコルでは解決されていない。",
+      "cite": { "rfc": 9113, "section": "1" },
+      "quote": "TCP head-of-line blocking is not addressed by this protocol"
+    },
+    {
+      "text": "HTTP/1.x と比べて、使う TCP 接続の数を減らせる。",
+      "cite": { "rfc": 9113, "section": "1" },
+      "quote": "fewer TCP connections can be used in comparison to HTTP/1.x"
+    },
+    {
+      "text": "HTTP のフィールド（ヘッダ）は HEADERS などのフレームで運ばれ、HPACK で圧縮される。",
+      "cite": { "rfc": 9113, "section": "8.2" },
+      "quote": "are conveyed by HTTP/2 in the HEADERS, CONTINUATION, and PUSH_PROMISE frames, compressed with HPACK"
+    },
+    {
+      "text": "TLS の上で使う HTTP/2 は、ALPN などで \"h2\" という識別子で示される。",
+      "cite": { "rfc": 9113, "section": "3.1" },
+      "quote": "The string \"h2\" identifies the protocol where HTTP/2 uses Transport Layer Security (TLS)"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "tcp",
+      "text": "HTTP/2 は TCP 接続の上で動く。",
+      "cite": { "rfc": 9113, "section": "2" },
+      "quote": "HTTP/2 is a connection-oriented application-layer protocol that runs over a TCP connection ([TCP])"
+    },
+    {
+      "type": "ridesOn",
+      "to": "tls12",
+      "text": "TLS の上で使う HTTP/2 は、TLS 1.2 以上を使わなければならない（TLS 1.2 が最低ライン）。",
+      "cite": { "rfc": 9113, "section": "9.2" },
+      "quote": "Implementations of HTTP/2 MUST use TLS version 1.2 [TLS12] or higher for HTTP/2 over TLS."
+    },
+    {
+      "type": "ridesOn",
+      "to": "tls13",
+      "text": "https の URI へのリクエストでは、ALPN 拡張付きの TLS（参照先は TLS 1.3）を使う。",
+      "cite": { "rfc": 9113, "section": "3.2" },
+      "quote": "A client that makes a request to an \"https\" URI uses TLS [TLS13] with the ALPN extension [TLS-ALPN]."
+    },
+    {
+      "type": "readFirst",
+      "to": "http11",
+      "text": "HTTP/1.1 の「応答は順番どおり」という制約を先に知ると、ストリームと多重化の意味が分かる。"
+    }
+  ],
+  "memo": [
+    "アプリ層の head-of-line blocking はストリームで解消したが、下の TCP が 1 本のバイト列である以上、パケット損失による詰まりは残る。これを QUIC に任せて解消したのが HTTP/3。",
+    "HPACK は「順番どおりに届く」ことを前提にした圧縮方式。HTTP/3 で QPACK に置き換えられた理由と合わせて覚えるとよい。"
+  ]
+}

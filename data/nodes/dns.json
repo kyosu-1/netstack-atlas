@@ -1,0 +1,79 @@
+{
+  "id": "dns",
+  "name": "DNS",
+  "fullName": "Domain Name System",
+  "kind": "protocol",
+  "role": "naming",
+  "band": "app",
+  "specs": [{ "rfc": 1034 }, { "rfc": 1035 }],
+  "summary": "木構造の名前空間を多数のネームサーバーに分けて持ち、名前に結び付いた情報（IP アドレスなど）を引けるようにする仕組み。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "DNS は、木構造の名前空間と、その名前に結び付いたデータを定める。",
+      "cite": { "rfc": 1034, "section": "2.4" },
+      "quote": "specifications for a tree structured name space and data associated with the names"
+    },
+    {
+      "text": "ドメイン名は、そのノードから木の根までの経路上にあるラベルを並べたものである。",
+      "cite": { "rfc": 1034, "section": "3.1" },
+      "quote": "the list of the labels on the path from the node to the root of the tree"
+    },
+    {
+      "text": "ネームサーバーは木の構造と情報を保持するサーバープログラム。完全な情報を持つ範囲は「ゾーン」という単位にまとめられ、その範囲について権威（authority）を持つ。",
+      "cite": { "rfc": 1034, "section": "2.4" },
+      "quote": "Authoritative information is organized into units called ZONEs"
+    },
+    {
+      "text": "リゾルバーは、クライアントの求めに応じてネームサーバーから情報を引き出すプログラムである。",
+      "cite": { "rfc": 1034, "section": "2.4" },
+      "quote": "RESOLVERS are programs that extract information from name servers in response to client requests"
+    },
+    {
+      "text": "名前空間はノードの間で「切れ目（cut）」を入れてゾーンに分けられる。自分のゾーンを持つ組織は、その下にさらにサブゾーンを委任できる。",
+      "cite": { "rfc": 1034, "section": "4.2" },
+      "quote": "delegate new subzones under its zone"
+    },
+    {
+      "text": "ある名前に結び付いた情報は、個々のリソースレコード（RR）の集まりとして表される。",
+      "cite": { "rfc": 1034, "section": "3.6" },
+      "quote": "associated with a particular name is composed of separate resource records"
+    },
+    {
+      "text": "問い合わせにはオーバーヘッドが小さく性能の良いデータグラム（UDP）が好まれる。一方、ゾーンの更新（転送）は確実な転送が必要なので仮想回線（TCP）を使わなければならない。",
+      "cite": { "rfc": 1035, "section": "4.2" },
+      "quote": "datagrams are preferred for queries due to their lower overhead and better performance"
+    },
+    {
+      "text": "元の仕様では、UDP で運ぶメッセージは 512 バイトまで（IP・UDP ヘッダを除く）。それより長いメッセージは切り詰められ、ヘッダの TC ビットが立つ。",
+      "cite": { "rfc": 1035, "section": "4.2.1" },
+      "quote": "Messages carried by UDP are restricted to 512 bytes"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "udp",
+      "text": "DNS のメッセージは UDP の 53 番ポートで運ばれる（問い合わせの標準的な運ばれ方）。",
+      "cite": { "rfc": 1035, "section": "4.2" },
+      "quote": "datagram access using UDP [RFC-768] on UDP port 53 (decimal)"
+    },
+    {
+      "type": "ridesOn",
+      "to": "tcp",
+      "text": "DNS のメッセージは TCP の 53 番ポートでも運べる。ゾーン転送など確実さが要る場面で使う。",
+      "cite": { "rfc": 1035, "section": "4.2" },
+      "quote": "name server access using TCP [RFC-793] on server port 53 (decimal)"
+    },
+    {
+      "type": "readFirst",
+      "to": "udp",
+      "text": "問い合わせの多くは UDP で運ばれるので、UDP の「届く保証がない」性質を先に知っておくと再送や 512 バイト制限の話が分かりやすい。"
+    }
+  ],
+  "memo": [
+    "DNS の骨格は「名前空間（木）」「ネームサーバー（ゾーン単位で権威を持つ）」「リゾルバー（引きに行く側）」の三つ。RFC 1034 §2.4 自身がこの三つに分けて説明している。",
+    "512 バイト制限は 1987 年の元の仕様の話。現在は EDNS(0)（RFC 6891）でより大きな UDP メッセージを扱うのが普通で、DNSSEC はそれを前提にしている。",
+    "RFC 1034 は概念、RFC 1035 は実装（メッセージ形式・運ばれ方）と分担している。読む順も 1034 → 1035 が自然。"
+  ]
+}

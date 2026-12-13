@@ -1,0 +1,89 @@
+{
+  "id": "ethernet",
+  "name": "Ethernet",
+  "fullName": "Ethernet (IEEE 802.3)",
+  "kind": "protocol",
+  "role": "base",
+  "band": "link",
+  "specs": [
+    {
+      "ieee": "802.3",
+      "title": "IEEE 802.3 Ethernet",
+      "url": "https://standards.ieee.org/ieee/802.3/"
+    }
+  ],
+  "summary": "同じリンク（LAN）につながった機器どうしが、MAC アドレスで宛先を指定してフレームを送り合う有線の土台。中身が何かは EtherType で示す。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "Ethernet の機器を識別するのに最もよく使われるのは 48 ビットの MAC アドレスである。",
+      "cite": {
+        "rfc": 9542,
+        "section": "2.1"
+      },
+      "quote": "48-bit MAC \"addresses\" are the most commonly used Ethernet interface identifiers"
+    },
+    {
+      "text": "グローバルな MAC アドレスは、IEEE 登録機関が割り当てる先頭のプレフィックス（OUI など）と、その持ち主が割り当てる残りのビットでできている。",
+      "cite": {
+        "rfc": 9542,
+        "section": "2.1"
+      },
+      "quote": "an initial prefix assigned by the IEEE Registration Authority and additional bits assigned by the prefix owner"
+    },
+    {
+      "text": "MAC アドレスの先頭オクテットには特別なビットがあり、M ビットが 0 ならユニキャスト、1 ならグループ宛（マルチキャストまたはブロードキャスト）を表す。",
+      "cite": {
+        "rfc": 9542,
+        "section": "2.1.1"
+      },
+      "quote": "If it is a one, the address is groupcast (multicast or broadcast)."
+    },
+    {
+      "text": "宛先・送信元の MAC アドレスの直後に EtherType が置かれ、フレームの中身のプロトコル（IPv4 や IPv6 など）を示す。",
+      "cite": {
+        "rfc": 9542,
+        "section": "3"
+      },
+      "quote": "appears immediately after the destination and source MAC addresses"
+    },
+    {
+      "text": "EtherType は 16 ビットの識別子で、値は 0x0600 以上である。",
+      "cite": {
+        "rfc": 9542,
+        "section": "3"
+      },
+      "quote": "16-bit identifiers that, when considered as an unsigned integer, are equal to or larger than 0x0600"
+    },
+    {
+      "text": "同じ位置にフレーム長を入れる形式（LLC）もあり、その場合の長さは EtherType と取り違えられないよう 0x5DD 未満でなければならない。",
+      "cite": {
+        "rfc": 9542,
+        "section": "3"
+      },
+      "quote": "be less than 0x5DD, or it could be mistaken as an EtherType"
+    },
+    {
+      "text": "EtherType は IANA ではなく IEEE の登録機関が割り当てる。",
+      "cite": {
+        "rfc": 9542,
+        "section": "3"
+      },
+      "quote": "Neither EtherTypes nor LSAPs are assigned by IANA"
+    },
+    {
+      "text": "Ethernet で送る IP データグラムの最大長は 1500 オクテットである（いわゆる MTU 1500）。",
+      "cite": {
+        "rfc": 894,
+        "section": "whole"
+      },
+      "quote": "the maximum length of an IP datagram sent over an Ethernet is 1500 octets"
+    }
+  ],
+  "edges": [],
+  "memo": [
+    "EtherType の代表的な値は、IPv4 が 0x0800、ARP が 0x0806、IPv6 が 0x86DD。それぞれのノードの「上に乗る」線の出典に載せてある。",
+    "0x05DC（1500）以下なら長さ、0x0600 以上なら種別、という住み分けのおかげで、古い 802.3 の長さ形式と Ethernet II の種別形式が同じ線上に混在できる。",
+    "RFC 894 の該当文は前半が「データ部の minimum length は 1500」と書かれており、文脈からは maximum の誤記と読める。事実欄では後半の「IP データグラムの最大長は 1500」だけを引用している。"
+  ]
+}

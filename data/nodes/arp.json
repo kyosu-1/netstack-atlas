@@ -1,0 +1,104 @@
+{
+  "id": "arp",
+  "name": "ARP",
+  "fullName": "Address Resolution Protocol",
+  "kind": "protocol",
+  "role": "base",
+  "band": "ip",
+  "specs": [
+    {
+      "rfc": 826
+    }
+  ],
+  "summary": "同じリンク上で、IP アドレスから相手の MAC アドレス（ハードウェアアドレス）を調べるためのプロトコル。",
+  "placementNote": "慣習的には「L2.5」や L3 の補助役と呼ばれるが、ARP のメッセージは IP には乗らず、Ethernet フレームに直接入って運ばれる。運ばれ方に従い IP と同じ高さに置く。",
+  "facts": [
+    {
+      "text": "ARP は、＜プロトコル種別, 相手のプロトコルアドレス＞の組を 48 ビットの Ethernet アドレスに変換する。",
+      "cite": {
+        "rfc": 826,
+        "section": "whole"
+      },
+      "quote": "to convert the <protocol type, target protocol address> pair to a 48.bit Ethernet address"
+    },
+    {
+      "text": "変換したい組はまず表（いわゆる ARP キャッシュ）から探し、見つかればその Ethernet アドレスを使う。",
+      "cite": {
+        "rfc": 826,
+        "section": "whole"
+      },
+      "quote": "The Address Resolution module tries to find this pair in a table."
+    },
+    {
+      "text": "表に無ければ ARP Request を作り、その Ethernet 上のすべての局にブロードキャストする。",
+      "cite": {
+        "rfc": 826,
+        "section": "whole"
+      },
+      "quote": "It then causes this packet to be broadcast to all stations on the Ethernet cable"
+    },
+    {
+      "text": "操作コード（ar$op）は Request が 1、Reply が 2 である。",
+      "cite": {
+        "rfc": 826,
+        "section": "whole"
+      },
+      "quote": "ares_op$REQUEST (= 1, high byte transmitted first) and ares_op$REPLY (= 2)"
+    },
+    {
+      "text": "自分宛ての Request を受けた機器は、送信者欄と宛先欄を入れ替えて自分のアドレスを入れ、Reply として要求元のハードウェアアドレスへ送り返す。",
+      "cite": {
+        "rfc": 826,
+        "section": "whole"
+      },
+      "quote": "Send the packet to the (new) target hardware address"
+    },
+    {
+      "text": "受信側は、操作コードを見る前に送信者の＜プロトコル種別, プロトコルアドレス, ハードウェアアドレス＞を表に取り込む（通信は双方向になるだろうという前提）。",
+      "cite": {
+        "rfc": 826,
+        "section": "whole"
+      },
+      "quote": "triplet is merged into the table before the opcode is looked at"
+    },
+    {
+      "text": "プロトコル種別の欄（ar$pro）には、Ethernet の場合は Ethernet の種別欄と同じ値（IPv4 なら IPv4 の EtherType）を使う。",
+      "cite": {
+        "rfc": 826,
+        "section": "whole"
+      },
+      "quote": "this is from the set of type fields ether_typ$<protocol>"
+    },
+    {
+      "text": "ARP には認証がなく、悪意のあるホストが偽の ARP パケットを送って他のホストの動作を妨げられる。",
+      "cite": {
+        "rfc": 5227,
+        "section": "5"
+      },
+      "quote": "A malicious host may send fraudulent ARP packets on the network"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "ethernet",
+      "text": "ARP のパケットは IP に乗らず、種別欄を ARP 用の値にした Ethernet フレームとして直接送られる。",
+      "cite": {
+        "rfc": 826,
+        "section": "whole"
+      },
+      "quote": "generates an Ethernet packet with a type field of ether_type$ADDRESS_RESOLUTION"
+    },
+    {
+      "type": "readFirst",
+      "to": "ipv4",
+      "text": "ARP が解決するのは IPv4 アドレスから MAC アドレスへの対応。IPv4 のアドレスを先に知っておくとよい。"
+    }
+  ],
+  "memo": [
+    "IPv6 には ARP がなく、同じ役目を ICMPv6 の上の NDP（近隣探索）が担う。ARP が Ethernet に直接乗るのに対し、NDP は IP の上に乗る、という置き場所の違いが面白い。",
+    "ARP 用の EtherType の値は 0x0806（RFC 7042 付録 B.1 の一覧）。RFC 826 自体は記号名 ether_type$ADDRESS_RESOLUTION でしか書いていない。",
+    "RFC 826 には節番号がないため、出典は本文全体（whole）になっている。",
+    "「偽の ARP Reply で通信を横取りする」いわゆる ARP スプーフィングは、RFC 5227 §5 が述べる弱点そのもの。アドレスを使い始める前の衝突検出（ARP Probe）も RFC 5227 で定められている。"
+  ]
+}

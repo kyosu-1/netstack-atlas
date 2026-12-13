@@ -1,0 +1,73 @@
+{
+  "id": "congestion",
+  "name": "輻輳制御",
+  "fullName": "Congestion Control（スロースタート、輻輳回避、高速再送・高速回復、CUBIC）",
+  "kind": "mechanism",
+  "role": "base",
+  "band": "transport",
+  "specs": [{ "rfc": 5681 }, { "rfc": 9438 }],
+  "summary": "ネットワークを混雑させないよう、送信側が一度に送り出すデータ量（輻輳ウィンドウ）を増減させる仕組み。",
+  "placementNote": "それ自体は運ばれない仕組み。TCP（や QUIC）の送信側の振る舞いを決めるものなので、トランスポート段の TCP の隣に置く。",
+  "facts": [
+    {
+      "text": "TCP の輻輳制御の基本は、スロースタート・輻輳回避・高速再送・高速回復の 4 つのアルゴリズムである。",
+      "cite": { "rfc": 5681, "section": "1" },
+      "quote": "four TCP [RFC793] congestion control algorithms: slow start, congestion avoidance, fast retransmit and fast recovery"
+    },
+    {
+      "text": "輻輳ウィンドウ（cwnd）は、確認応答を受け取る前に送信側がネットワークに送り出せるデータ量の、送信側での上限である。",
+      "cite": { "rfc": 5681, "section": "3.1" },
+      "quote": "is a sender-side limit on the amount of data the sender can transmit into the network"
+    },
+    {
+      "text": "実際に送れる量は、cwnd と受信側が広告するウィンドウ（rwnd）の小さいほうで決まる。",
+      "cite": { "rfc": 5681, "section": "3.1" },
+      "quote": "The minimum of cwnd and rwnd governs data transmission"
+    },
+    {
+      "text": "状態の分からないネットワークに送り始めるときは、使える容量を確かめるためにゆっくり探る必要があり、そのためにスロースタートを使う。",
+      "cite": { "rfc": 5681, "section": "3.1" },
+      "quote": "requires TCP to slowly probe the network to determine the available capacity"
+    },
+    {
+      "text": "cwnd がしきい値（ssthresh）より小さい間はスロースタート、大きくなったら輻輳回避を使う。",
+      "cite": { "rfc": 5681, "section": "3.1" },
+      "quote": "The slow start algorithm is used when cwnd < ssthresh, while the congestion avoidance algorithm is used when cwnd > ssthresh"
+    },
+    {
+      "text": "重複 ACK を 3 つ受け取ると、再送タイマーの満了を待たずに、失われたと見られるセグメントを再送する（高速再送）。",
+      "cite": { "rfc": 5681, "section": "3.2" },
+      "quote": "TCP performs a retransmission of what appears to be the missing segment, without waiting for the retransmission timer to expire"
+    },
+    {
+      "text": "CUBIC は、従来の Reno のウィンドウの線形な増やし方の代わりに 3 次関数を使う。Linux・Windows・Apple の TCP で標準の輻輳制御として採用されている。",
+      "cite": { "rfc": 9438, "section": "1" },
+      "quote": "CUBIC uses a cubic function instead of the linear window increase function of Reno"
+    },
+    {
+      "text": "QUIC の仕様（RFC 9002）は、TCP NewReno に似た送信側の輻輳制御を定めている。",
+      "cite": { "rfc": 9002, "section": "7" },
+      "quote": "This document specifies a sender-side congestion controller for QUIC similar to TCP NewReno"
+    }
+  ],
+  "edges": [
+    {
+      "type": "extends",
+      "to": "tcp",
+      "text": "TCP の基本仕様は、輻輳制御の基本アルゴリズムの実装を TCP に義務づけている。",
+      "cite": { "rfc": 9293, "section": "3.8.2" },
+      "quote": "A TCP endpoint MUST implement the basic congestion control algorithms slow start, congestion avoidance, and exponential backoff of RTO"
+    },
+    {
+      "type": "readFirst",
+      "to": "tcp",
+      "text": "シーケンス番号・確認応答・ウィンドウを先に押さえると、cwnd や重複 ACK の話がすっと入る。"
+    }
+  ],
+  "memo": [
+    "フロー制御（rwnd、受信側の都合）と輻輳制御（cwnd、ネットワークの都合）は別物。実際に送れる量は両方の小さいほうで決まる、という一点で両者がつながる。",
+    "RFC 5681 の方式は「パケット損失を輻輳の合図とみなす」のが前提（§3）。遅延や ECN を合図に使う方式もある。",
+    "CUBIC が生まれたのは、帯域が大きく遅延も大きい経路で Reno のウィンドウの増え方が遅すぎるため（RFC 9438 §1）。",
+    "QUIC も輻輳制御を持つが、仕様は TCP とは別（RFC 9002）。考え方はほぼ同じなので、TCP で学んだことがそのまま使える。"
+  ]
+}

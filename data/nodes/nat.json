@@ -1,0 +1,96 @@
+{
+  "id": "nat",
+  "name": "NAT",
+  "fullName": "Network Address Translation",
+  "kind": "mechanism",
+  "role": "base",
+  "band": "ip",
+  "specs": [
+    {
+      "rfc": 3022
+    },
+    {
+      "rfc": 4787
+    }
+  ],
+  "summary": "プライベートなアドレスのネットワークと外のネットワークの境目で、IP アドレス（と TCP/UDP のポート）を書き換えてつなぐ仕組み。",
+  "placementNote": "それ自体はどこにも運ばれない「仕組み」なので、主に書き換える IP ヘッダの段に置く。NAPT では TCP/UDP のポートも書き換える。",
+  "facts": [
+    {
+      "text": "アドレス変換が必要になるのは、内部の IP アドレスがネットワークの外では使えないときである。",
+      "cite": {
+        "rfc": 3022,
+        "section": "1"
+      },
+      "quote": "internal IP addresses cannot be used outside the network"
+    },
+    {
+      "text": "従来型 NAT には 2 種類あり、Basic NAT は IP アドレスだけを変換する。",
+      "cite": {
+        "rfc": 3022,
+        "section": "2"
+      },
+      "quote": "translation in Basic NAT is limited to IP addresses alone"
+    },
+    {
+      "text": "NAPT は変換の対象を、IP アドレスに加えてトランスポートの識別子（TCP/UDP のポートや ICMP の問い合わせ ID）にまで広げたもの。",
+      "cite": {
+        "rfc": 3022,
+        "section": "2"
+      },
+      "quote": "extended to include IP address and Transport identifier"
+    },
+    {
+      "text": "NAPT を使うと、プライベートネットワーク内の複数のノードが、登録済みの 1 つの IP アドレスで同時に外へアクセスできる。",
+      "cite": {
+        "rfc": 3022,
+        "section": "2.2"
+      },
+      "quote": "using the single registered IP address with the aid of NAPT"
+    },
+    {
+      "text": "従来型 NAT のセッションは、プライベートネットワークから外向きの一方向に始まるものが基本である。",
+      "cite": {
+        "rfc": 3022,
+        "section": "2"
+      },
+      "quote": "sessions are uni-directional, outbound from the private network"
+    },
+    {
+      "text": "TCP/UDP のチェックサムは送信元・宛先 IP アドレスを含む疑似ヘッダも対象にするので、アドレスを書き換えたら TCP/UDP のチェックサムも直す必要がある。",
+      "cite": {
+        "rfc": 3022,
+        "section": "4.1"
+      },
+      "quote": "TCP/UDP checksum also covers a pseudo header which contains the source and destination IP addresses"
+    },
+    {
+      "text": "ペイロードの中に IP アドレスを載せるアプリケーション（SIP などの VoIP やオンラインゲーム）は、NAT によって大きな問題を起こしやすい。",
+      "cite": {
+        "rfc": 4787,
+        "section": "2"
+      },
+      "quote": "very significant problems with applications that carry IP addresses in the payload"
+    },
+    {
+      "text": "NAT は、同じ内部アドレス・ポートから送られるパケットには宛先によらず同じマッピングを使い回す「Endpoint-Independent Mapping」でなければならない（UDP についての要件）。",
+      "cite": {
+        "rfc": 4787,
+        "section": "4.1"
+      },
+      "quote": "A NAT MUST have an \"Endpoint-Independent Mapping\" behavior."
+    }
+  ],
+  "edges": [
+    {
+      "type": "readFirst",
+      "to": "ipv4",
+      "text": "書き換えの対象は IPv4 ヘッダのアドレス。IPv4 のヘッダとアドレスを先に押さえるとよい。"
+    }
+  ],
+  "memo": [
+    "家庭のルーターがやっている「NAT」はほぼ NAPT。1 つのグローバルアドレスを家中の機器で共有できるのはポートまで書き換えているから。",
+    "NAT は IPv4 アドレス枯渇への実務的な答えとして広まったが、外から内への接続が難しくなるという副作用があり、STUN や ICE のような NAT 越えの技術が生まれた（RFC 4787 §2 に列挙がある）。",
+    "RFC 4787 は UDP について、マッピングのタイマーを 2 分未満で切らないことなど、アプリを壊しにくい NAT の振る舞いを要件として並べている。"
+  ]
+}

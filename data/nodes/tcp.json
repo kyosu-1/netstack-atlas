@@ -1,0 +1,80 @@
+{
+  "id": "tcp",
+  "name": "TCP",
+  "fullName": "Transmission Control Protocol",
+  "kind": "protocol",
+  "role": "base",
+  "band": "transport",
+  "specs": [{ "rfc": 9293 }],
+  "summary": "コネクションを確立し、信頼性があり順序どおりに届くバイトストリームをアプリケーションに提供するトランスポートプロトコル。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "アプリケーションに、信頼性があり順序どおりに届くバイトストリームのサービスを提供する。",
+      "cite": { "rfc": 9293, "section": "2.2" },
+      "quote": "TCP provides a reliable, in-order, byte-stream service to applications"
+    },
+    {
+      "text": "コネクション型のプロトコルである。ただし、相手が生きているかを検出する機能は本来含まない。",
+      "cite": { "rfc": 9293, "section": "2.2" },
+      "quote": "TCP is connection oriented, though it does not inherently include a liveness detection capability"
+    },
+    {
+      "text": "ポート番号でアプリケーションのサービスを識別し、ホスト間の別々の流れを多重化する。",
+      "cite": { "rfc": 9293, "section": "2.2" },
+      "quote": "TCP uses port numbers to identify application services and to multiplex distinct flows between hosts"
+    },
+    {
+      "text": "信頼性は、シーケンス番号によるパケット損失の検出、セグメントごとのチェックサムによる誤りの検出、そして再送による修復で成り立つ。",
+      "cite": { "rfc": 9293, "section": "2.2" },
+      "quote": "detecting packet losses (via sequence numbers) and errors (via per-segment checksums), as well as correction via retransmission"
+    },
+    {
+      "text": "コネクションで送るデータは 1 オクテット（バイト）ごとにシーケンス番号を持つ。",
+      "cite": { "rfc": 9293, "section": "3.4" },
+      "quote": "every octet of data sent over a TCP connection has a sequence number"
+    },
+    {
+      "text": "コネクションの確立には「3 ウェイハンドシェイク」という手順を使う。",
+      "cite": { "rfc": 9293, "section": "3.5" },
+      "quote": "The \"three-way handshake\" is the procedure used to establish a connection"
+    },
+    {
+      "text": "3 ウェイハンドシェイクの主な目的は、古い重複した接続要求が混乱を引き起こすのを防ぐことである。",
+      "cite": { "rfc": 9293, "section": "3.5" },
+      "quote": "The principal reason for the three-way handshake is to prevent old duplicate connection initiations from causing confusion"
+    },
+    {
+      "text": "各セグメントで送るウィンドウは、データの受信側がいま受け入れる準備のあるシーケンス番号の範囲を示す。",
+      "cite": { "rfc": 9293, "section": "3.8.6" },
+      "quote": "indicates the range of sequence numbers the sender of the window (the data receiver) is currently prepared to accept"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "ipv4",
+      "text": "TCP セグメントは 1 つずつ IP データグラムとして送られる。",
+      "cite": { "rfc": 9293, "section": "2.2" },
+      "quote": "with each TCP segment sent as an Internet Protocol (IP) datagram"
+    },
+    {
+      "type": "ridesOn",
+      "to": "ipv6",
+      "text": "IPv6 の仕様は、IPv6 の直上の層（upper layer）の例として TCP を挙げている。",
+      "cite": { "rfc": 8200, "section": "2" },
+      "quote": "a protocol layer immediately above IPv6. Examples are transport protocols such as TCP and UDP"
+    },
+    {
+      "type": "readFirst",
+      "to": "ipv4",
+      "text": "IP が「届くかどうか保証しない」ことを先に押さえると、TCP が何を補っているのかが見えやすい。"
+    }
+  ],
+  "memo": [
+    "3 ウェイハンドシェイクは SYN → SYN+ACK → ACK の 3 つのセグメントのやり取り。図は RFC 9293 §3.5 の Figure 6 が分かりやすい。",
+    "ウィンドウは受信側の都合で送る量を絞る仕組み（フロー制御）。ネットワークの混み具合で絞る「輻輳制御」は別の仕組みで、別ノードにしてある。",
+    "RFC 9293 は 1981 年の RFC 793 以来の修正を一本にまとめた現行の基本仕様。古い解説書が RFC 793 を引いていたら、今は 9293 を読めばよい。",
+    "「信頼性」はシーケンス番号・確認応答・再送の組み合わせ、と分解して覚えると、QUIC や UDP との違いを比べやすい。"
+  ]
+}

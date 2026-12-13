@@ -1,0 +1,72 @@
+{
+  "id": "tls13",
+  "name": "TLS 1.3",
+  "fullName": "Transport Layer Security Version 1.3",
+  "kind": "protocol",
+  "role": "security",
+  "band": "tls",
+  "specs": [{ "rfc": 9846 }],
+  "summary": "TLS の現行版。ハンドシェイクを短くし、古い暗号を整理し、ハンドシェイクの大部分を暗号化した。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "下の運び役に求めるのは、信頼性があり順序どおりに届くデータの流れだけである。",
+      "cite": { "rfc": 9846, "section": "1" },
+      "quote": "the only requirement from the underlying transport is a reliable, in-order data stream"
+    },
+    {
+      "text": "ハンドシェイクプロトコルは、通信相手の認証、暗号アルゴリズムとパラメータの取り決め、共有する鍵の材料の確立を行う。",
+      "cite": { "rfc": 9846, "section": "1" },
+      "quote": "authenticates the communicating parties, negotiates cryptographic algorithms and parameters, and establishes shared keying material"
+    },
+    {
+      "text": "レコードプロトコルは、通信を一連のレコードに分け、それぞれを個別に保護する。",
+      "cite": { "rfc": 9846, "section": "1" },
+      "quote": "divides traffic up into a series of records, each of which is independently protected"
+    },
+    {
+      "text": "TLS 1.3 では、パケット損失がなければ、多くの新規接続を 1 往復で確立・保護できる。",
+      "cite": { "rfc": 9001, "section": "1" },
+      "quote": "Absent packet loss, most new connections can be established and secured within a single round trip"
+    },
+    {
+      "text": "0-RTT モードが追加され、一部のアプリケーションデータについて接続確立時の 1 往復を省ける。ただし一部の安全性と引き換えである。",
+      "cite": { "rfc": 9846, "section": "1.3" },
+      "quote": "saving a round trip at connection setup for some application data, at the cost of certain security properties"
+    },
+    {
+      "text": "静的 RSA と Diffie-Hellman の暗号スイートは削除され、公開鍵による鍵交換はすべて前方秘匿性を持つ。",
+      "cite": { "rfc": 9846, "section": "1.3" },
+      "quote": "Static RSA and Diffie-Hellman cipher suites have been removed; all public-key based key exchange mechanisms now provide forward secrecy."
+    },
+    {
+      "text": "共通鍵暗号から旧式とみなされるものがすべて取り除かれ、残ったのは認証付き暗号（AEAD）だけである。",
+      "cite": { "rfc": 9846, "section": "1.3" },
+      "quote": "pruned of all algorithms that are considered legacy. Those that remain are all Authenticated Encryption with Associated Data (AEAD) algorithms"
+    },
+    {
+      "text": "ServerHello より後のハンドシェイクメッセージはすべて暗号化される。",
+      "cite": { "rfc": 9846, "section": "1.3" },
+      "quote": "All handshake messages after the ServerHello are now encrypted."
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "tcp",
+      "text": "TLS（1.3）のレコードは個別に暗号保護されたうえで、信頼できるトランスポート（通常は TCP）で送られる。",
+      "cite": { "rfc": 9001, "section": "2.1" },
+      "quote": "Records are individually cryptographically protected and then transmitted over a reliable transport (typically TCP)"
+    },
+    {
+      "type": "readFirst",
+      "to": "tls12",
+      "text": "TLS 1.2 のハンドシェイクを先に知っておくと、何が削られ何が暗号化されるようになったかが分かる。"
+    }
+  ],
+  "memo": [
+    "TLS 1.3 は 2018 年に RFC 8446 で定められ、2026 年に RFC 9846 として改訂された（バージョン番号は 1.3 のまま）。ここでは現行の RFC 9846 を主たる仕様にしている。",
+    "RFC 9846 自体は運び役として TCP を名指ししていないため、TCP の上に乗る線と「1 往復」の事実は、TLS 1.3 を説明している QUIC-TLS の RFC 9001 を出典にしている。",
+    "0-RTT は速い代わりに、前方秘匿性がなく再送攻撃（replay）にも弱い。副作用のある処理に使わない、というのが学ぶときの要点。"
+  ]
+}

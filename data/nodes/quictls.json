@@ -1,0 +1,78 @@
+{
+  "id": "quictls",
+  "name": "QUIC-TLS",
+  "fullName": "Using TLS to Secure QUIC",
+  "kind": "protocol",
+  "role": "security",
+  "band": "tls",
+  "specs": [{ "rfc": 9001 }],
+  "summary": "QUIC が TLS 1.3 のハンドシェイクで鍵と認証を得る方法。TLS のレコードは使わず、ハンドシェイクを QUIC の中で運ぶ。",
+  "placementNote": "名前は TLS だが、TCP の上の TLS レコードとしては運ばれない。TLS のハンドシェイクメッセージは QUIC の CRYPTO フレームに入って運ばれるので、QUIC の上に置く。一方で QUIC のパケット自体は TLS から得た鍵で QUIC が保護するため、上下が一方向でない協調関係になっている。",
+  "facts": [
+    {
+      "text": "TLS のレコードを QUIC で運ぶのではなく、TLS のハンドシェイクとアラートのメッセージを QUIC のトランスポートが直接運ぶ。",
+      "cite": { "rfc": 9001, "section": "3" },
+      "quote": "instead of carrying TLS records over QUIC (as with TCP), TLS handshake and alert messages are carried directly over the QUIC transport"
+    },
+    {
+      "text": "厳密な階層ではなく協調関係で、QUIC は TLS のハンドシェイクを使い、TLS は QUIC が提供する信頼性・順序どおりの配送・レコード層を使う。",
+      "cite": { "rfc": 9001, "section": "3" },
+      "quote": "QUIC uses the TLS handshake; TLS uses the reliability, ordered delivery, and record layer provided by QUIC"
+    },
+    {
+      "text": "ハンドシェイクデータを入れた CRYPTO フレームは QUIC パケットに詰められ、その時点の暗号化レベルで暗号化される。",
+      "cite": { "rfc": 9001, "section": "4" },
+      "quote": "Those frames are packaged into QUIC packets and encrypted under the current encryption level"
+    },
+    {
+      "text": "QUIC は、TLS のハンドシェイクから導いた鍵でパケットを保護する。",
+      "cite": { "rfc": 9001, "section": "5" },
+      "quote": "QUIC protects packets with keys derived from the TLS handshake"
+    },
+    {
+      "text": "アプリケーションのデータは TLS の Application Data レコードではなく、QUIC の STREAM フレームなどで送る。",
+      "cite": { "rfc": 9001, "section": "3" },
+      "quote": "they send it as QUIC STREAM frames or other frame types"
+    },
+    {
+      "text": "クライアントは TLS 1.3 より古いバージョンを提示してはならない。",
+      "cite": { "rfc": 9001, "section": "4.2" },
+      "quote": "Clients MUST NOT offer TLS versions older than 1.3."
+    },
+    {
+      "text": "QUIC のトランスポートパラメータは TLS の拡張に入れて運ばれ、ハンドシェイクに含めることで完全性が保護される。",
+      "cite": { "rfc": 9001, "section": "8.2" },
+      "quote": "QUIC transport parameters are carried in a TLS extension."
+    },
+    {
+      "text": "他の取り決め方法を使わない限り、アプリケーションプロトコルの選択には ALPN を使わなければならない。",
+      "cite": { "rfc": 9001, "section": "8.1" },
+      "quote": "Unless another mechanism is used for agreeing on an application protocol, endpoints MUST use ALPN for this purpose."
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "quic",
+      "text": "TLS のハンドシェイクデータは、QUIC の CRYPTO フレームに入れて運ばれる。",
+      "cite": { "rfc": 9001, "section": "4" },
+      "quote": "QUIC carries TLS handshake data in CRYPTO frames"
+    },
+    {
+      "type": "uses",
+      "to": "tls13",
+      "text": "QUIC で使う TLS は TLS 1.3 である。",
+      "cite": { "rfc": 9001, "section": "4.2" },
+      "quote": "This document describes how TLS 1.3 [TLS13] is used with QUIC."
+    },
+    {
+      "type": "readFirst",
+      "to": "tls13",
+      "text": "TLS 1.3 のハンドシェイクと暗号化レベルの考え方を先に押さえると、QUIC がどこを置き換えたかが見える。"
+    }
+  ],
+  "memo": [
+    "TCP 上の TLS では「レコード層」が暗号化と区切りを担うが、QUIC ではその役目を QUIC のパケット保護とフレームが引き受ける。TLS から借りるのはハンドシェイク（鍵と認証）だけ、と捉えると分かりやすい。",
+    "地図上は QUIC の上に置いているが、QUIC のパケット保護はこの TLS で得た鍵に依存する。「乗る」と「使う」が逆向きに同時に成り立つ珍しい組み合わせ。"
+  ]
+}

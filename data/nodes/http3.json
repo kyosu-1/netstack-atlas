@@ -1,0 +1,76 @@
+{
+  "id": "http3",
+  "name": "HTTP/3",
+  "fullName": "HTTP/3",
+  "kind": "protocol",
+  "role": "web",
+  "band": "app",
+  "specs": [{ "rfc": 9114 }],
+  "summary": "HTTP の意味論を QUIC の上で運ぶ HTTP のバージョン。多重化と流量制御を QUIC のストリームに任せる。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "リクエストと応答の 1 組が、QUIC のストリーム 1 本を使う。",
+      "cite": { "rfc": 9114, "section": "2" },
+      "quote": "Each request-response pair consumes a single QUIC stream."
+    },
+    {
+      "text": "ストリームは互いに独立しているので、1 本が止まったりパケット損失を受けたりしても、他のストリームは進められる。",
+      "cite": { "rfc": 9114, "section": "2" },
+      "quote": "one stream that is blocked or suffers packet loss does not prevent progress on other streams"
+    },
+    {
+      "text": "QUIC を使うとき、HTTP 側で別に多重化をする必要はない。",
+      "cite": { "rfc": 9114, "section": "6" },
+      "quote": "HTTP does not need to do any separate multiplexing when using QUIC"
+    },
+    {
+      "text": "HTTP のフレームを含むストリームのデータは、QUIC の STREAM フレームで運ばれる。",
+      "cite": { "rfc": 9114, "section": "6" },
+      "quote": "the stream data containing HTTP frames is carried by QUIC STREAM frames"
+    },
+    {
+      "text": "HPACK は圧縮したフィールドが順番どおりに届くことを前提とし、QUIC はそれを保証しないため、HTTP/3 では HPACK を QPACK に置き換えた。",
+      "cite": { "rfc": 9114, "section": "2" },
+      "quote": "relies on in-order transmission of compressed field sections (a guarantee not provided by QUIC), HTTP/3 replaces HPACK with QPACK"
+    },
+    {
+      "text": "サーバーは Alt-Svc 応答ヘッダなどで、同等の HTTP/3 の接続先があることを知らせられる。",
+      "cite": { "rfc": 9114, "section": "3.1.1" },
+      "quote": "An HTTP origin can advertise the availability of an equivalent HTTP/3 endpoint via the Alt-Svc HTTP response header field"
+    },
+    {
+      "text": "接続の確立時、TLS のハンドシェイクで ALPN のトークン \"h3\" を選ぶことで HTTP/3 を使うことを示す。",
+      "cite": { "rfc": 9114, "section": "3.2" },
+      "quote": "HTTP/3 support is indicated by selecting the ALPN token \"h3\" in the TLS handshake"
+    },
+    {
+      "text": "UDP が遮断されているなどで QUIC 接続を確立できない場合、クライアントは TCP 版の HTTP を試すべきである。",
+      "cite": { "rfc": 9114, "section": "3.1" },
+      "quote": "clients SHOULD attempt to use TCP-based versions of HTTP in this case"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "quic",
+      "text": "HTTP/3 は QUIC バージョン 1 を下のトランスポートとして使う。",
+      "cite": { "rfc": 9114, "section": "3.2" },
+      "quote": "HTTP/3 relies on QUIC version 1 as the underlying transport."
+    },
+    {
+      "type": "readFirst",
+      "to": "http2",
+      "text": "HTTP/3 は HTTP/2 の設計を大きく受け継いでいる。HTTP/2 のどの機能が QUIC に移ったかを見ると分かりやすい。"
+    },
+    {
+      "type": "readFirst",
+      "to": "quictls",
+      "text": "暗号化と相手認証は HTTP/3 ではなく QUIC（と TLS 1.3）が担う。その分担を先に押さえておくと読みやすい。"
+    }
+  ],
+  "memo": [
+    "HTTP/2 で残った「TCP のパケット損失で全ストリームが詰まる」問題を、ストリームごとに再送・順序制御する QUIC に任せることで解消した、と捉えると流れがつかめる。",
+    "最初の接続はまず TCP 上の HTTP/1.1 や HTTP/2 で行い、Alt-Svc で HTTP/3 を知ってから切り替える、という段階を踏むのが典型的な発見の流れ。"
+  ]
+}

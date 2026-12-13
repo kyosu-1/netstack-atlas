@@ -1,0 +1,1583 @@
+{
+  "generatedFrom": "https://www.rfc-editor.org/rfc-index.xml",
+  "rfcs": {
+    "768": {
+      "title": "User Datagram Protocol",
+      "year": 1980,
+      "month": "August",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        9868
+      ]
+    },
+    "791": {
+      "title": "Internet Protocol",
+      "year": 1981,
+      "month": "September",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [
+        760
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        1349,
+        2474,
+        6864
+      ]
+    },
+    "792": {
+      "title": "Internet Control Message Protocol",
+      "year": 1981,
+      "month": "September",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [
+        777
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        950,
+        4884,
+        6633,
+        6918
+      ]
+    },
+    "826": {
+      "title": "An Ethernet Address Resolution Protocol: Or Converting Network Protocol Addresses to 48.bit Ethernet Address for Transmission on Ethernet Hardware",
+      "year": 1982,
+      "month": "November",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        5227,
+        5494
+      ]
+    },
+    "894": {
+      "title": "A Standard for the Transmission of IP Datagrams over Ethernet Networks",
+      "year": 1984,
+      "month": "April",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "1034": {
+      "title": "Domain names - concepts and facilities",
+      "year": 1987,
+      "month": "November",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [
+        882,
+        883,
+        973
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        1101,
+        1183,
+        1348,
+        1876,
+        1982,
+        2065,
+        2181,
+        2308,
+        2535,
+        4033,
+        4034,
+        4035,
+        4343,
+        4592,
+        5936,
+        8020,
+        8482,
+        8767,
+        9471
+      ]
+    },
+    "1035": {
+      "title": "Domain names - implementation and specification",
+      "year": 1987,
+      "month": "November",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [
+        882,
+        883,
+        973
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        1101,
+        1183,
+        1348,
+        1876,
+        1982,
+        1995,
+        1996,
+        2065,
+        2136,
+        2137,
+        2181,
+        2308,
+        2535,
+        2673,
+        2845,
+        3425,
+        3658,
+        4033,
+        4034,
+        4035,
+        4343,
+        5936,
+        5966,
+        6604,
+        7766,
+        8482,
+        8490,
+        8767,
+        9619
+      ]
+    },
+    "1191": {
+      "title": "Path MTU discovery",
+      "year": 1990,
+      "month": "November",
+      "status": "DRAFT STANDARD",
+      "obsoletes": [
+        1063
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "1812": {
+      "title": "Requirements for IP Version 4 Routers",
+      "year": 1995,
+      "month": "June",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [
+        1009,
+        1716
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        2644,
+        6633
+      ]
+    },
+    "2131": {
+      "title": "Dynamic Host Configuration Protocol",
+      "year": 1997,
+      "month": "March",
+      "status": "DRAFT STANDARD",
+      "obsoletes": [
+        1541
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        3396,
+        4361,
+        5494,
+        6842
+      ]
+    },
+    "2328": {
+      "title": "OSPF Version 2",
+      "year": 1998,
+      "month": "April",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [
+        2178
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        5709,
+        6549,
+        6845,
+        6860,
+        7474,
+        8042,
+        9355,
+        9454
+      ]
+    },
+    "2464": {
+      "title": "Transmission of IPv6 Packets over Ethernet Networks",
+      "year": 1998,
+      "month": "December",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [
+        1972
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        6085,
+        8064
+      ]
+    },
+    "3022": {
+      "title": "Traditional IP Network Address Translator (Traditional NAT)",
+      "year": 2001,
+      "month": "January",
+      "status": "INFORMATIONAL",
+      "obsoletes": [
+        1631
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "4033": {
+      "title": "DNS Security Introduction and Requirements",
+      "year": 2005,
+      "month": "March",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [
+        2535,
+        3008,
+        3090,
+        3445,
+        3655,
+        3658,
+        3755,
+        3757,
+        3845
+      ],
+      "obsoletedBy": [],
+      "updates": [
+        1034,
+        1035,
+        2136,
+        2181,
+        2308,
+        3225,
+        3226,
+        3597
+      ],
+      "updatedBy": [
+        6014,
+        6840
+      ]
+    },
+    "4034": {
+      "title": "Resource Records for the DNS Security Extensions",
+      "year": 2005,
+      "month": "March",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [
+        2535,
+        3008,
+        3090,
+        3445,
+        3655,
+        3658,
+        3755,
+        3757,
+        3845
+      ],
+      "obsoletedBy": [],
+      "updates": [
+        1034,
+        1035,
+        2136,
+        2181,
+        2308,
+        3225,
+        3226,
+        3597
+      ],
+      "updatedBy": [
+        4470,
+        6014,
+        6840,
+        6944,
+        9077,
+        9824,
+        9905
+      ]
+    },
+    "4035": {
+      "title": "Protocol Modifications for the DNS Security Extensions",
+      "year": 2005,
+      "month": "March",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [
+        2535,
+        3008,
+        3090,
+        3445,
+        3655,
+        3658,
+        3755,
+        3757,
+        3845
+      ],
+      "obsoletedBy": [],
+      "updates": [
+        1034,
+        1035,
+        2136,
+        2181,
+        2308,
+        3225,
+        3226,
+        3597
+      ],
+      "updatedBy": [
+        4470,
+        6014,
+        6840,
+        8198,
+        9077,
+        9520,
+        9824
+      ]
+    },
+    "4251": {
+      "title": "The Secure Shell (SSH) Protocol Architecture",
+      "year": 2006,
+      "month": "January",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        8308,
+        9141
+      ]
+    },
+    "4253": {
+      "title": "The Secure Shell (SSH) Transport Layer Protocol",
+      "year": 2006,
+      "month": "January",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        6668,
+        8268,
+        8308,
+        8332,
+        8709,
+        8758,
+        9142
+      ]
+    },
+    "4271": {
+      "title": "A Border Gateway Protocol 4 (BGP-4)",
+      "year": 2006,
+      "month": "January",
+      "status": "DRAFT STANDARD",
+      "obsoletes": [
+        1771
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        4724,
+        6286,
+        6608,
+        6793,
+        7606,
+        7607,
+        7705,
+        8212,
+        8654,
+        9072,
+        9687,
+        9774
+      ]
+    },
+    "4443": {
+      "title": "Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6) Specification",
+      "year": 2006,
+      "month": "March",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [
+        2463
+      ],
+      "obsoletedBy": [],
+      "updates": [
+        2780
+      ],
+      "updatedBy": [
+        4884
+      ]
+    },
+    "4787": {
+      "title": "Network Address Translation (NAT) Behavioral Requirements for Unicast UDP",
+      "year": 2007,
+      "month": "January",
+      "status": "BEST CURRENT PRACTICE",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        6888,
+        7857
+      ]
+    },
+    "4861": {
+      "title": "Neighbor Discovery for IP version 6 (IPv6)",
+      "year": 2007,
+      "month": "September",
+      "status": "DRAFT STANDARD",
+      "obsoletes": [
+        2461
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        5942,
+        6980,
+        7048,
+        7527,
+        7559,
+        8028,
+        8319,
+        8425,
+        9131,
+        9685,
+        9762,
+        9926
+      ]
+    },
+    "5227": {
+      "title": "IPv4 Address Conflict Detection",
+      "year": 2008,
+      "month": "July",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [
+        826
+      ],
+      "updatedBy": []
+    },
+    "5246": {
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.2",
+      "year": 2008,
+      "month": "August",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [
+        3268,
+        4346,
+        4366
+      ],
+      "obsoletedBy": [
+        8446,
+        9846
+      ],
+      "updates": [
+        4492
+      ],
+      "updatedBy": [
+        5746,
+        5878,
+        6176,
+        7465,
+        7507,
+        7568,
+        7627,
+        7685,
+        7905,
+        7919,
+        8447,
+        9155,
+        10015
+      ]
+    },
+    "5416": {
+      "title": "Control and Provisioning of Wireless Access Points (CAPWAP) Protocol Binding for IEEE 802.11",
+      "year": 2009,
+      "month": "March",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "5681": {
+      "title": "TCP Congestion Control",
+      "year": 2009,
+      "month": "September",
+      "status": "DRAFT STANDARD",
+      "obsoletes": [
+        2581
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        9438
+      ]
+    },
+    "5905": {
+      "title": "Network Time Protocol Version 4: Protocol and Algorithms Specification",
+      "year": 2010,
+      "month": "June",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [
+        1305,
+        4330
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        7822,
+        8573,
+        9109,
+        9748,
+        9769
+      ]
+    },
+    "7042": {
+      "title": "IANA Considerations and IETF Protocol and Documentation Usage for IEEE 802 Parameters",
+      "year": 2013,
+      "month": "October",
+      "status": "BEST CURRENT PRACTICE",
+      "obsoletes": [
+        5342
+      ],
+      "obsoletedBy": [
+        9542
+      ],
+      "updates": [
+        2153
+      ],
+      "updatedBy": []
+    },
+    "7348": {
+      "title": "Virtual eXtensible Local Area Network (VXLAN): A Framework for Overlaying Virtualized Layer 2 Networks over Layer 3 Networks",
+      "year": 2014,
+      "month": "August",
+      "status": "INFORMATIONAL",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "7858": {
+      "title": "Specification for DNS over Transport Layer Security (TLS)",
+      "year": 2016,
+      "month": "May",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        8310
+      ]
+    },
+    "8085": {
+      "title": "UDP Usage Guidelines",
+      "year": 2017,
+      "month": "March",
+      "status": "BEST CURRENT PRACTICE",
+      "obsoletes": [
+        5405
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        8899
+      ]
+    },
+    "8200": {
+      "title": "Internet Protocol, Version 6 (IPv6) Specification",
+      "year": 2017,
+      "month": "July",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [
+        2460
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        9673
+      ]
+    },
+    "8201": {
+      "title": "Path MTU Discovery for IP version 6",
+      "year": 2017,
+      "month": "July",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [
+        1981
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "8484": {
+      "title": "DNS Queries over HTTPS (DoH)",
+      "year": 2018,
+      "month": "October",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "9000": {
+      "title": "QUIC: A UDP-Based Multiplexed and Secure Transport",
+      "year": 2021,
+      "month": "May",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "9001": {
+      "title": "Using TLS to Secure QUIC",
+      "year": 2021,
+      "month": "May",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "9002": {
+      "title": "QUIC Loss Detection and Congestion Control",
+      "year": 2021,
+      "month": "May",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "9110": {
+      "title": "HTTP Semantics",
+      "year": 2022,
+      "month": "June",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [
+        2818,
+        7230,
+        7231,
+        7232,
+        7233,
+        7235,
+        7538,
+        7615,
+        7694
+      ],
+      "obsoletedBy": [],
+      "updates": [
+        3864
+      ],
+      "updatedBy": []
+    },
+    "9112": {
+      "title": "HTTP/1.1",
+      "year": 2022,
+      "month": "June",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [
+        7230
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": [
+        9931
+      ]
+    },
+    "9113": {
+      "title": "HTTP/2",
+      "year": 2022,
+      "month": "June",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [
+        7540,
+        8740
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "9114": {
+      "title": "HTTP/3",
+      "year": 2022,
+      "month": "June",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "9293": {
+      "title": "Transmission Control Protocol (TCP)",
+      "year": 2022,
+      "month": "August",
+      "status": "INTERNET STANDARD",
+      "obsoletes": [
+        793,
+        879,
+        2873,
+        6093,
+        6429,
+        6528,
+        6691
+      ],
+      "obsoletedBy": [],
+      "updates": [
+        1011,
+        1122,
+        5961
+      ],
+      "updatedBy": []
+    },
+    "9438": {
+      "title": "CUBIC for Fast and Long-Distance Networks",
+      "year": 2023,
+      "month": "August",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [
+        8312
+      ],
+      "obsoletedBy": [],
+      "updates": [
+        5681
+      ],
+      "updatedBy": []
+    },
+    "9542": {
+      "title": "IANA Considerations and IETF Protocol and Documentation Usage for IEEE 802 Parameters",
+      "year": 2024,
+      "month": "April",
+      "status": "BEST CURRENT PRACTICE",
+      "obsoletes": [
+        7042
+      ],
+      "obsoletedBy": [],
+      "updates": [],
+      "updatedBy": []
+    },
+    "9846": {
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "year": 2026,
+      "month": "July",
+      "status": "PROPOSED STANDARD",
+      "obsoletes": [
+        5077,
+        5246,
+        6961,
+        7627,
+        8422,
+        8446
+      ],
+      "obsoletedBy": [],
+      "updates": [
+        5705,
+        6066
+      ],
+      "updatedBy": []
+    }
+  },
+  "titles": {
+    "760": {
+      "title": "DoD standard Internet Protocol",
+      "year": 1980
+    },
+    "777": {
+      "title": "Internet Control Message Protocol",
+      "year": 1981
+    },
+    "793": {
+      "title": "Transmission Control Protocol",
+      "year": 1981
+    },
+    "826": {
+      "title": "An Ethernet Address Resolution Protocol: Or Converting Network Protocol Addresses to 48.bit Ethernet Address for Transmission on Ethernet Hardware",
+      "year": 1982
+    },
+    "879": {
+      "title": "The TCP Maximum Segment Size and Related Topics",
+      "year": 1983
+    },
+    "882": {
+      "title": "Domain names: Concepts and facilities",
+      "year": 1983
+    },
+    "883": {
+      "title": "Domain names: Implementation specification",
+      "year": 1983
+    },
+    "950": {
+      "title": "Internet Standard Subnetting Procedure",
+      "year": 1985
+    },
+    "973": {
+      "title": "Domain system changes and observations",
+      "year": 1986
+    },
+    "1009": {
+      "title": "Requirements for Internet gateways",
+      "year": 1987
+    },
+    "1011": {
+      "title": "Official Internet protocols",
+      "year": 1987
+    },
+    "1034": {
+      "title": "Domain names - concepts and facilities",
+      "year": 1987
+    },
+    "1035": {
+      "title": "Domain names - implementation and specification",
+      "year": 1987
+    },
+    "1063": {
+      "title": "IP MTU discovery options",
+      "year": 1988
+    },
+    "1101": {
+      "title": "DNS encoding of network names and other types",
+      "year": 1989
+    },
+    "1122": {
+      "title": "Requirements for Internet Hosts - Communication Layers",
+      "year": 1989
+    },
+    "1183": {
+      "title": "New DNS RR Definitions",
+      "year": 1990
+    },
+    "1305": {
+      "title": "Network Time Protocol (Version 3) Specification, Implementation and Analysis",
+      "year": 1992
+    },
+    "1348": {
+      "title": "DNS NSAP RRs",
+      "year": 1992
+    },
+    "1349": {
+      "title": "Type of Service in the Internet Protocol Suite",
+      "year": 1992
+    },
+    "1541": {
+      "title": "Dynamic Host Configuration Protocol",
+      "year": 1993
+    },
+    "1631": {
+      "title": "The IP Network Address Translator (NAT)",
+      "year": 1994
+    },
+    "1716": {
+      "title": "Towards Requirements for IP Routers",
+      "year": 1994
+    },
+    "1771": {
+      "title": "A Border Gateway Protocol 4 (BGP-4)",
+      "year": 1995
+    },
+    "1876": {
+      "title": "A Means for Expressing Location Information in the Domain Name System",
+      "year": 1996
+    },
+    "1972": {
+      "title": "A Method for the Transmission of IPv6 Packets over Ethernet Networks",
+      "year": 1996
+    },
+    "1981": {
+      "title": "Path MTU Discovery for IP version 6",
+      "year": 1996
+    },
+    "1982": {
+      "title": "Serial Number Arithmetic",
+      "year": 1996
+    },
+    "1995": {
+      "title": "Incremental Zone Transfer in DNS",
+      "year": 1996
+    },
+    "1996": {
+      "title": "A Mechanism for Prompt Notification of Zone Changes (DNS NOTIFY)",
+      "year": 1996
+    },
+    "2065": {
+      "title": "Domain Name System Security Extensions",
+      "year": 1997
+    },
+    "2136": {
+      "title": "Dynamic Updates in the Domain Name System (DNS UPDATE)",
+      "year": 1997
+    },
+    "2137": {
+      "title": "Secure Domain Name System Dynamic Update",
+      "year": 1997
+    },
+    "2153": {
+      "title": "PPP Vendor Extensions",
+      "year": 1997
+    },
+    "2178": {
+      "title": "OSPF Version 2",
+      "year": 1997
+    },
+    "2181": {
+      "title": "Clarifications to the DNS Specification",
+      "year": 1997
+    },
+    "2308": {
+      "title": "Negative Caching of DNS Queries (DNS NCACHE)",
+      "year": 1998
+    },
+    "2460": {
+      "title": "Internet Protocol, Version 6 (IPv6) Specification",
+      "year": 1998
+    },
+    "2461": {
+      "title": "Neighbor Discovery for IP Version 6 (IPv6)",
+      "year": 1998
+    },
+    "2463": {
+      "title": "Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6) Specification",
+      "year": 1998
+    },
+    "2474": {
+      "title": "Definition of the Differentiated Services Field (DS Field) in the IPv4 and IPv6 Headers",
+      "year": 1998
+    },
+    "2535": {
+      "title": "Domain Name System Security Extensions",
+      "year": 1999
+    },
+    "2581": {
+      "title": "TCP Congestion Control",
+      "year": 1999
+    },
+    "2644": {
+      "title": "Changing the Default for Directed Broadcasts in Routers",
+      "year": 1999
+    },
+    "2673": {
+      "title": "Binary Labels in the Domain Name System",
+      "year": 1999
+    },
+    "2780": {
+      "title": "IANA Allocation Guidelines For Values In the Internet Protocol and Related Headers",
+      "year": 2000
+    },
+    "2818": {
+      "title": "HTTP Over TLS",
+      "year": 2000
+    },
+    "2845": {
+      "title": "Secret Key Transaction Authentication for DNS (TSIG)",
+      "year": 2000
+    },
+    "2873": {
+      "title": "TCP Processing of the IPv4 Precedence Field",
+      "year": 2000
+    },
+    "3008": {
+      "title": "Domain Name System Security (DNSSEC) Signing Authority",
+      "year": 2000
+    },
+    "3090": {
+      "title": "DNS Security Extension Clarification on Zone Status",
+      "year": 2001
+    },
+    "3225": {
+      "title": "Indicating Resolver Support of DNSSEC",
+      "year": 2001
+    },
+    "3226": {
+      "title": "DNSSEC and IPv6 A6 aware server/resolver message size requirements",
+      "year": 2001
+    },
+    "3268": {
+      "title": "Advanced Encryption Standard (AES) Ciphersuites for Transport Layer Security (TLS)",
+      "year": 2002
+    },
+    "3396": {
+      "title": "Encoding Long Options in the Dynamic Host Configuration Protocol (DHCPv4)",
+      "year": 2002
+    },
+    "3425": {
+      "title": "Obsoleting IQUERY",
+      "year": 2002
+    },
+    "3445": {
+      "title": "Limiting the Scope of the KEY Resource Record (RR)",
+      "year": 2002
+    },
+    "3597": {
+      "title": "Handling of Unknown DNS Resource Record (RR) Types",
+      "year": 2003
+    },
+    "3655": {
+      "title": "Redefinition of DNS Authenticated Data (AD) bit",
+      "year": 2003
+    },
+    "3658": {
+      "title": "Delegation Signer (DS) Resource Record (RR)",
+      "year": 2003
+    },
+    "3755": {
+      "title": "Legacy Resolver Compatibility for Delegation Signer (DS)",
+      "year": 2004
+    },
+    "3757": {
+      "title": "Domain Name System KEY (DNSKEY) Resource Record (RR) Secure Entry Point (SEP) Flag",
+      "year": 2004
+    },
+    "3845": {
+      "title": "DNS Security (DNSSEC) NextSECure (NSEC) RDATA Format",
+      "year": 2004
+    },
+    "3864": {
+      "title": "Registration Procedures for Message Header Fields",
+      "year": 2004
+    },
+    "4033": {
+      "title": "DNS Security Introduction and Requirements",
+      "year": 2005
+    },
+    "4034": {
+      "title": "Resource Records for the DNS Security Extensions",
+      "year": 2005
+    },
+    "4035": {
+      "title": "Protocol Modifications for the DNS Security Extensions",
+      "year": 2005
+    },
+    "4330": {
+      "title": "Simple Network Time Protocol (SNTP) Version 4 for IPv4, IPv6 and OSI",
+      "year": 2006
+    },
+    "4343": {
+      "title": "Domain Name System (DNS) Case Insensitivity Clarification",
+      "year": 2006
+    },
+    "4346": {
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.1",
+      "year": 2006
+    },
+    "4361": {
+      "title": "Node-specific Client Identifiers for Dynamic Host Configuration Protocol Version Four (DHCPv4)",
+      "year": 2006
+    },
+    "4366": {
+      "title": "Transport Layer Security (TLS) Extensions",
+      "year": 2006
+    },
+    "4470": {
+      "title": "Minimally Covering NSEC Records and DNSSEC On-line Signing",
+      "year": 2006
+    },
+    "4492": {
+      "title": "Elliptic Curve Cryptography (ECC) Cipher Suites for Transport Layer Security (TLS)",
+      "year": 2006
+    },
+    "4592": {
+      "title": "The Role of Wildcards in the Domain Name System",
+      "year": 2006
+    },
+    "4724": {
+      "title": "Graceful Restart Mechanism for BGP",
+      "year": 2007
+    },
+    "4884": {
+      "title": "Extended ICMP to Support Multi-Part Messages",
+      "year": 2007
+    },
+    "5077": {
+      "title": "Transport Layer Security (TLS) Session Resumption without Server-Side State",
+      "year": 2008
+    },
+    "5227": {
+      "title": "IPv4 Address Conflict Detection",
+      "year": 2008
+    },
+    "5246": {
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.2",
+      "year": 2008
+    },
+    "5342": {
+      "title": "IANA Considerations and IETF Protocol Usage for IEEE 802 Parameters",
+      "year": 2008
+    },
+    "5405": {
+      "title": "Unicast UDP Usage Guidelines for Application Designers",
+      "year": 2008
+    },
+    "5494": {
+      "title": "IANA Allocation Guidelines for the Address Resolution Protocol (ARP)",
+      "year": 2009
+    },
+    "5681": {
+      "title": "TCP Congestion Control",
+      "year": 2009
+    },
+    "5705": {
+      "title": "Keying Material Exporters for Transport Layer Security (TLS)",
+      "year": 2010
+    },
+    "5709": {
+      "title": "OSPFv2 HMAC-SHA Cryptographic Authentication",
+      "year": 2009
+    },
+    "5746": {
+      "title": "Transport Layer Security (TLS) Renegotiation Indication Extension",
+      "year": 2010
+    },
+    "5878": {
+      "title": "Transport Layer Security (TLS) Authorization Extensions",
+      "year": 2010
+    },
+    "5936": {
+      "title": "DNS Zone Transfer Protocol (AXFR)",
+      "year": 2010
+    },
+    "5942": {
+      "title": "IPv6 Subnet Model: The Relationship between Links and Subnet Prefixes",
+      "year": 2010
+    },
+    "5961": {
+      "title": "Improving TCP's Robustness to Blind In-Window Attacks",
+      "year": 2010
+    },
+    "5966": {
+      "title": "DNS Transport over TCP - Implementation Requirements",
+      "year": 2010
+    },
+    "6014": {
+      "title": "Cryptographic Algorithm Identifier Allocation for DNSSEC",
+      "year": 2010
+    },
+    "6066": {
+      "title": "Transport Layer Security (TLS) Extensions: Extension Definitions",
+      "year": 2011
+    },
+    "6085": {
+      "title": "Address Mapping of IPv6 Multicast Packets on Ethernet",
+      "year": 2011
+    },
+    "6093": {
+      "title": "On the Implementation of the TCP Urgent Mechanism",
+      "year": 2011
+    },
+    "6176": {
+      "title": "Prohibiting Secure Sockets Layer (SSL) Version 2.0",
+      "year": 2011
+    },
+    "6286": {
+      "title": "Autonomous-System-Wide Unique BGP Identifier for BGP-4",
+      "year": 2011
+    },
+    "6429": {
+      "title": "TCP Sender Clarification for Persist Condition",
+      "year": 2011
+    },
+    "6528": {
+      "title": "Defending against Sequence Number Attacks",
+      "year": 2012
+    },
+    "6549": {
+      "title": "OSPFv2 Multi-Instance Extensions",
+      "year": 2012
+    },
+    "6604": {
+      "title": "xNAME RCODE and Status Bits Clarification",
+      "year": 2012
+    },
+    "6608": {
+      "title": "Subcodes for BGP Finite State Machine Error",
+      "year": 2012
+    },
+    "6633": {
+      "title": "Deprecation of ICMP Source Quench Messages",
+      "year": 2012
+    },
+    "6668": {
+      "title": "SHA-2 Data Integrity Verification for the Secure Shell (SSH) Transport Layer Protocol",
+      "year": 2012
+    },
+    "6691": {
+      "title": "TCP Options and Maximum Segment Size (MSS)",
+      "year": 2012
+    },
+    "6793": {
+      "title": "BGP Support for Four-Octet Autonomous System (AS) Number Space",
+      "year": 2012
+    },
+    "6840": {
+      "title": "Clarifications and Implementation Notes for DNS Security (DNSSEC)",
+      "year": 2013
+    },
+    "6842": {
+      "title": "Client Identifier Option in DHCP Server Replies",
+      "year": 2013
+    },
+    "6845": {
+      "title": "OSPF Hybrid Broadcast and Point-to-Multipoint Interface Type",
+      "year": 2013
+    },
+    "6860": {
+      "title": "Hiding Transit-Only Networks in OSPF",
+      "year": 2013
+    },
+    "6864": {
+      "title": "Updated Specification of the IPv4 ID Field",
+      "year": 2013
+    },
+    "6888": {
+      "title": "Common Requirements for Carrier-Grade NATs (CGNs)",
+      "year": 2013
+    },
+    "6918": {
+      "title": "Formally Deprecating Some ICMPv4 Message Types",
+      "year": 2013
+    },
+    "6944": {
+      "title": "Applicability Statement: DNS Security (DNSSEC) DNSKEY Algorithm Implementation Status",
+      "year": 2013
+    },
+    "6961": {
+      "title": "The Transport Layer Security (TLS) Multiple Certificate Status Request Extension",
+      "year": 2013
+    },
+    "6980": {
+      "title": "Security Implications of IPv6 Fragmentation with IPv6 Neighbor Discovery",
+      "year": 2013
+    },
+    "7042": {
+      "title": "IANA Considerations and IETF Protocol and Documentation Usage for IEEE 802 Parameters",
+      "year": 2013
+    },
+    "7048": {
+      "title": "Neighbor Unreachability Detection Is Too Impatient",
+      "year": 2014
+    },
+    "7230": {
+      "title": "Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing",
+      "year": 2014
+    },
+    "7231": {
+      "title": "Hypertext Transfer Protocol (HTTP/1.1): Semantics and Content",
+      "year": 2014
+    },
+    "7232": {
+      "title": "Hypertext Transfer Protocol (HTTP/1.1): Conditional Requests",
+      "year": 2014
+    },
+    "7233": {
+      "title": "Hypertext Transfer Protocol (HTTP/1.1): Range Requests",
+      "year": 2014
+    },
+    "7235": {
+      "title": "Hypertext Transfer Protocol (HTTP/1.1): Authentication",
+      "year": 2014
+    },
+    "7465": {
+      "title": "Prohibiting RC4 Cipher Suites",
+      "year": 2015
+    },
+    "7474": {
+      "title": "Security Extension for OSPFv2 When Using Manual Key Management",
+      "year": 2015
+    },
+    "7507": {
+      "title": "TLS Fallback Signaling Cipher Suite Value (SCSV) for Preventing Protocol Downgrade Attacks",
+      "year": 2015
+    },
+    "7527": {
+      "title": "Enhanced Duplicate Address Detection",
+      "year": 2015
+    },
+    "7538": {
+      "title": "The Hypertext Transfer Protocol Status Code 308 (Permanent Redirect)",
+      "year": 2015
+    },
+    "7540": {
+      "title": "Hypertext Transfer Protocol Version 2 (HTTP/2)",
+      "year": 2015
+    },
+    "7559": {
+      "title": "Packet-Loss Resiliency for Router Solicitations",
+      "year": 2015
+    },
+    "7568": {
+      "title": "Deprecating Secure Sockets Layer Version 3.0",
+      "year": 2015
+    },
+    "7606": {
+      "title": "Revised Error Handling for BGP UPDATE Messages",
+      "year": 2015
+    },
+    "7607": {
+      "title": "Codification of AS 0 Processing",
+      "year": 2015
+    },
+    "7615": {
+      "title": "HTTP Authentication-Info and Proxy-Authentication-Info Response Header Fields",
+      "year": 2015
+    },
+    "7627": {
+      "title": "Transport Layer Security (TLS) Session Hash and Extended Master Secret Extension",
+      "year": 2015
+    },
+    "7685": {
+      "title": "A Transport Layer Security (TLS) ClientHello Padding Extension",
+      "year": 2015
+    },
+    "7694": {
+      "title": "Hypertext Transfer Protocol (HTTP) Client-Initiated Content-Encoding",
+      "year": 2015
+    },
+    "7705": {
+      "title": "Autonomous System Migration Mechanisms and Their Effects on the BGP AS_PATH Attribute",
+      "year": 2015
+    },
+    "7766": {
+      "title": "DNS Transport over TCP - Implementation Requirements",
+      "year": 2016
+    },
+    "7822": {
+      "title": "Network Time Protocol Version 4 (NTPv4) Extension Fields",
+      "year": 2016
+    },
+    "7857": {
+      "title": "Updates to Network Address Translation (NAT) Behavioral Requirements",
+      "year": 2016
+    },
+    "7905": {
+      "title": "ChaCha20-Poly1305 Cipher Suites for Transport Layer Security (TLS)",
+      "year": 2016
+    },
+    "7919": {
+      "title": "Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for Transport Layer Security (TLS)",
+      "year": 2016
+    },
+    "8020": {
+      "title": "NXDOMAIN: There Really Is Nothing Underneath",
+      "year": 2016
+    },
+    "8028": {
+      "title": "First-Hop Router Selection by Hosts in a Multi-Prefix Network",
+      "year": 2016
+    },
+    "8042": {
+      "title": "OSPF Two-Part Metric",
+      "year": 2016
+    },
+    "8064": {
+      "title": "Recommendation on Stable IPv6 Interface Identifiers",
+      "year": 2017
+    },
+    "8198": {
+      "title": "Aggressive Use of DNSSEC-Validated Cache",
+      "year": 2017
+    },
+    "8212": {
+      "title": "Default External BGP (EBGP) Route Propagation Behavior without Policies",
+      "year": 2017
+    },
+    "8268": {
+      "title": "More Modular Exponentiation (MODP) Diffie-Hellman (DH) Key Exchange (KEX) Groups for Secure Shell (SSH)",
+      "year": 2017
+    },
+    "8308": {
+      "title": "Extension Negotiation in the Secure Shell (SSH) Protocol",
+      "year": 2018
+    },
+    "8310": {
+      "title": "Usage Profiles for DNS over TLS and DNS over DTLS",
+      "year": 2018
+    },
+    "8312": {
+      "title": "CUBIC for Fast Long-Distance Networks",
+      "year": 2018
+    },
+    "8319": {
+      "title": "Support for Adjustable Maximum Router Lifetimes per Link",
+      "year": 2018
+    },
+    "8332": {
+      "title": "Use of RSA Keys with SHA-256 and SHA-512 in the Secure Shell (SSH) Protocol",
+      "year": 2018
+    },
+    "8422": {
+      "title": "Elliptic Curve Cryptography (ECC) Cipher Suites for Transport Layer Security (TLS) Versions 1.2 and Earlier",
+      "year": 2018
+    },
+    "8425": {
+      "title": "IANA Considerations for IPv6 Neighbor Discovery Prefix Information Option Flags",
+      "year": 2018
+    },
+    "8446": {
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "year": 2018
+    },
+    "8447": {
+      "title": "IANA Registry Updates for TLS and DTLS",
+      "year": 2018
+    },
+    "8482": {
+      "title": "Providing Minimal-Sized Responses to DNS Queries That Have QTYPE=ANY",
+      "year": 2019
+    },
+    "8490": {
+      "title": "DNS Stateful Operations",
+      "year": 2019
+    },
+    "8573": {
+      "title": "Message Authentication Code for the Network Time Protocol",
+      "year": 2019
+    },
+    "8654": {
+      "title": "Extended Message Support for BGP",
+      "year": 2019
+    },
+    "8709": {
+      "title": "Ed25519 and Ed448 Public Key Algorithms for the Secure Shell (SSH) Protocol",
+      "year": 2020
+    },
+    "8740": {
+      "title": "Using TLS 1.3 with HTTP/2",
+      "year": 2020
+    },
+    "8758": {
+      "title": "Deprecating RC4 in Secure Shell (SSH)",
+      "year": 2020
+    },
+    "8767": {
+      "title": "Serving Stale Data to Improve DNS Resiliency",
+      "year": 2020
+    },
+    "8899": {
+      "title": "Packetization Layer Path MTU Discovery for Datagram Transports",
+      "year": 2020
+    },
+    "9072": {
+      "title": "Extended Optional Parameters Length for BGP OPEN Message",
+      "year": 2021
+    },
+    "9077": {
+      "title": "NSEC and NSEC3: TTLs and Aggressive Use",
+      "year": 2021
+    },
+    "9109": {
+      "title": "Network Time Protocol Version 4: Port Randomization",
+      "year": 2021
+    },
+    "9131": {
+      "title": "Gratuitous Neighbor Discovery: Creating Neighbor Cache Entries on First-Hop Routers",
+      "year": 2021
+    },
+    "9141": {
+      "title": "Updating References to the IETF FTP Service",
+      "year": 2021
+    },
+    "9142": {
+      "title": "Key Exchange (KEX) Method Updates and Recommendations for Secure Shell (SSH)",
+      "year": 2022
+    },
+    "9155": {
+      "title": "Deprecating MD5 and SHA-1 Signature Hashes in TLS 1.2 and DTLS 1.2",
+      "year": 2021
+    },
+    "9355": {
+      "title": "OSPF Bidirectional Forwarding Detection (BFD) Strict-Mode",
+      "year": 2023
+    },
+    "9438": {
+      "title": "CUBIC for Fast and Long-Distance Networks",
+      "year": 2023
+    },
+    "9454": {
+      "title": "Update to OSPF Terminology",
+      "year": 2023
+    },
+    "9471": {
+      "title": "DNS Glue Requirements in Referral Responses",
+      "year": 2023
+    },
+    "9520": {
+      "title": "Negative Caching of DNS Resolution Failures",
+      "year": 2023
+    },
+    "9542": {
+      "title": "IANA Considerations and IETF Protocol and Documentation Usage for IEEE 802 Parameters",
+      "year": 2024
+    },
+    "9619": {
+      "title": "In the DNS, QDCOUNT Is (Usually) One",
+      "year": 2024
+    },
+    "9673": {
+      "title": "IPv6 Hop-by-Hop Options Processing Procedures",
+      "year": 2024
+    },
+    "9685": {
+      "title": "Listener Subscription for IPv6 Neighbor Discovery Multicast and Anycast Addresses",
+      "year": 2024
+    },
+    "9687": {
+      "title": "Border Gateway Protocol 4 (BGP-4) Send Hold Timer",
+      "year": 2024
+    },
+    "9748": {
+      "title": "Updating the NTP Registries",
+      "year": 2025
+    },
+    "9762": {
+      "title": "Using Router Advertisements to Signal the Availability of DHCPv6 Prefix Delegation to Clients",
+      "year": 2025
+    },
+    "9769": {
+      "title": "NTP Interleaved Modes",
+      "year": 2025
+    },
+    "9774": {
+      "title": "Deprecation of AS_SET and AS_CONFED_SET in BGP",
+      "year": 2025
+    },
+    "9824": {
+      "title": "Compact Denial of Existence in DNSSEC",
+      "year": 2025
+    },
+    "9846": {
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "year": 2026
+    },
+    "9868": {
+      "title": "Transport Options for UDP",
+      "year": 2025
+    },
+    "9905": {
+      "title": "Deprecating the Use of SHA-1 in DNSSEC Signature Algorithms",
+      "year": 2025
+    },
+    "9926": {
+      "title": "Prefix Registration for IPv6 Neighbor Discovery",
+      "year": 2026
+    },
+    "9931": {
+      "title": "Security Considerations for Optimistic Protocol Transitions in HTTP/1.1",
+      "year": 2026
+    },
+    "10015": {
+      "title": "Deprecating Obsolete Key Exchange Methods in TLS 1.2 and DTLS 1.2",
+      "year": 2026
+    }
+  }
+}

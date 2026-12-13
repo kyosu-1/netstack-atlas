@@ -1,0 +1,77 @@
+{
+  "id": "wifi",
+  "name": "Wi-Fi",
+  "fullName": "IEEE 802.11 Wireless LAN",
+  "kind": "protocol",
+  "role": "base",
+  "band": "link",
+  "specs": [
+    {
+      "ieee": "802.11",
+      "title": "IEEE 802.11 Wireless LAN",
+      "url": "https://standards.ieee.org/ieee/802.11/"
+    }
+  ],
+  "summary": "無線で LAN をつくるための IEEE 802.11 規格群。端末（ステーション）がアクセスポイントにつながり、そこから有線の LAN へ橋渡しされる。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "IEEE 802.11 は無線 LAN（WLAN）のプロトコルである。",
+      "cite": {
+        "rfc": 5416,
+        "section": "1"
+      },
+      "quote": "the IEEE 802.11 Wireless Local Area Network protocol"
+    },
+    {
+      "text": "ステーション（STA）とは、802.11 に準拠した MAC と物理層（PHY）を持ち、無線媒体につながる機器のこと。",
+      "cite": {
+        "rfc": 5416,
+        "section": "1.3"
+      },
+      "quote": "A device that contains an IEEE 802.11 conformant medium access control (MAC) and physical layer (PHY) interface"
+    },
+    {
+      "text": "BSS（基本サービスセット）は、1 つの調整機能のもとで制御されるステーションの集まりである。",
+      "cite": {
+        "rfc": 5416,
+        "section": "1.3"
+      },
+      "quote": "A set of stations controlled by a single coordination function."
+    },
+    {
+      "text": "802.11 の配送システムと、802.11 ではない既存の LAN との間は、ポータルを介してつながる（統合サービス）。",
+      "cite": {
+        "rfc": 5416,
+        "section": "1.3"
+      },
+      "quote": "an existing, non-IEEE 802.11 local area network (via a portal)"
+    },
+    {
+      "text": "WPA と WMM は、IEEE の標準化を待つ間の暫定仕様として Wi-Fi Alliance が作ったものである。",
+      "cite": {
+        "rfc": 5416,
+        "section": "1"
+      },
+      "quote": "the WiFi Alliance created interim pseudo-standards specifications"
+    },
+    {
+      "text": "802.11 の媒体アクセスは CSMA/CA（衝突回避付きのキャリア検知多重アクセス）を基本とする。",
+      "cite": {
+        "ieee": "802.11"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "type": "readFirst",
+      "to": "ethernet",
+      "text": "MAC アドレスやフレームの考え方は Ethernet と共通する部分が多い。先に Ethernet を見ておくと比較しやすい。"
+    }
+  ],
+  "memo": [
+    "「Wi-Fi」は Wi-Fi Alliance の認証ブランド名で、技術の中身は IEEE 802.11。地図では呼び慣れた Wi-Fi の名前で載せている。",
+    "IP が Wi-Fi の上に乗るのは当然に思えるが、それを直接述べた RFC を確認できていないため、「上に乗る」線はまだ引いていない。",
+    "RFC 5416 は無線 LAN を集中管理する CAPWAP の文書で、802.11 そのものの仕様ではない。用語の定義を借りている。"
+  ]
+}

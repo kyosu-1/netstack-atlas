@@ -1,0 +1,80 @@
+{
+  "id": "httpsem",
+  "name": "HTTP の意味論",
+  "fullName": "HTTP Semantics",
+  "kind": "mechanism",
+  "role": "web",
+  "band": "app",
+  "specs": [{ "rfc": 9110 }],
+  "summary": "メソッド・ステータスコード・フィールドなど、HTTP の全バージョンに共通する「意味」の定義。各バージョンがこれを自分の書式で運ぶ。",
+  "placementNote": "それ自体が独自の書式で通信路に流れるわけではなく、HTTP/1.1・HTTP/2・HTTP/3 それぞれの書式（テキストの行やフレーム）によって表現され運ばれる。各バージョンの RFC が「HTTP の意味論を運ぶ」と書いているので、3 つのバージョンの上の行に置く。",
+  "facts": [
+    {
+      "text": "HTTP は、状態を持たない、アプリケーションレベルのリクエスト／レスポンス型プロトコルの一群である。",
+      "cite": { "rfc": 9110, "section": "1.1" },
+      "quote": "a family of stateless, application-level, request/response protocols"
+    },
+    {
+      "text": "HTTP の主要な 3 つのバージョン（1.1・2・3）は、いずれもこの文書が定める意味論に依拠している。",
+      "cite": { "rfc": 9110, "section": "1.2" },
+      "quote": "All three major versions of HTTP rely on the semantics defined by this document."
+    },
+    {
+      "text": "メッセージを伝える書式は、HTTP の主要なバージョンごとに独自に定められている。",
+      "cite": { "rfc": 9110, "section": "6" },
+      "quote": "Each major version of HTTP defines its own syntax for communicating messages."
+    },
+    {
+      "text": "抽象化したメッセージの定義により、あるバージョンのメッセージを意味を変えずに別のバージョンへ中継できる。",
+      "cite": { "rfc": 9110, "section": "6" },
+      "quote": "a message in one version can be relayed through other versions without changing its meaning"
+    },
+    {
+      "text": "HTTP は、信頼できるトランスポート層またはセッション層の「接続」の上で動くクライアント／サーバー型のプロトコルである。",
+      "cite": { "rfc": 9110, "section": "3.3" },
+      "quote": "HTTP is a client/server protocol that operates over a reliable transport- or session-layer \"connection\"."
+    },
+    {
+      "text": "状態を持たないプロトコルとして定義され、各リクエストの意味はそれ単体で理解できる。",
+      "cite": { "rfc": 9110, "section": "3.3" },
+      "quote": "each request message's semantics can be understood in isolation"
+    },
+    {
+      "text": "リクエストの意味を決める主な要素はメソッドで、クライアントが何のために要求し、何を成功とみなすかを示す。",
+      "cite": { "rfc": 9110, "section": "9.1" },
+      "quote": "The request method token is the primary source of request semantics"
+    },
+    {
+      "text": "ステータスコードは 3 桁の整数で、最初の桁が応答の分類（1xx〜5xx）を表す。",
+      "cite": { "rfc": 9110, "section": "15" },
+      "quote": "The first digit of the status code defines the class of response."
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "http11",
+      "text": "RFC 9112 は、HTTP の意味論を HTTP/1.1 のメッセージ書式・フレーミング・接続管理で運ぶ方法を定める。",
+      "cite": { "rfc": 9112, "section": "1" },
+      "quote": "This document specifies how HTTP semantics are conveyed using the HTTP/1.1 message syntax, framing, and connection management mechanisms."
+    },
+    {
+      "type": "ridesOn",
+      "to": "http2",
+      "text": "HTTP/2 は HTTP の意味論のための、最適化された運び役である。",
+      "cite": { "rfc": 9113, "section": "2" },
+      "quote": "HTTP/2 provides an optimized transport for HTTP semantics."
+    },
+    {
+      "type": "ridesOn",
+      "to": "http3",
+      "text": "HTTP/3 は、QUIC と HTTP/2 に似た内部のフレーム層を使って HTTP の意味論を運ぶ。",
+      "cite": { "rfc": 9114, "section": "2" },
+      "quote": "HTTP/3 provides a transport for HTTP semantics using the QUIC transport protocol"
+    }
+  ],
+  "memo": [
+    "「GET は何を意味するか」「404 は何を意味するか」は全バージョン共通で、違うのは「それをどうバイト列にするか」だけ。意味論と書式を分けて読むのが現行の HTTP 仕様群を読むコツ。",
+    "ここでの「乗る」は、IP パケットの中に TCP セグメントが入るような入れ子とは少し違い、同じ意味を各バージョンの書式で表現する関係。各バージョンの RFC が自らを「HTTP の意味論の運び役」と書いているため、その言い方に合わせた。"
+  ]
+}

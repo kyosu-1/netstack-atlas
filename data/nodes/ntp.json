@@ -1,0 +1,72 @@
+{
+  "id": "ntp",
+  "name": "NTP",
+  "fullName": "Network Time Protocol (version 4)",
+  "kind": "protocol",
+  "role": "base",
+  "band": "app",
+  "specs": [{ "rfc": 5905 }],
+  "summary": "基準時計につながるサーバーから階層をたどって時刻を配り、ネットワーク越しに機器の時計を合わせるプロトコル。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "分散した時刻サーバーとクライアントの間で、システムの時計を同期させるために広く使われている。",
+      "cite": { "rfc": 5905, "section": "1" },
+      "quote": "widely used to synchronize system clocks among a set of distributed time servers and clients"
+    },
+    {
+      "text": "一次サーバー（primary server）は、UTC に直接たどれる基準時計（GPS など）に同期している。",
+      "cite": { "rfc": 5905, "section": "2" },
+      "quote": "A primary server is synchronized to a reference clock directly traceable to UTC"
+    },
+    {
+      "text": "階層の深さは stratum 番号で表す。一次サーバーが stratum 1 で、一段下がるごとに 1 ずつ増える。",
+      "cite": { "rfc": 5905, "section": "3" },
+      "quote": "Primary servers are assigned stratum one; secondary servers at each lower level are assigned stratum numbers one greater than the preceding level"
+    },
+    {
+      "text": "動作の形は 3 種類：対称（symmetric）、クライアント／サーバー、ブロードキャスト。",
+      "cite": { "rfc": 5905, "section": "3" },
+      "quote": "There are three NTP protocol variants: symmetric, client/server, and broadcast"
+    },
+    {
+      "text": "時刻の基準点（era 0 の起点）は 1900 年 1 月 1 日 0 時 UTC である。",
+      "cite": { "rfc": 5905, "section": "6" },
+      "quote": "the prime epoch, or base date of era 0, is 0 h 1 January 1900 UTC"
+    },
+    {
+      "text": "やり取りでは t1〜t4 の 4 つのタイムスタンプを使い、相手との時刻のずれ（オフセット）と遅延を測る。",
+      "cite": { "rfc": 5905, "section": "8" },
+      "quote": "The on-wire protocol uses four timestamps numbered t1 through t4"
+    },
+    {
+      "text": "TCP のような確実な配送は、再送で遅延が増えるため、かえって NTP パケットの信頼性を下げうる。",
+      "cite": { "rfc": 5905, "section": "1" },
+      "quote": "Reliable message delivery such as TCP [RFC0793] can actually make the delivered NTP packet less reliable"
+    },
+    {
+      "text": "ポート番号は IANA が割り当てた 123 番。",
+      "cite": { "rfc": 5905, "section": "9.1" },
+      "quote": "the NTP port number PORT (123) assigned by the IANA"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "udp",
+      "text": "NTP のパケットは UDP データグラムとして運ばれる。",
+      "cite": { "rfc": 5905, "section": "7.3" },
+      "quote": "The NTP packet is a UDP datagram [RFC0768]"
+    },
+    {
+      "type": "readFirst",
+      "to": "udp",
+      "text": "「なぜ TCP ではなく UDP なのか」を考えるには、UDP が再送をしないことを先に知っておくとよい。"
+    }
+  ],
+  "memo": [
+    "時刻合わせは「往復の遅延の半分を引けば片道が分かる」という発想。4 つのタイムスタンプはそのための材料。",
+    "UDP を選ぶ理由が仕様本文に書かれている珍しい例。再送は「届く」ことを保証するが、時刻情報にとっては「遅れて届く」ことのほうが害になる。",
+    "1900 年起点の 32 ビット秒は 2036 年に一周する（§6）。いわゆる 2036 年問題。"
+  ]
+}

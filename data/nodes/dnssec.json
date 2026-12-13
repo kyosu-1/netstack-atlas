@@ -1,0 +1,67 @@
+{
+  "id": "dnssec",
+  "name": "DNSSEC",
+  "fullName": "DNS Security Extensions",
+  "kind": "protocol",
+  "role": "naming",
+  "band": "app",
+  "specs": [{ "rfc": 4033 }, { "rfc": 4034 }, { "rfc": 4035 }],
+  "summary": "DNS のデータに電子署名を付け、親ゾーンから子ゾーンへ鍵をたどって「本物で改ざんされていない」ことを確かめられるようにする拡張。暗号化はしない。",
+  "placementNote": null,
+  "facts": [
+    {
+      "text": "DNS のデータについて、発信元の認証と完全性（改ざんされていないこと）の保証を提供する。",
+      "cite": { "rfc": 4033, "section": "3" },
+      "quote": "provide origin authentication and integrity assurance services for DNS data"
+    },
+    {
+      "text": "DNS の RRset に暗号学的な電子署名を対応付けることで認証する。署名は新しいリソースレコード RRSIG に格納される。",
+      "cite": { "rfc": 4033, "section": "3.1" },
+      "quote": "These digital signatures are stored in a new resource record, the RRSIG record"
+    },
+    {
+      "text": "ゾーンは自分の権威あるデータを秘密鍵で署名し、対応する公開鍵を DNSKEY レコードに格納する。",
+      "cite": { "rfc": 4034, "section": "2" },
+      "quote": "A zone signs its authoritative RRsets by using a private key and stores the corresponding public key in a DNSKEY RR"
+    },
+    {
+      "text": "DNSSEC が守るのは DNS データそのもの（オブジェクトの安全性）であり、DNS のやり取りの通信路の安全性ではない。署名鍵はネームサーバーではなくゾーンに結び付く。",
+      "cite": { "rfc": 4033, "section": "3.1" },
+      "quote": "concerned with object security of DNS data, not channel security of DNS transactions"
+    },
+    {
+      "text": "DS レコードは親ゾーンの委任点に置かれ、子ゾーンの頂点で DNSKEY に署名している鍵を指し示す。",
+      "cite": { "rfc": 4033, "section": "3.1" },
+      "quote": "The DS RRset resides at a delegation point in a parent zone"
+    },
+    {
+      "text": "検証するリゾルバーは、通常 DNS の根（ルート）の公開鍵を起点に、根から末端のゾーンへ向かって認証の連鎖をたどる。",
+      "cite": { "rfc": 4033, "section": "3.1" },
+      "quote": "constructs this authentication chain from the root of the DNS hierarchy down to the leaf zones"
+    },
+    {
+      "text": "NSEC レコードにより、「その名前（または型）は存在しない」という否定応答も認証できる。",
+      "cite": { "rfc": 4033, "section": "3.2" },
+      "quote": "authenticate a negative reply for either name or type non-existence"
+    },
+    {
+      "text": "機密性（暗号化）は提供しない。DNS のデータは誰に対しても同じ答えを返し、すべて見えてよいという前提に立っている。",
+      "cite": { "rfc": 4033, "section": "4" },
+      "quote": "DNSSEC is not designed to provide confidentiality"
+    }
+  ],
+  "edges": [
+    {
+      "type": "extends",
+      "to": "dns",
+      "text": "DNSSEC は新しいリソースレコード型と、既存の DNS プロトコルへの変更から成る。",
+      "cite": { "rfc": 4033, "section": "1" },
+      "quote": "consist of a set of new resource record types and modifications to the existing DNS protocol"
+    }
+  ],
+  "memo": [
+    "追加されたレコードは RRSIG（署名）・DNSKEY（公開鍵）・DS（親が子の鍵を保証）・NSEC（不在の証明）の 4 種。これだけ覚えれば連鎖の形 DNSKEY → DS → DNSKEY → … → RRset が読める。",
+    "「完全性はあるが秘匿性はない」が DNSSEC の要点。問い合わせ内容を盗み見られたくないなら DoT・DoH の出番で、両者は守るものが違うので補い合う関係。",
+    "DNS データの「中身」に署名するので、キャッシュを経由しても検証できる。通信路を守る TLS とは発想が違う。"
+  ]
+}

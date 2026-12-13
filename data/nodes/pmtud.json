@@ -1,0 +1,78 @@
+{
+  "id": "pmtud",
+  "name": "PMTUD",
+  "fullName": "Path MTU Discovery",
+  "kind": "mechanism",
+  "role": "base",
+  "band": "ip",
+  "specs": [{ "rfc": 1191 }, { "rfc": 8201 }],
+  "summary": "送信元から宛先までの経路で、分割せずに通せる最大のパケットサイズ（経路 MTU）を、ICMP のエラーを手がかりに見つける仕組み。",
+  "placementNote": "それ自体はどこにも運ばれない「仕組み」。IP ヘッダの DF ビットと IP のパケットサイズを扱うので IP 段に置く。手がかりにする ICMP・ICMPv6 は IP の上に乗るため、地図上はそれより下に来る。",
+  "facts": [
+    {
+      "text": "経路 MTU（PMTU）は、経路上の各ホップの MTU のうち最小のものに等しい。",
+      "cite": { "rfc": 1191, "section": "1" },
+      "quote": "it is equal to the minimum of the MTUs of each hop in the path"
+    },
+    {
+      "text": "PMTUD 以前は、同じネットワークにいない宛先には「576 と最初のホップの MTU の小さい方」を使うのが慣行で、必要以上に小さいデータグラムになりがちだった。",
+      "cite": { "rfc": 1191, "section": "1" },
+      "quote": "use the lesser of 576 and the first-hop MTU as the PMTU"
+    },
+    {
+      "text": "IPv4 では、IP ヘッダの DF（Don't Fragment）ビットを使って経路 MTU を動的に見つける。",
+      "cite": { "rfc": 1191, "section": "2" },
+      "quote": "using the Don't Fragment (DF) bit in the IP header to dynamically discover the PMTU"
+    },
+    {
+      "text": "DF ビット付きで次のネットワークの MTU を超えるデータグラムを転送できないとき、ルーターは返す ICMP メッセージに次ホップの MTU を入れなければならない。",
+      "cite": { "rfc": 1191, "section": "4" },
+      "quote": "the router MUST include the MTU of that next-hop network"
+    },
+    {
+      "text": "IPv6 では、Packet Too Big を受け取っても、経路 MTU の見積もりを IPv6 の最小リンク MTU より小さくしてはならない。",
+      "cite": { "rfc": 8201, "section": "4" },
+      "quote": "A node must not reduce its estimate of the Path MTU below the IPv6 minimum link MTU"
+    },
+    {
+      "text": "経路 MTU が大きくなったかを試すのは、Packet Too Big を受け取ってから 5 分以上たってからでなければならない。",
+      "cite": { "rfc": 8201, "section": "4" },
+      "quote": "must not be done less than 5 minutes after a Packet Too Big message has been received"
+    },
+    {
+      "text": "Packet Too Big の内容を根拠に経路 MTU の見積もりを大きくしてはならない（古いパケットや偽のパケットの可能性があるため）。",
+      "cite": { "rfc": 8201, "section": "4" },
+      "quote": "must not increase its estimate of the Path MTU in response to the contents of a Packet Too Big message"
+    }
+  ],
+  "edges": [
+    {
+      "type": "uses",
+      "to": "icmp",
+      "text": "IPv4 では、大きすぎるデータグラムを破棄したルーターが返す ICMP Destination Unreachable（「分割が必要だが DF が立っている」）を手がかりにする。",
+      "cite": { "rfc": 1191, "section": "2" },
+      "quote": "return ICMP Destination Unreachable messages with a code meaning \"fragmentation needed and DF set\""
+    },
+    {
+      "type": "uses",
+      "to": "icmpv6",
+      "text": "IPv6 では、大きすぎるパケットを破棄したノードが返す ICMPv6 Packet Too Big を手がかりにする。",
+      "cite": { "rfc": 8201, "section": "3" },
+      "quote": "that node will discard them and return ICMPv6 Packet Too Big messages"
+    },
+    {
+      "type": "readFirst",
+      "to": "ipv4",
+      "text": "IPv4 ヘッダの DF ビットと分割の仕組みを先に知っておくと、PMTUD が何を避けたいのかが分かる。"
+    },
+    {
+      "type": "readFirst",
+      "to": "ipv6",
+      "text": "IPv6 ではルーターが分割しないこと、最小リンク MTU が 1280 であることを先に押さえておくとよい。"
+    }
+  ],
+  "memo": [
+    "ファイアウォールが ICMP を一律に捨てると、Packet Too Big が届かず大きなパケットだけが黙って消える「PMTUD ブラックホール」が起きる。",
+    "ICMP に頼らずに上位層で探る方式（PLPMTUD、RFC 4821 / RFC 8899）もある。"
+  ]
+}

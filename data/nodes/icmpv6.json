@@ -1,0 +1,77 @@
+{
+  "id": "icmpv6",
+  "name": "ICMPv6",
+  "fullName": "Internet Control Message Protocol for IPv6",
+  "kind": "protocol",
+  "role": "base",
+  "band": "transport",
+  "specs": [{ "rfc": 4443 }],
+  "summary": "IPv6 版の ICMP。配送中のエラーの報告や診断（ping）に使う制御用のメッセージで、IPv6 の必須の一部。",
+  "placementNote": "慣習的には IP 層（L3）の一部として扱われ、RFC でも IPv6 と不可分のものとされる。ただし ICMPv6 のメッセージ自体は IPv6 ヘッダの後ろ（Next Header 58）に入れて運ばれるので、運ばれ方を優先してトランスポートの高さに置く。",
+  "facts": [
+    {
+      "text": "IPv4 用の ICMP（RFC 792）をもとに、いくつかの変更を加えたものである。",
+      "cite": { "rfc": 4443, "section": "1" },
+      "quote": "uses the Internet Control Message Protocol (ICMP) as defined for IPv4 [RFC-792], with a number of changes"
+    },
+    {
+      "text": "IPv6 の Next Header の値は 58。",
+      "cite": { "rfc": 4443, "section": "1" },
+      "quote": "The resulting protocol is called ICMPv6 and has an IPv6 Next Header value of 58"
+    },
+    {
+      "text": "パケット処理中に起きたエラーの報告や、診断（ping）などのインターネット層の機能に使われる。",
+      "cite": { "rfc": 4443, "section": "2" },
+      "quote": "report errors encountered in processing packets, and to perform other internet-layer functions, such as diagnostics (ICMPv6 \"ping\")"
+    },
+    {
+      "text": "IPv6 と不可分の一部であり、すべての IPv6 ノードが基本部分を完全に実装しなければならない。",
+      "cite": { "rfc": 4443, "section": "2" },
+      "quote": "ICMPv6 is an integral part of IPv6"
+    },
+    {
+      "text": "メッセージはエラーメッセージ（Type 0〜127）と情報メッセージ（Type 128〜255）の 2 種類に分かれる。",
+      "cite": { "rfc": 4443, "section": "2.1" },
+      "quote": "error messages have message types from 0 to 127; informational messages have message types from 128 to 255"
+    },
+    {
+      "text": "チェックサムは IPv6 ヘッダの一部（擬似ヘッダ）も含めて計算する。これは IPv4 の ICMP からの変更点である。",
+      "cite": { "rfc": 4443, "section": "2.3" },
+      "quote": "The inclusion of a pseudo-header in the ICMPv6 checksum is a change from IPv4"
+    },
+    {
+      "text": "Packet Too Big は、出口リンクの MTU より大きくて転送できないパケットに対してルーターが送るもので、その情報は Path MTU Discovery に使われる。",
+      "cite": { "rfc": 4443, "section": "3.2" },
+      "quote": "The information in this message is used as part of the Path MTU Discovery process"
+    },
+    {
+      "text": "ICMPv6 エラーメッセージを受け取ったことに対して、ICMPv6 エラーメッセージを送ってはならない。",
+      "cite": { "rfc": 4443, "section": "2.4" },
+      "quote": "MUST NOT be originated as a result of receiving the following: (e.1) An ICMPv6 error message"
+    }
+  ],
+  "edges": [
+    {
+      "type": "ridesOn",
+      "to": "ipv6",
+      "text": "ICMPv6 メッセージの前には IPv6 ヘッダ（と 0 個以上の拡張ヘッダ）が付く。",
+      "cite": { "rfc": 4443, "section": "2.1" },
+      "quote": "Every ICMPv6 message is preceded by an IPv6 header and zero or more IPv6 extension headers"
+    },
+    {
+      "type": "readFirst",
+      "to": "icmp",
+      "text": "ICMPv6 は IPv4 の ICMP の改訂版なので、先に ICMP の考え方（エラー報告と問い合わせ）を押さえると差分で読める。"
+    },
+    {
+      "type": "readFirst",
+      "to": "ipv6",
+      "text": "Next Header と拡張ヘッダの連なりを先に知っておくと、ICMPv6 がどこに入るかが分かる。"
+    }
+  ],
+  "memo": [
+    "IPv4 では ARP が担っていたアドレス解決を、IPv6 では ICMPv6 のメッセージを使う近隣探索（NDP）が担う。ICMPv6 を止めると IPv6 自体が動かなくなる、と覚えておくとよい。",
+    "IPv6 のルーターは途中でフラグメント化しないので、Packet Too Big が届かないと大きなパケットが黙って消える（PMTUD ブラックホール）。ファイアウォールで ICMPv6 を一律に捨ててはいけない理由。",
+    "IPv4 の ICMP と違ってチェックサムに擬似ヘッダを含むのは、IPv6 ヘッダ自体にチェックサムがないため（RFC 8200 §8.1 に理由がある）。"
+  ]
+}
