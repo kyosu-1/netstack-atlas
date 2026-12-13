@@ -1,0 +1,372 @@
+{
+  "id": "https-h3",
+  "title": "同じページを HTTP/3 で開く",
+  "summary": "DHCP・ARP・DNS を済ませて HTTP/2 で一度ページを開いたあと、同じページを HTTP/3 で開き直す。Alt-Svc で HTTP/3 を知り、QUIC が接続と暗号化を 1 回のハンドシェイクで済ませ、UDP の上でページを取得するまでを、HTTP/2 の TCP＋TLS と比べながら追う。",
+  "actors": [
+    { "id": "pc", "name": "PC" },
+    { "id": "server", "name": "Web サーバー" }
+  ],
+  "steps": [
+    {
+      "id": "altsvc",
+      "title": "HTTP/3 が使えると知る",
+      "nodes": ["httpsem", "http2", "http3", "tls13", "tcp", "ipv4", "ethernet"],
+      "messages": [
+        { "from": "pc", "to": "server", "label": "HEADERS（GET /）", "note": "1 回目の訪問で使っている HTTP/2 の接続（TCP＋TLS）" },
+        { "from": "server", "to": "pc", "label": "HEADERS（200、Alt-Svc: h3=\":443\"）＋ DATA", "note": "応答に HTTP/3 の案内が付いてくる" }
+      ],
+      "body": "1 回目の訪問（DHCP・ARP・DNS で準備し、TCP と TLS の上の HTTP/2 でページを取得）は済んでいる。サーバーはその HTTP/2 の応答に Alt-Svc フィールドを付け、同じ内容を HTTP/3 でも提供できることを知らせる。値の h3 は HTTP/3 を表す ALPN の識別子で、\":443\" はホスト名を省いているので同じホストの 443 番ポート（HTTP/3 なので UDP）を指す。PC はこの案内をもとに、QUIC での接続を試みられるようになる。",
+      "facts": [
+        {
+          "text": "HTTP のオリジンは、Alt-Svc 応答ヘッダフィールドなどで、同等の HTTP/3 の接続先があることを知らせられる。",
+          "cite": { "rfc": 9114, "section": "3.1.1" },
+          "quote": "An HTTP origin can advertise the availability of an equivalent HTTP/3 endpoint via the Alt-Svc HTTP response header field"
+        },
+        {
+          "text": "Alt-Svc の値のホスト名は省略できる。RFC 7838 の例 h2=\":8000\" は、同じホストの 8000 番ポートで h2 が使えることを示す。",
+          "cite": { "rfc": 7838, "section": "3" },
+          "quote": "This indicates the \"h2\" protocol ([RFC7540]) on the same host using the indicated port 8000."
+        },
+        {
+          "text": "サーバーは HTTP/3 をどの UDP ポートで提供してもよく、Alt-Svc による案内には必ずポートが明示される。",
+          "cite": { "rfc": 9114, "section": "3.1" },
+          "quote": "Servers MAY serve HTTP/3 on any UDP port; an alternative service advertisement always includes an explicit port"
+        },
+        {
+          "text": "HTTP/3 を示す Alt-Svc を受け取ったクライアントは、示されたホストとポートへ QUIC の接続を試みてよい。",
+          "cite": { "rfc": 9114, "section": "3.1.1" },
+          "quote": "a client MAY attempt to establish a QUIC connection to the indicated host and port"
+        },
+        {
+          "text": "HTTP/2 では ALTSVC フレームで知らせることが推奨されているが、HTTP/2 の応答に付けた Alt-Svc ヘッダフィールドも有効である。",
+          "cite": { "rfc": 7838, "section": "3" },
+          "quote": "Alt-Svc header fields remain valid in responses delivered over HTTP/2"
+        }
+      ],
+      "packet": {
+        "caption": "サーバーから届く HTTP/2 の応答（Alt-Svc 付き）",
+        "layers": [
+          {
+            "node": "ethernet",
+            "fields": [
+              { "name": "宛先 MAC アドレス", "value": "00:00:5e:00:53:10", "meaning": "PC", "kind": "example" },
+              { "name": "送信元 MAC アドレス", "value": "00:00:5e:00:53:01", "meaning": "ルーター（サーバーは LAN の外にあるので、LAN の中ではルーターから届く）", "kind": "example" },
+              {
+                "name": "EtherType", "value": "0x0800", "meaning": "中身は IPv4", "kind": "spec", "next": true,
+                "cite": { "rfc": 894, "section": "whole" },
+                "quote": "The type field of the Ethernet frame must contain the value hexadecimal 0800."
+              }
+            ]
+          },
+          {
+            "node": "ipv4",
+            "fields": [
+              { "name": "送信元アドレス", "value": "203.0.113.80", "meaning": "Web サーバー", "kind": "example" },
+              { "name": "宛先アドレス", "value": "192.0.2.10", "meaning": "PC", "kind": "example" },
+              {
+                "name": "Protocol", "value": "6", "meaning": "中身は TCP（上位のプロトコルを表す番号で、6 が TCP）", "kind": "spec", "next": true,
+                "cite": { "rfc": 8200, "section": "8.1" },
+                "quote": "identifies the upper-layer protocol (e.g., 6 for TCP or 17 for UDP)"
+              }
+            ]
+          },
+          {
+            "node": "tcp",
+            "fields": [
+              {
+                "name": "Source Port", "value": "443", "meaning": "サーバー側のポート（HTTP over TLS 用に予約された 443）。PC が 443 番へ張った TCP 接続の応答なので、中身はその接続の TLS に渡る", "kind": "spec", "next": true,
+                "cite": { "rfc": 9110, "section": "4.2.2" },
+                "quote": "TCP port 443 (the reserved port for HTTP over TLS) is the default"
+              },
+              { "name": "Destination Port", "value": "49152", "meaning": "PC 側が選んだポート（例）。1 回目の訪問で SYN を送ったときと同じ", "kind": "example" }
+            ]
+          },
+          {
+            "node": "tls13",
+            "fields": [
+              {
+                "name": "opaque_type（外側の ContentType）", "value": "23（application_data）", "meaning": "暗号化されたレコードの外側の種別は常に 23。本当の種別は復号した中にある", "kind": "spec",
+                "cite": { "rfc": 9846, "section": "5.2" },
+                "quote": "is always set to the value 23 (application_data) for outward compatibility"
+              },
+              {
+                "name": "〔ヘッダの欄ではない〕ハンドシェイクで合意した ALPN", "value": "h2", "meaning": "このレコードのどの欄にも書かれていない。1 回目の接続のハンドシェイクで h2 に決まっているので、復号した中身は HTTP/2 のフレームとして扱う", "kind": "spec", "next": true,
+                "cite": { "rfc": 9113, "section": "3.2" },
+                "quote": "HTTP/2 over TLS uses the \"h2\" protocol identifier."
+              }
+            ]
+          },
+          {
+            "node": "http2",
+            "fields": [
+              {
+                "name": "Type（フレームの種類）", "value": "0x01（HEADERS）", "meaning": "応答のヘッダ部分を運ぶ", "kind": "spec", "next": true,
+                "cite": { "rfc": 9113, "section": "6.2" },
+                "quote": "The HEADERS frame (type=0x01) is used to open a stream (Section 5.1), and additionally carries a field block fragment."
+              },
+              { "name": "Stream Identifier", "value": "1", "meaning": "PC がリクエストを送ったストリーム。応答も同じストリームで返る", "kind": "example" }
+            ]
+          },
+          {
+            "node": "httpsem",
+            "fields": [
+              {
+                "name": ":status", "value": "200", "meaning": "リクエストは成功した", "kind": "spec",
+                "cite": { "rfc": 9110, "section": "15.3.1" },
+                "quote": "The 200 (OK) status code indicates that the request has succeeded."
+              },
+              { "name": "Alt-Svc", "value": "h3=\":443\"", "meaning": "「protocol-id=\"ホスト:ポート\"」の形。ホストを省いているので同じホストの 443 番（ポートはこの例でサーバーが選んだ値）", "kind": "example" },
+              {
+                "name": "Alt-Svc の protocol-id", "value": "h3", "meaning": "HTTP/3 を表す ALPN の識別子", "kind": "spec",
+                "cite": { "rfc": 9114, "section": "3.1.1" },
+                "quote": "using the \"h3\" ALPN token"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "quic",
+      "title": "QUIC で接続し、同時に暗号化も始める",
+      "nodes": ["quic", "quictls", "tls13", "udp", "ipv4", "ethernet"],
+      "messages": [
+        { "from": "pc", "to": "server", "label": "Initial（CRYPTO: ClientHello）", "note": "ALPN で h3 を提示。Initial を運ぶ UDP データグラムのペイロードは 1200 バイト以上に広げる" },
+        { "from": "server", "to": "pc", "label": "Initial（CRYPTO: ServerHello）＋ Handshake（CRYPTO: EncryptedExtensions〜Finished）", "note": "Handshake パケットで EncryptedExtensions（ALPN の選択結果 h3）・Certificate・CertificateVerify・Finished が届く" },
+        { "from": "pc", "to": "server", "label": "Handshake（CRYPTO: Finished）" },
+        { "from": "server", "to": "pc", "label": "1-RTT（HANDSHAKE_DONE）", "note": "ハンドシェイクが確認されたことを PC に知らせる" }
+      ],
+      "body": "PC は Alt-Svc で示された UDP の 443 番へ、QUIC の Initial パケットを送る。その中の CRYPTO フレームには TLS 1.3 の ClientHello が入っており、ALPN で h3 を、TLS の拡張で QUIC のトランスポートパラメータを提示する。HTTP/2 のときは TCP の 3 ウェイハンドシェイクを終えてから TLS のハンドシェイクを別に行ったが、QUIC ではトランスポートと暗号のハンドシェイクが 1 つにまとまっている。サーバーが Initial と Handshake パケットで ServerHello から Finished までを返し、PC が Handshake パケットで Finished を返す。",
+      "facts": [
+        {
+          "text": "QUIC は暗号のハンドシェイクとトランスポートのハンドシェイクをまとめて行い、接続確立にかかる待ち時間を小さくする。",
+          "cite": { "rfc": 9000, "section": "7" },
+          "quote": "QUIC relies on a combined cryptographic and transport handshake to minimize connection establishment latency"
+        },
+        {
+          "text": "RFC 9000 の 1-RTT ハンドシェイクの図では、最初のパケットは Initial 型（パケット番号 0）で、ClientHello を運ぶ CRYPTO フレームを含む。",
+          "cite": { "rfc": 9000, "section": "7.1" },
+          "quote": "the first packet is of type Initial, with packet number 0, and contains a CRYPTO frame carrying the ClientHello"
+        },
+        {
+          "text": "TCP の場合のように TLS のレコードを運ぶのではなく、TLS のハンドシェイクのメッセージを QUIC が直接運ぶ。",
+          "cite": { "rfc": 9001, "section": "3" },
+          "quote": "instead of carrying TLS records over QUIC (as with TCP), TLS handshake and alert messages are carried directly over the QUIC transport"
+        },
+        {
+          "text": "クライアントは、Initial パケットを運ぶ UDP データグラムのペイロードを、少なくとも 1200 バイトまで広げなければならない。",
+          "cite": { "rfc": 9000, "section": "14.1" },
+          "quote": "expand the payload of all UDP datagrams carrying Initial packets to at least the smallest allowed maximum datagram size of 1200 bytes"
+        },
+        {
+          "text": "QUIC のトランスポートパラメータは TLS の拡張に入れて運ばれる。",
+          "cite": { "rfc": 9001, "section": "8.2" },
+          "quote": "QUIC transport parameters are carried in a TLS extension."
+        }
+      ],
+      "packet": {
+        "caption": "PC が送る最初の Initial パケット",
+        "layers": [
+          {
+            "node": "ethernet",
+            "fields": [
+              { "name": "宛先 MAC アドレス", "value": "00:00:5e:00:53:01", "meaning": "ルーター（サーバーは LAN の外にある）", "kind": "example" },
+              { "name": "送信元 MAC アドレス", "value": "00:00:5e:00:53:10", "meaning": "PC", "kind": "example" },
+              {
+                "name": "EtherType", "value": "0x0800", "meaning": "中身は IPv4", "kind": "spec", "next": true,
+                "cite": { "rfc": 894, "section": "whole" },
+                "quote": "The type field of the Ethernet frame must contain the value hexadecimal 0800."
+              }
+            ]
+          },
+          {
+            "node": "ipv4",
+            "fields": [
+              { "name": "送信元アドレス", "value": "192.0.2.10", "meaning": "PC", "kind": "example" },
+              { "name": "宛先アドレス", "value": "203.0.113.80", "meaning": "Web サーバー", "kind": "example" },
+              {
+                "name": "Protocol", "value": "17", "meaning": "中身は UDP（HTTP/2 のときの 6＝TCP とはここが違う）", "kind": "spec", "next": true,
+                "cite": { "rfc": 768, "section": "whole" },
+                "quote": "This is protocol 17 (21 octal) when used in the Internet Protocol"
+              }
+            ]
+          },
+          {
+            "node": "udp",
+            "fields": [
+              { "name": "Source Port", "value": "50001", "meaning": "PC 側が選んだポート（例）", "kind": "example" },
+              { "name": "Destination Port", "value": "443", "meaning": "Alt-Svc の \":443\" で示されたポート。HTTP/3 はどの UDP ポートでもよく、仕様で固定された値ではない", "kind": "example", "next": true }
+            ]
+          },
+          {
+            "node": "quic",
+            "fields": [
+              {
+                "name": "Header Form", "value": "1（長いヘッダ）", "meaning": "1-RTT の鍵ができる前に送るパケットは長いヘッダを使う", "kind": "spec",
+                "cite": { "rfc": 9000, "section": "17.2" },
+                "quote": "is set to 1 for long headers"
+              },
+              {
+                "name": "Long Packet Type", "value": "0x00（Initial）", "meaning": "最初の CRYPTO フレームを運ぶパケット", "kind": "spec",
+                "cite": { "rfc": 9000, "section": "17.2.2" },
+                "quote": "An Initial packet uses long headers with a type value of 0x00."
+              },
+              {
+                "name": "Version", "value": "0x00000001", "meaning": "QUIC バージョン 1（RFC 9000）", "kind": "spec",
+                "cite": { "rfc": 9000, "section": "7" },
+                "quote": "The version of QUIC defined in this document is identified as 0x00000001"
+              },
+              {
+                "name": "Type（フレームの種類）", "value": "0x06（CRYPTO）", "meaning": "パケットのペイロードに入るフレーム。CRYPTO は暗号（TLS）のハンドシェイクメッセージを運ぶ", "kind": "spec", "next": true,
+                "cite": { "rfc": 9000, "section": "19.6" },
+                "quote": "A CRYPTO frame (type=0x06) is used to transmit cryptographic handshake messages."
+              }
+            ]
+          },
+          {
+            "node": "quictls",
+            "fields": [
+              {
+                "name": "msg_type（HandshakeType）", "value": "1（client_hello）", "meaning": "ClientHello であることを示す。TLS のレコードには包まれず、ハンドシェイクメッセージがそのまま入る", "kind": "spec",
+                "cite": { "rfc": 9846, "section": "4" },
+                "quote": "client_hello(1), server_hello(2),"
+              },
+              { "name": "server_name（SNI）", "value": "example.com", "meaning": "接続したいホスト名", "kind": "example" },
+              {
+                "name": "extension_type", "value": "0x39（quic_transport_parameters）", "meaning": "QUIC の通信条件（トランスポートパラメータ）を入れる TLS の拡張", "kind": "spec",
+                "cite": { "rfc": 9001, "section": "8.2" },
+                "quote": "quic_transport_parameters(0x39)"
+              },
+              {
+                "name": "ALPN 拡張（protocol_name_list）", "value": "h3", "meaning": "使いたいプロトコルの一覧。この例では h3（HTTP/3）を挙げる", "kind": "spec", "next": true,
+                "cite": { "rfc": 9114, "section": "3.2" },
+                "quote": "HTTP/3 support is indicated by selecting the ALPN token \"h3\" in the TLS handshake"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "http3",
+      "title": "HTTP/3 でページを取得する",
+      "nodes": ["httpsem", "http3", "quic", "udp", "ipv4", "ethernet"],
+      "messages": [
+        { "from": "pc", "to": "server", "label": "SETTINGS（制御ストリーム）", "note": "サーバーも自分の制御ストリームで SETTINGS を送る" },
+        { "from": "pc", "to": "server", "label": "HEADERS（GET /）", "note": "ストリーム 0" },
+        { "from": "server", "to": "pc", "label": "HEADERS（:status 200）＋ DATA", "note": "リクエストと同じストリーム 0 で返る" }
+      ],
+      "body": "ハンドシェイクで 1-RTT の鍵が得られたので、ここからは短いヘッダの 1-RTT パケットを使う。PC は自分が開く双方向ストリーム（最初のリクエストはストリーム 0）でリクエストを送り、ヘッダ部分は HTTP/3 の HEADERS フレームに入る。サーバーは同じストリームで応答を返す。HTTP/2 は TCP の head-of-line blocking を解決していなかったが、HTTP/3 では 1 本のストリームがパケット損失を受けても他のストリームは進められる。",
+      "facts": [
+        {
+          "text": "1-RTT の鍵が使えるようになると、送信側は短いヘッダのパケットに切り替える。",
+          "cite": { "rfc": 9000, "section": "17.2" },
+          "quote": "Once 1-RTT keys are available, a sender switches to sending packets using the short header"
+        },
+        {
+          "text": "クライアントは、自分が開いた双方向の QUIC ストリーム（リクエストストリーム）で HTTP のリクエストを送る。",
+          "cite": { "rfc": 9114, "section": "4.1" },
+          "quote": "A client sends an HTTP request on a request stream, which is a client-initiated bidirectional QUIC stream"
+        },
+        {
+          "text": "HTTP のメッセージのヘッダ部分は、1 つの HEADERS フレームで送られる。",
+          "cite": { "rfc": 9114, "section": "4.1" },
+          "quote": "the header section, including message control data, sent as a single HEADERS frame"
+        },
+        {
+          "text": "HTTP/2 では、TCP レベルの head-of-line blocking は解決されていない。",
+          "cite": { "rfc": 9113, "section": "1" },
+          "quote": "TCP head-of-line blocking is not addressed by this protocol"
+        },
+        {
+          "text": "HTTP/3 では、1 本のストリームが止まったりパケット損失を受けたりしても、他のストリームは進められる。",
+          "cite": { "rfc": 9114, "section": "2" },
+          "quote": "one stream that is blocked or suffers packet loss does not prevent progress on other streams"
+        }
+      ],
+      "packet": {
+        "caption": "PC が送る HTTP/3 のリクエスト",
+        "layers": [
+          {
+            "node": "ethernet",
+            "fields": [
+              { "name": "宛先 MAC アドレス", "value": "00:00:5e:00:53:01", "meaning": "ルーター（サーバーは LAN の外にある）", "kind": "example" },
+              { "name": "送信元 MAC アドレス", "value": "00:00:5e:00:53:10", "meaning": "PC", "kind": "example" },
+              {
+                "name": "EtherType", "value": "0x0800", "meaning": "中身は IPv4", "kind": "spec", "next": true,
+                "cite": { "rfc": 894, "section": "whole" },
+                "quote": "The type field of the Ethernet frame must contain the value hexadecimal 0800."
+              }
+            ]
+          },
+          {
+            "node": "ipv4",
+            "fields": [
+              { "name": "送信元アドレス", "value": "192.0.2.10", "meaning": "PC", "kind": "example" },
+              { "name": "宛先アドレス", "value": "203.0.113.80", "meaning": "Web サーバー", "kind": "example" },
+              {
+                "name": "Protocol", "value": "17", "meaning": "中身は UDP", "kind": "spec", "next": true,
+                "cite": { "rfc": 768, "section": "whole" },
+                "quote": "This is protocol 17 (21 octal) when used in the Internet Protocol"
+              }
+            ]
+          },
+          {
+            "node": "udp",
+            "fields": [
+              { "name": "Source Port", "value": "50001", "meaning": "PC 側が選んだポート（例）。ハンドシェイクのときと同じ", "kind": "example" },
+              { "name": "Destination Port", "value": "443", "meaning": "Alt-Svc で示されたポート（この例の値）", "kind": "example", "next": true }
+            ]
+          },
+          {
+            "node": "quic",
+            "fields": [
+              {
+                "name": "Header Form", "value": "0（短いヘッダ）", "meaning": "短いヘッダを使う 1-RTT パケット。1-RTT の鍵ができたあとの通信に使う", "kind": "spec",
+                "cite": { "rfc": 9000, "section": "17.3.1" },
+                "quote": "The most significant bit (0x80) of byte 0 is set to 0 for the short header."
+              },
+              {
+                "name": "Type（フレームの種類）", "value": "0x08〜0x0f（STREAM）", "meaning": "中身はアプリケーション（HTTP/3）のデータ。下位 3 ビットで Offset・Length の欄の有無と、ストリームの終わり（FIN）かどうかを表す", "kind": "spec", "next": true,
+                "cite": { "rfc": 9000, "section": "19.8" },
+                "quote": "the set of values from 0x08 to 0x0f"
+              },
+              {
+                "name": "Stream ID", "value": "0", "meaning": "クライアントが開く最初の双方向ストリーム。HTTP/3 ではリクエストストリームになる", "kind": "spec",
+                "cite": { "rfc": 9114, "section": "6.1" },
+                "quote": "the client's first request occurs on QUIC stream 0"
+              }
+            ]
+          },
+          {
+            "node": "http3",
+            "fields": [
+              {
+                "name": "Type（フレームの種類）", "value": "0x01（HEADERS）", "meaning": "QPACK で符号化したヘッダ部分（フィールド）を運ぶ", "kind": "spec", "next": true,
+                "cite": { "rfc": 9114, "section": "7.2.2" },
+                "quote": "The HEADERS frame (type=0x01) is used to carry an HTTP field section that is encoded using QPACK."
+              }
+            ]
+          },
+          {
+            "node": "httpsem",
+            "fields": [
+              {
+                "name": ":method", "value": "GET", "meaning": "対象のリソースの現在の表現を転送してほしい", "kind": "spec",
+                "cite": { "rfc": 9110, "section": "9.3.1" },
+                "quote": "The GET method requests transfer of a current selected representation for the target resource."
+              },
+              { "name": ":scheme", "value": "https", "meaning": "開こうとしている URI のスキーム", "kind": "example" },
+              { "name": ":authority", "value": "example.com", "meaning": "開こうとしている URI のホスト", "kind": "example" },
+              {
+                "name": ":path", "value": "/", "meaning": "URI にパスがないときは \"/\" を入れる決まり", "kind": "spec",
+                "cite": { "rfc": 9114, "section": "4.3.1" },
+                "quote": "\"http\" or \"https\" URIs that do not contain a path component MUST include a value of / (ASCII 0x2f)"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

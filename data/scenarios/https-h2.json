@@ -1,0 +1,431 @@
+{
+  "id": "https-h2",
+  "title": "https://example.com を開く（HTTP/2）",
+  "summary": "LAN につないだばかりの PC が https://example.com のページを受け取るまでに、DHCP・ARP・DNS・TCP・TLS 1.3・HTTP/2 がどの順で、なぜその順で動くのかを 1 パケットずつ割って追う。",
+  "actors": [
+    { "id": "pc", "name": "PC" },
+    { "id": "router", "name": "ルーター" },
+    { "id": "dhcp-server", "name": "DHCP サーバー" },
+    { "id": "resolver", "name": "DNS リゾルバー" },
+    { "id": "server", "name": "Web サーバー" }
+  ],
+  "steps": [
+    {
+      "id": "dhcp",
+      "title": "アドレスをもらう（DHCP）",
+      "nodes": ["dhcp", "udp", "ipv4", "ethernet"],
+      "messages": [
+        { "from": "pc", "to": "dhcp-server", "label": "DHCPDISCOVER", "note": "ブロードキャスト。まだ自分の IP アドレスがない" },
+        { "from": "dhcp-server", "to": "pc", "label": "DHCPOFFER", "note": "使えるアドレス（この例では 192.0.2.10）を提示" },
+        { "from": "pc", "to": "dhcp-server", "label": "DHCPREQUEST", "note": "ブロードキャスト。選んだサーバーを server identifier で示す" },
+        { "from": "dhcp-server", "to": "pc", "label": "DHCPACK", "note": "割り当てを確定し、設定パラメータを渡す" }
+      ],
+      "body": "LAN につないだばかりの PC はまだ自分の IP アドレスを持たないので、送信元アドレスを 0 にし、宛先をブロードキャストにして DHCP サーバーを探す。DISCOVER・OFFER・REQUEST・ACK の 2 往復で、IP アドレスなどの設定を期限付きで受け取る。以降のステップでは、ここで受け取ったアドレスを送信元として使う。",
+      "facts": [
+        {
+          "text": "① DISCOVER：クライアントは自分のつながる物理サブネットに DHCPDISCOVER をブロードキャストする。",
+          "cite": { "rfc": 2131, "section": "3.1" },
+          "quote": "The client broadcasts a DHCPDISCOVER message on its local physical subnet"
+        },
+        {
+          "text": "② OFFER：各サーバーは DHCPOFFER で応えることができる。",
+          "cite": { "rfc": 2131, "section": "3.1" },
+          "quote": "Each server may respond with a DHCPOFFER message"
+        },
+        {
+          "text": "③ REQUEST：クライアントは 1 台のサーバーを選び、どのサーバーを選んだかを示す DHCPREQUEST をブロードキャストする。",
+          "cite": { "rfc": 2131, "section": "3.1" },
+          "quote": "The client broadcasts a DHCPREQUEST message that MUST include the 'server identifier' option to indicate which server it has selected"
+        },
+        {
+          "text": "④ ACK：選ばれたサーバーは割り当て（binding）を確定して保存し、設定パラメータを載せた DHCPACK を返す。",
+          "cite": { "rfc": 2131, "section": "3.1" },
+          "quote": "commits the binding for the client to persistent storage and responds with a DHCPACK message"
+        }
+      ],
+      "packet": {
+        "caption": "PC が送る DHCPDISCOVER",
+        "layers": [
+          {
+            "node": "ethernet",
+            "fields": [
+              { "name": "宛先 MAC アドレス", "value": "ff:ff:ff:ff:ff:ff", "meaning": "全ビットが 1 のブロードキャスト。LAN 上のすべての機器に届く", "kind": "spec", "cite": { "rfc": 894, "section": "whole" }, "quote": "the broadcast Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex)" },
+              { "name": "送信元 MAC アドレス", "value": "00:00:5e:00:53:10", "meaning": "PC の MAC アドレス", "kind": "example" },
+              { "name": "EtherType", "value": "0x0800", "meaning": "中身は IPv4", "kind": "spec", "next": true, "cite": { "rfc": 894, "section": "whole" }, "quote": "The type field of the Ethernet frame must contain the value hexadecimal 0800." }
+            ]
+          },
+          {
+            "node": "ipv4",
+            "fields": [
+              { "name": "送信元アドレス", "value": "0.0.0.0", "meaning": "まだアドレスを持たないので 0", "kind": "spec", "cite": { "rfc": 2131, "section": "4.1" }, "quote": "must have the source address field in the IP header set to 0" },
+              { "name": "宛先アドレス", "value": "255.255.255.255", "meaning": "0xffffffff。IP のブロードキャストアドレス", "kind": "spec", "cite": { "rfc": 2131, "section": "4.4.1" }, "quote": "broadcasts the DHCPDISCOVER on the local hardware broadcast address to the 0xffffffff IP broadcast address" },
+              { "name": "Protocol", "value": "17", "meaning": "中身は UDP", "kind": "spec", "next": true, "cite": { "rfc": 768, "section": "whole" }, "quote": "This is protocol 17 (21 octal) when used in the Internet Protocol" }
+            ]
+          },
+          {
+            "node": "udp",
+            "fields": [
+              { "name": "Source Port", "value": "68", "meaning": "BOOTP がクライアント用に予約した 'BOOTP client' ポート（DHCP も同じ番号を使う）", "kind": "spec", "cite": { "rfc": 951, "section": "3" }, "quote": "The BOOTP protocol uses two reserved port numbers, 'BOOTP client' (68) and 'BOOTP server' (67)." },
+              { "name": "Destination Port", "value": "67", "meaning": "DHCP サーバーのポート。中身は DHCP", "kind": "spec", "next": true, "cite": { "rfc": 2131, "section": "4.1" }, "quote": "DHCP messages from a client to a server are sent to the 'DHCP server' port (67)" }
+            ]
+          },
+          {
+            "node": "dhcp",
+            "fields": [
+              { "name": "DHCP Message Type（オプション 53）", "value": "1（DHCPDISCOVER）", "meaning": "このメッセージが DISCOVER であることを示す", "kind": "spec", "cite": { "rfc": 2132, "section": "9.6" }, "quote": "1 DHCPDISCOVER 2 DHCPOFFER 3 DHCPREQUEST" },
+              { "name": "chaddr（クライアントのハードウェアアドレス）", "value": "00:00:5e:00:53:10", "meaning": "PC の MAC アドレス", "kind": "example" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arp",
+      "title": "ルーター（デフォルトゲートウェイ）の MAC アドレスを知る（ARP）",
+      "nodes": ["arp", "ethernet"],
+      "messages": [
+        { "from": "pc", "to": "router", "label": "ARP Request", "note": "ブロードキャスト。「192.0.2.1 の MAC アドレスは？」" },
+        { "from": "router", "to": "pc", "label": "ARP Reply", "note": "「00:00:5e:00:53:01 です」（例）" }
+      ],
+      "body": "この例では DNS リゾルバー（198.51.100.53）も Web サーバー（203.0.113.80）も PC とは別のネットワークにあるので、パケットはまずルーター（デフォルトゲートウェイ）に渡す必要がある。ルーターの IP アドレスは DHCP で受け取っているが、Ethernet のフレームを送るには相手の MAC アドレスが要る。そこで ARP Request をブロードキャストし、ルーターからの Reply で MAC アドレスを知る。",
+      "facts": [
+        {
+          "text": "DHCP のルーターオプションは、クライアントのサブネット上にあるルーターの IP アドレスの一覧を伝える。",
+          "cite": { "rfc": 2132, "section": "3.5" },
+          "quote": "The router option specifies a list of IP addresses for routers on the client's subnet."
+        },
+        {
+          "text": "宛先が直接つながったネットワーク上にない場合、その宛先にはゲートウェイ（ルーター）を経由してしか届かない。",
+          "cite": { "rfc": 1122, "section": "3" },
+          "quote": "If not, then the destination is accessible only through a gateway."
+        },
+        {
+          "text": "ARP の表に相手が無ければ Request を作り、その Ethernet 上のすべての局にブロードキャストする。",
+          "cite": { "rfc": 826, "section": "whole" },
+          "quote": "It then causes this packet to be broadcast to all stations on the Ethernet cable"
+        },
+        {
+          "text": "自分宛ての Request を受けた機器は、送信者欄と宛先欄を入れ替えて自分のアドレスを入れ、Reply として要求元のハードウェアアドレスへ送り返す。",
+          "cite": { "rfc": 826, "section": "whole" },
+          "quote": "Send the packet to the (new) target hardware address"
+        }
+      ],
+      "packet": {
+        "caption": "PC が送る ARP Request",
+        "layers": [
+          {
+            "node": "ethernet",
+            "fields": [
+              { "name": "宛先 MAC アドレス", "value": "ff:ff:ff:ff:ff:ff", "meaning": "ブロードキャスト。相手の MAC アドレスをまだ知らないので全員に送る", "kind": "spec", "cite": { "rfc": 894, "section": "whole" }, "quote": "the broadcast Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex)" },
+              { "name": "送信元 MAC アドレス", "value": "00:00:5e:00:53:10", "meaning": "PC の MAC アドレス", "kind": "example" },
+              { "name": "EtherType", "value": "0x0806", "meaning": "中身は ARP（IP には乗らない）", "kind": "spec", "next": true, "cite": { "rfc": 7042, "section": "B.1" }, "quote": "0x0806 Address Resolution Protocol (ARP)" }
+            ]
+          },
+          {
+            "node": "arp",
+            "fields": [
+              { "name": "ar$op（操作コード）", "value": "1（REQUEST）", "meaning": "問い合わせ。返事の Reply は 2", "kind": "spec", "cite": { "rfc": 826, "section": "whole" }, "quote": "ares_op$REQUEST (= 1, high byte transmitted first) and ares_op$REPLY (= 2)" },
+              { "name": "送信者のプロトコルアドレス（ar$spa）", "value": "192.0.2.10", "meaning": "DHCP でもらった PC の IPv4 アドレス", "kind": "example" },
+              { "name": "宛先のプロトコルアドレス（ar$tpa）", "value": "192.0.2.1", "meaning": "MAC アドレスを知りたい相手＝ルーターの IPv4 アドレス", "kind": "example" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dns",
+      "title": "名前を IP アドレスに変える（DNS）",
+      "nodes": ["dns", "udp", "ipv4", "ethernet"],
+      "messages": [
+        { "from": "pc", "to": "resolver", "label": "クエリ: example.com の A レコード", "note": "ルーターを経由して届く" },
+        { "from": "resolver", "to": "pc", "label": "レスポンス: 203.0.113.80", "note": "A レコードの値（例）" }
+      ],
+      "body": "IP が扱うのは主にアドレスで、名前をアドレスに対応付けるのは上位のプロトコルの役目なので、接続を始める前に example.com の IP アドレスを調べておく。PC は DHCP で知った DNS リゾルバー（再帰的な問い合わせを引き受けるネームサーバー）に A レコードを問い合わせる。問い合わせは UDP で運び、ARP で知ったルーターの MAC アドレス宛てのフレームに入れて送り出す。",
+      "facts": [
+        {
+          "text": "IP が扱うのは主にアドレスで、名前からアドレスへの対応付けは上位（ホスト間やアプリケーション）のプロトコルの役目である。",
+          "cite": { "rfc": 791, "section": "2.3" },
+          "quote": "It is the task of higher level (i.e., host-to-host or application) protocols to make the mapping from names to addresses"
+        },
+        {
+          "text": "DHCP の DNS サーバーオプションは、クライアントが使える DNS のネームサーバーの一覧を伝える。",
+          "cite": { "rfc": 2132, "section": "3.8" },
+          "quote": "The domain name server option specifies a list of Domain Name System (STD 13, RFC 1035 [8]) name servers available to the client."
+        },
+        {
+          "text": "名前解決の働きを手元の機械から外に出し、再帰的な問い合わせに応じるネームサーバーに任せる実装のしかたがある（スタブリゾルバー）。",
+          "cite": { "rfc": 1034, "section": "5.3.1" },
+          "quote": "move the resolution function out of the local machine and into a name server which supports recursive queries"
+        },
+        {
+          "text": "問い合わせにはオーバーヘッドが小さく性能の良いデータグラム（UDP）が好まれる。",
+          "cite": { "rfc": 1035, "section": "4.2" },
+          "quote": "datagrams are preferred for queries due to their lower overhead and better performance"
+        },
+        {
+          "text": "A レコードのデータ（RDATA）は 32 ビットのインターネットアドレスである。",
+          "cite": { "rfc": 1035, "section": "3.4.1" },
+          "quote": "ADDRESS A 32 bit Internet address."
+        }
+      ],
+      "packet": {
+        "caption": "PC が送る DNS クエリ",
+        "layers": [
+          {
+            "node": "ethernet",
+            "fields": [
+              { "name": "宛先 MAC アドレス", "value": "00:00:5e:00:53:01", "meaning": "ARP で知ったルーターの MAC アドレス（IP の宛先はリゾルバーのまま）", "kind": "example" },
+              { "name": "EtherType", "value": "0x0800", "meaning": "中身は IPv4", "kind": "spec", "next": true, "cite": { "rfc": 894, "section": "whole" }, "quote": "The type field of the Ethernet frame must contain the value hexadecimal 0800." }
+            ]
+          },
+          {
+            "node": "ipv4",
+            "fields": [
+              { "name": "送信元アドレス", "value": "192.0.2.10", "meaning": "DHCP でもらった PC のアドレス", "kind": "example" },
+              { "name": "宛先アドレス", "value": "198.51.100.53", "meaning": "DNS リゾルバーのアドレス", "kind": "example" },
+              { "name": "Protocol", "value": "17", "meaning": "中身は UDP", "kind": "spec", "next": true, "cite": { "rfc": 768, "section": "whole" }, "quote": "This is protocol 17 (21 octal) when used in the Internet Protocol" }
+            ]
+          },
+          {
+            "node": "udp",
+            "fields": [
+              { "name": "Source Port", "value": "50000", "meaning": "PC 側が選んだポート（例）", "kind": "example" },
+              { "name": "Destination Port", "value": "53", "meaning": "DNS のポート。中身は DNS", "kind": "spec", "next": true, "cite": { "rfc": 1035, "section": "4.2" }, "quote": "datagram access using UDP [RFC-768] on UDP port 53 (decimal)" }
+            ]
+          },
+          {
+            "node": "dns",
+            "fields": [
+              { "name": "QNAME", "value": "example.com", "meaning": "引きたい名前", "kind": "example" },
+              { "name": "QTYPE", "value": "1（A）", "meaning": "IPv4 アドレス（ホストアドレス）を求める", "kind": "spec", "cite": { "rfc": 1035, "section": "3.2.2" }, "quote": "A 1 a host address" },
+              { "name": "QCLASS", "value": "1（IN）", "meaning": "インターネットのクラス", "kind": "spec", "cite": { "rfc": 1035, "section": "3.2.4" }, "quote": "IN 1 the Internet" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tcp",
+      "title": "接続を確立する（TCP）",
+      "nodes": ["tcp", "ipv4", "ethernet"],
+      "messages": [
+        { "from": "pc", "to": "server", "label": "SYN", "note": "宛先ポート 443" },
+        { "from": "server", "to": "pc", "label": "SYN/ACK", "note": "サーバーも SYN を送り、PC の SYN を確認応答する" },
+        { "from": "pc", "to": "server", "label": "ACK", "note": "サーバーの SYN を確認応答。接続が確立する" }
+      ],
+      "body": "DNS で得たアドレスの Web サーバーに対し、https の既定のポートへ TCP の 3 ウェイハンドシェイクを行う。次に使う TLS は、下の層に「信頼性があり順序どおりに届くデータの流れ」だけを求めるので、まずその流れを TCP で用意する。フレームの宛先 MAC アドレスは、DNS のときと同じくルーターのものになる。",
+      "facts": [
+        {
+          "text": "コネクションの確立には「3 ウェイハンドシェイク」という手順を使う。",
+          "cite": { "rfc": 9293, "section": "3.5" },
+          "quote": "The \"three-way handshake\" is the procedure used to establish a connection"
+        },
+        {
+          "text": "SYN を受けた側は、自分も SYN を送りつつ、受け取った SYN を確認応答する（いわゆる SYN/ACK）。",
+          "cite": { "rfc": 9293, "section": "3.5" },
+          "quote": "TCP Peer B sends a SYN and acknowledges the SYN it received from TCP Peer A"
+        },
+        {
+          "text": "https の URI でポートが省略されていれば、TCP の 443 番（HTTP over TLS 用に予約されたポート）が既定になる。",
+          "cite": { "rfc": 9110, "section": "4.2.2" },
+          "quote": "TCP port 443 (the reserved port for HTTP over TLS) is the default"
+        },
+        {
+          "text": "TLS が下の運び役に求めるのは、信頼性があり順序どおりに届くデータの流れだけである。",
+          "cite": { "rfc": 9846, "section": "1" },
+          "quote": "the only requirement from the underlying transport is a reliable, in-order data stream"
+        }
+      ],
+      "packet": {
+        "caption": "PC が送る SYN",
+        "layers": [
+          {
+            "node": "ethernet",
+            "fields": [
+              { "name": "宛先 MAC アドレス", "value": "00:00:5e:00:53:01", "meaning": "ルーターの MAC アドレス", "kind": "example" },
+              { "name": "EtherType", "value": "0x0800", "meaning": "中身は IPv4", "kind": "spec", "next": true, "cite": { "rfc": 894, "section": "whole" }, "quote": "The type field of the Ethernet frame must contain the value hexadecimal 0800." }
+            ]
+          },
+          {
+            "node": "ipv4",
+            "fields": [
+              { "name": "送信元アドレス", "value": "192.0.2.10", "meaning": "PC のアドレス", "kind": "example" },
+              { "name": "宛先アドレス", "value": "203.0.113.80", "meaning": "DNS で得た Web サーバーのアドレス", "kind": "example" },
+              { "name": "Protocol", "value": "6", "meaning": "中身は TCP（上位のプロトコルを表す番号で、6 が TCP）", "kind": "spec", "next": true, "cite": { "rfc": 8200, "section": "8.1" }, "quote": "identifies the upper-layer protocol (e.g., 6 for TCP or 17 for UDP)" }
+            ]
+          },
+          {
+            "node": "tcp",
+            "fields": [
+              { "name": "Source Port", "value": "49152", "meaning": "PC 側が選んだポート（例）", "kind": "example" },
+              { "name": "Destination Port", "value": "443", "meaning": "https の既定のポート（HTTP over TLS 用に予約されたポート）", "kind": "spec", "next": true, "cite": { "rfc": 9110, "section": "4.2.2" }, "quote": "TCP port 443 (the reserved port for HTTP over TLS) is the default" },
+              { "name": "SYN", "value": "1", "meaning": "シーケンス番号を同期する（接続を始める最初のセグメントで立てる）", "kind": "spec", "cite": { "rfc": 9293, "section": "3.1" }, "quote": "SYN: 1 bit Synchronize sequence numbers." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tls",
+      "title": "暗号化を始める（TLS 1.3）",
+      "nodes": ["tls13", "tcp", "ipv4", "ethernet"],
+      "messages": [
+        { "from": "pc", "to": "server", "label": "ClientHello", "note": "ALPN で h2 を申し出る。鍵共有の値（key_share）も載せる" },
+        { "from": "server", "to": "pc", "label": "ServerHello", "note": "鍵交換に応じる。ここから先のハンドシェイクは暗号化" },
+        { "from": "server", "to": "pc", "label": "{EncryptedExtensions}", "note": "ALPN の選択結果（h2）" },
+        { "from": "server", "to": "pc", "label": "{Certificate, CertificateVerify, Finished}", "note": "サーバーの認証とハンドシェイクの確認" },
+        { "from": "pc", "to": "server", "label": "{Finished}", "note": "これ以降、アプリケーションデータを送れる" }
+      ],
+      "body": "TCP の接続ができたら、PC は最初の TLS メッセージとして ClientHello を送り、ALPN 拡張で HTTP/2（h2）を使いたいと伝える。サーバーは ServerHello で鍵交換に応じ、それ以降のハンドシェイクメッセージは暗号化される。どのプロトコルを選んだかは暗号化された EncryptedExtensions で返り、互いの Finished を確かめるとアプリケーションデータを送れるようになる。",
+      "facts": [
+        {
+          "text": "クライアントがサーバーに初めて接続するとき、最初の TLS メッセージとして ClientHello を送らなければならない。",
+          "cite": { "rfc": 9846, "section": "4.2.2" },
+          "quote": "When a client first connects to a server, it is REQUIRED to send the ClientHello as its first TLS message."
+        },
+        {
+          "text": "ALPN 拡張の ProtocolNameList には、クライアントが使えるプロトコルを好みの順に並べる。",
+          "cite": { "rfc": 7301, "section": "3.1" },
+          "quote": "contains the list of protocols advertised by the client, in descending order of preference"
+        },
+        {
+          "text": "TLS 1.3 では、ALPN 拡張は ClientHello（CH）と EncryptedExtensions（EE）に入る。",
+          "cite": { "rfc": 9846, "section": "4.3" },
+          "quote": "application_layer_protocol_negotiation [RFC7301] | CH, EE"
+        },
+        {
+          "text": "ServerHello より後のハンドシェイクメッセージはすべて暗号化される。",
+          "cite": { "rfc": 9846, "section": "1.3" },
+          "quote": "All handshake messages after the ServerHello are now encrypted."
+        },
+        {
+          "text": "自分の Finished を送り、相手の Finished を受け取って検証すると、その接続でアプリケーションデータを送受信し始めてよい。",
+          "cite": { "rfc": 9846, "section": "4.5.3" },
+          "quote": "has received and validated the Finished message from its peer, it may begin to send and receive Application Data"
+        }
+      ],
+      "packet": {
+        "caption": "PC が送る ClientHello",
+        "layers": [
+          {
+            "node": "ethernet",
+            "fields": [
+              { "name": "宛先 MAC アドレス", "value": "00:00:5e:00:53:01", "meaning": "ルーターの MAC アドレス", "kind": "example" },
+              { "name": "EtherType", "value": "0x0800", "meaning": "中身は IPv4", "kind": "spec", "next": true, "cite": { "rfc": 894, "section": "whole" }, "quote": "The type field of the Ethernet frame must contain the value hexadecimal 0800." }
+            ]
+          },
+          {
+            "node": "ipv4",
+            "fields": [
+              { "name": "宛先アドレス", "value": "203.0.113.80", "meaning": "Web サーバーのアドレス", "kind": "example" },
+              { "name": "Protocol", "value": "6", "meaning": "中身は TCP（上位のプロトコルを表す番号で、6 が TCP）", "kind": "spec", "next": true, "cite": { "rfc": 8200, "section": "8.1" }, "quote": "identifies the upper-layer protocol (e.g., 6 for TCP or 17 for UDP)" }
+            ]
+          },
+          {
+            "node": "tcp",
+            "fields": [
+              { "name": "Destination Port", "value": "443", "meaning": "HTTP over TLS 用に予約されたポート。中身は TLS", "kind": "spec", "next": true, "cite": { "rfc": 9110, "section": "4.2.2" }, "quote": "TCP port 443 (the reserved port for HTTP over TLS) is the default" }
+            ]
+          },
+          {
+            "node": "tls13",
+            "fields": [
+              { "name": "type（レコードの ContentType）", "value": "22（handshake）", "meaning": "このレコードの中身はハンドシェイクメッセージ", "kind": "spec", "cite": { "rfc": 9846, "section": "5.1" }, "quote": "alert(21), handshake(22), application_data(23)," },
+              { "name": "msg_type（HandshakeType）", "value": "1（client_hello）", "meaning": "ClientHello であることを示す", "kind": "spec", "cite": { "rfc": 9846, "section": "4" }, "quote": "client_hello(1), server_hello(2)," },
+              { "name": "ALPN 拡張（protocol_name_list）", "value": "h2", "meaning": "使いたいプロトコルの一覧。この例では h2（TLS の上の HTTP/2）を挙げる。サーバーが h2 を選べば、TLS の中身は HTTP/2 になる", "kind": "spec", "next": true, "cite": { "rfc": 9113, "section": "3.2" }, "quote": "HTTP/2 over TLS uses the \"h2\" protocol identifier." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "http2",
+      "title": "ページを取得する（HTTP/2）",
+      "nodes": ["httpsem", "http2", "tls13", "tcp", "ipv4", "ethernet"],
+      "messages": [
+        { "from": "pc", "to": "server", "label": "コネクションプリフェイス + SETTINGS", "note": "HTTP/2 を使うことの最終確認" },
+        { "from": "server", "to": "pc", "label": "SETTINGS", "note": "サーバー側のプリフェイス（互いの SETTINGS に返す ACK は省略）" },
+        { "from": "pc", "to": "server", "label": "HEADERS（GET /）", "note": "新しいストリーム（この例ではストリーム 1）を開く" },
+        { "from": "server", "to": "pc", "label": "HEADERS（:status 200）", "note": "同じストリームで応答のヘッダ（ステータスは例）" },
+        { "from": "server", "to": "pc", "label": "DATA", "note": "ページの本文（HTML）" }
+      ],
+      "body": "ALPN で h2 に決まったので、TLS のハンドシェイクが終わると、PC とサーバーはそれぞれ HTTP/2 のコネクションプリフェイスを送る。PC は新しいストリームを開き、GET / を HEADERS フレーム 1 つで送る。サーバーは同じストリームで、応答のヘッダを HEADERS フレーム、本文を DATA フレームで返す。これらのフレームはすべて TLS のレコードとして暗号化されて流れる。",
+      "facts": [
+        {
+          "text": "TLS のネゴシエーションが終わったら、クライアントとサーバーはどちらもコネクションプリフェイスを送らなければならない。",
+          "cite": { "rfc": 9113, "section": "3.2" },
+          "quote": "Once TLS negotiation is complete, both the client and the server MUST send a connection preface"
+        },
+        {
+          "text": "クライアントのコネクションプリフェイスは \"PRI * HTTP/2.0\\r\\n\\r\\nSM\\r\\n\\r\\n\" という文字列で始まり、その後に SETTINGS フレームが続く。",
+          "cite": { "rfc": 9113, "section": "3.4" },
+          "quote": "the connection preface starts with the string \"PRI * HTTP/2.0\\r\\n\\r\\nSM\\r\\n\\r\\n\". This sequence MUST be followed by a SETTINGS frame"
+        },
+        {
+          "text": "クライアントが開くストリームには奇数のストリーム識別子を使わなければならない。",
+          "cite": { "rfc": 9113, "section": "5.1.1" },
+          "quote": "Streams initiated by a client MUST use odd-numbered stream identifiers"
+        },
+        {
+          "text": "本文のない GET リクエストは、1 つの HEADERS フレーム（と 0 個以上の CONTINUATION フレーム）で送られる。",
+          "cite": { "rfc": 9113, "section": "8.8.1" },
+          "quote": "no message content and is therefore transmitted as a single HEADERS frame"
+        },
+        {
+          "text": "サーバーは、リクエストと同じストリームで応答を送る。",
+          "cite": { "rfc": 9113, "section": "8.1" },
+          "quote": "A server sends an HTTP response on the same stream as the request."
+        }
+      ],
+      "packet": {
+        "caption": "PC が送る GET リクエスト（HEADERS フレーム）",
+        "layers": [
+          {
+            "node": "ethernet",
+            "fields": [
+              { "name": "宛先 MAC アドレス", "value": "00:00:5e:00:53:01", "meaning": "ルーターの MAC アドレス", "kind": "example" },
+              { "name": "EtherType", "value": "0x0800", "meaning": "中身は IPv4", "kind": "spec", "next": true, "cite": { "rfc": 894, "section": "whole" }, "quote": "The type field of the Ethernet frame must contain the value hexadecimal 0800." }
+            ]
+          },
+          {
+            "node": "ipv4",
+            "fields": [
+              { "name": "宛先アドレス", "value": "203.0.113.80", "meaning": "Web サーバーのアドレス", "kind": "example" },
+              { "name": "Protocol", "value": "6", "meaning": "中身は TCP（上位のプロトコルを表す番号で、6 が TCP）", "kind": "spec", "next": true, "cite": { "rfc": 8200, "section": "8.1" }, "quote": "identifies the upper-layer protocol (e.g., 6 for TCP or 17 for UDP)" }
+            ]
+          },
+          {
+            "node": "tcp",
+            "fields": [
+              { "name": "Destination Port", "value": "443", "meaning": "HTTP over TLS 用に予約されたポート。中身は TLS", "kind": "spec", "next": true, "cite": { "rfc": 9110, "section": "4.2.2" }, "quote": "TCP port 443 (the reserved port for HTTP over TLS) is the default" }
+            ]
+          },
+          {
+            "node": "tls13",
+            "fields": [
+              { "name": "opaque_type（外側の ContentType）", "value": "23（application_data）", "meaning": "暗号化されたレコードの外側の種別は常に 23。本当の種別は復号した中にある", "kind": "spec", "cite": { "rfc": 9846, "section": "5.2" }, "quote": "is always set to the value 23 (application_data) for outward compatibility" },
+              { "name": "〔ヘッダの欄ではない〕ハンドシェイクで合意した ALPN", "value": "h2", "meaning": "このレコードのどの欄にも書かれていない。ハンドシェイクで h2 に決まっているので、復号した中身は HTTP/2 のフレームとして扱う", "kind": "spec", "next": true, "cite": { "rfc": 9113, "section": "3.2" }, "quote": "HTTP/2 over TLS uses the \"h2\" protocol identifier." }
+            ]
+          },
+          {
+            "node": "http2",
+            "fields": [
+              { "name": "Type（フレームの種類）", "value": "0x01（HEADERS）", "meaning": "ストリームを開き、リクエストのヘッダ部分を運ぶ", "kind": "spec", "next": true, "cite": { "rfc": 9113, "section": "6.2" }, "quote": "The HEADERS frame (type=0x01) is used to open a stream" },
+              { "name": "Flags", "value": "END_STREAM, END_HEADERS", "meaning": "本文がなく、ヘッダもこのフレームで終わり", "kind": "spec", "cite": { "rfc": 9113, "section": "8.8.1" }, "quote": "The HEADERS frame in the following has both the END_HEADERS and END_STREAM flags set" },
+              { "name": "Stream Identifier", "value": "1", "meaning": "このリクエスト用のストリーム番号。クライアントが開くので奇数", "kind": "example" }
+            ]
+          },
+          {
+            "node": "httpsem",
+            "fields": [
+              { "name": ":method", "value": "GET", "meaning": "対象のリソースの現在の表現を転送してほしい", "kind": "spec", "cite": { "rfc": 9110, "section": "9.3.1" }, "quote": "The GET method requests transfer of a current selected representation for the target resource." },
+              { "name": ":scheme", "value": "https", "meaning": "開こうとしている URI のスキーム", "kind": "example" },
+              { "name": ":authority", "value": "example.com", "meaning": "開こうとしている URI のホスト", "kind": "example" },
+              { "name": ":path", "value": "/", "meaning": "URI にパスがないときは \"/\" を入れる決まり", "kind": "spec", "cite": { "rfc": 9113, "section": "8.3.1" }, "quote": "\"http\" or \"https\" URIs that do not contain a path component MUST include a value of '/'" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

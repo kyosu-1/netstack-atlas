@@ -844,5 +844,266 @@
   },
   "wifi|{\"ieee\":\"802.11\"}|": {
     "status": "ieee"
+  },
+  "scenario:https-h2|{\"rfc\":2131,\"section\":\"3.1\"}|The client broadcasts a DHCPDISCOVER message on its local physical subnet": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":2131,\"section\":\"3.1\"}|Each server may respond with a DHCPOFFER message": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":2131,\"section\":\"3.1\"}|The client broadcasts a DHCPREQUEST message that MUST include the 'server identifier' option to indicate which server it has selected": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":2131,\"section\":\"3.1\"}|commits the binding for the client to persistent storage and responds with a DHCPACK message": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":894,\"section\":\"whole\"}|the broadcast Ethernet address (of all binary ones, FF-FF-FF-FF-FF-FF hex)": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":894,\"section\":\"whole\"}|The type field of the Ethernet frame must contain the value hexadecimal 0800.": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":2131,\"section\":\"4.1\"}|must have the source address field in the IP header set to 0": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":2131,\"section\":\"4.4.1\"}|broadcasts the DHCPDISCOVER on the local hardware broadcast address to the 0xffffffff IP broadcast address": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":768,\"section\":\"whole\"}|This is protocol 17 (21 octal) when used in the Internet Protocol": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":951,\"section\":\"3\"}|The BOOTP protocol uses two reserved port numbers, 'BOOTP client' (68) and 'BOOTP server' (67).": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":2131,\"section\":\"4.1\"}|DHCP messages from a client to a server are sent to the 'DHCP server' port (67)": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":2132,\"section\":\"9.6\"}|1 DHCPDISCOVER 2 DHCPOFFER 3 DHCPREQUEST": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":2132,\"section\":\"3.5\"}|The router option specifies a list of IP addresses for routers on the client's subnet.": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":1122,\"section\":\"3\"}|If not, then the destination is accessible only through a gateway.": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":826,\"section\":\"whole\"}|It then causes this packet to be broadcast to all stations on the Ethernet cable": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":826,\"section\":\"whole\"}|Send the packet to the (new) target hardware address": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":7042,\"section\":\"B.1\"}|0x0806 Address Resolution Protocol (ARP)": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":826,\"section\":\"whole\"}|ares_op$REQUEST (= 1, high byte transmitted first) and ares_op$REPLY (= 2)": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":791,\"section\":\"2.3\"}|It is the task of higher level (i.e., host-to-host or application) protocols to make the mapping from names to addresses": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":2132,\"section\":\"3.8\"}|The domain name server option specifies a list of Domain Name System (STD 13, RFC 1035 [8]) name servers available to the client.": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":1034,\"section\":\"5.3.1\"}|move the resolution function out of the local machine and into a name server which supports recursive queries": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":1035,\"section\":\"4.2\"}|datagrams are preferred for queries due to their lower overhead and better performance": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":1035,\"section\":\"3.4.1\"}|ADDRESS A 32 bit Internet address.": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":1035,\"section\":\"4.2\"}|datagram access using UDP [RFC-768] on UDP port 53 (decimal)": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":1035,\"section\":\"3.2.2\"}|A 1 a host address": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":1035,\"section\":\"3.2.4\"}|IN 1 the Internet": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9293,\"section\":\"3.5\"}|The \"three-way handshake\" is the procedure used to establish a connection": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9293,\"section\":\"3.5\"}|TCP Peer B sends a SYN and acknowledges the SYN it received from TCP Peer A": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9110,\"section\":\"4.2.2\"}|TCP port 443 (the reserved port for HTTP over TLS) is the default": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9846,\"section\":\"1\"}|the only requirement from the underlying transport is a reliable, in-order data stream": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":8200,\"section\":\"8.1\"}|identifies the upper-layer protocol (e.g., 6 for TCP or 17 for UDP)": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9293,\"section\":\"3.1\"}|SYN: 1 bit Synchronize sequence numbers.": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9846,\"section\":\"4.2.2\"}|When a client first connects to a server, it is REQUIRED to send the ClientHello as its first TLS message.": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":7301,\"section\":\"3.1\"}|contains the list of protocols advertised by the client, in descending order of preference": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9846,\"section\":\"4.3\"}|application_layer_protocol_negotiation [RFC7301] | CH, EE": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9846,\"section\":\"1.3\"}|All handshake messages after the ServerHello are now encrypted.": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9846,\"section\":\"4.5.3\"}|has received and validated the Finished message from its peer, it may begin to send and receive Application Data": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9846,\"section\":\"5.1\"}|alert(21), handshake(22), application_data(23),": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9846,\"section\":\"4\"}|client_hello(1), server_hello(2),": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9113,\"section\":\"3.2\"}|HTTP/2 over TLS uses the \"h2\" protocol identifier.": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9113,\"section\":\"3.2\"}|Once TLS negotiation is complete, both the client and the server MUST send a connection preface": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9113,\"section\":\"3.4\"}|the connection preface starts with the string \"PRI * HTTP/2.0\\r\\n\\r\\nSM\\r\\n\\r\\n\". This sequence MUST be followed by a SETTINGS frame": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9113,\"section\":\"5.1.1\"}|Streams initiated by a client MUST use odd-numbered stream identifiers": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9113,\"section\":\"8.8.1\"}|no message content and is therefore transmitted as a single HEADERS frame": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9113,\"section\":\"8.1\"}|A server sends an HTTP response on the same stream as the request.": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9846,\"section\":\"5.2\"}|is always set to the value 23 (application_data) for outward compatibility": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9113,\"section\":\"6.2\"}|The HEADERS frame (type=0x01) is used to open a stream": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9113,\"section\":\"8.8.1\"}|The HEADERS frame in the following has both the END_HEADERS and END_STREAM flags set": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9110,\"section\":\"9.3.1\"}|The GET method requests transfer of a current selected representation for the target resource.": {
+    "status": "verified"
+  },
+  "scenario:https-h2|{\"rfc\":9113,\"section\":\"8.3.1\"}|\"http\" or \"https\" URIs that do not contain a path component MUST include a value of '/'": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9114,\"section\":\"3.1.1\"}|An HTTP origin can advertise the availability of an equivalent HTTP/3 endpoint via the Alt-Svc HTTP response header field": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":7838,\"section\":\"3\"}|This indicates the \"h2\" protocol ([RFC7540]) on the same host using the indicated port 8000.": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9114,\"section\":\"3.1\"}|Servers MAY serve HTTP/3 on any UDP port; an alternative service advertisement always includes an explicit port": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9114,\"section\":\"3.1.1\"}|a client MAY attempt to establish a QUIC connection to the indicated host and port": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":7838,\"section\":\"3\"}|Alt-Svc header fields remain valid in responses delivered over HTTP/2": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":894,\"section\":\"whole\"}|The type field of the Ethernet frame must contain the value hexadecimal 0800.": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":8200,\"section\":\"8.1\"}|identifies the upper-layer protocol (e.g., 6 for TCP or 17 for UDP)": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9110,\"section\":\"4.2.2\"}|TCP port 443 (the reserved port for HTTP over TLS) is the default": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9846,\"section\":\"5.2\"}|is always set to the value 23 (application_data) for outward compatibility": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9113,\"section\":\"3.2\"}|HTTP/2 over TLS uses the \"h2\" protocol identifier.": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9113,\"section\":\"6.2\"}|The HEADERS frame (type=0x01) is used to open a stream (Section 5.1), and additionally carries a field block fragment.": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9110,\"section\":\"15.3.1\"}|The 200 (OK) status code indicates that the request has succeeded.": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9114,\"section\":\"3.1.1\"}|using the \"h3\" ALPN token": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9000,\"section\":\"7\"}|QUIC relies on a combined cryptographic and transport handshake to minimize connection establishment latency": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9000,\"section\":\"7.1\"}|the first packet is of type Initial, with packet number 0, and contains a CRYPTO frame carrying the ClientHello": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9001,\"section\":\"3\"}|instead of carrying TLS records over QUIC (as with TCP), TLS handshake and alert messages are carried directly over the QUIC transport": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9000,\"section\":\"14.1\"}|expand the payload of all UDP datagrams carrying Initial packets to at least the smallest allowed maximum datagram size of 1200 bytes": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9001,\"section\":\"8.2\"}|QUIC transport parameters are carried in a TLS extension.": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":768,\"section\":\"whole\"}|This is protocol 17 (21 octal) when used in the Internet Protocol": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9000,\"section\":\"17.2\"}|is set to 1 for long headers": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9000,\"section\":\"17.2.2\"}|An Initial packet uses long headers with a type value of 0x00.": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9000,\"section\":\"7\"}|The version of QUIC defined in this document is identified as 0x00000001": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9000,\"section\":\"19.6\"}|A CRYPTO frame (type=0x06) is used to transmit cryptographic handshake messages.": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9846,\"section\":\"4\"}|client_hello(1), server_hello(2),": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9001,\"section\":\"8.2\"}|quic_transport_parameters(0x39)": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9114,\"section\":\"3.2\"}|HTTP/3 support is indicated by selecting the ALPN token \"h3\" in the TLS handshake": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9000,\"section\":\"17.2\"}|Once 1-RTT keys are available, a sender switches to sending packets using the short header": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9114,\"section\":\"4.1\"}|A client sends an HTTP request on a request stream, which is a client-initiated bidirectional QUIC stream": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9114,\"section\":\"4.1\"}|the header section, including message control data, sent as a single HEADERS frame": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9113,\"section\":\"1\"}|TCP head-of-line blocking is not addressed by this protocol": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9114,\"section\":\"2\"}|one stream that is blocked or suffers packet loss does not prevent progress on other streams": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9000,\"section\":\"17.3.1\"}|The most significant bit (0x80) of byte 0 is set to 0 for the short header.": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9000,\"section\":\"19.8\"}|the set of values from 0x08 to 0x0f": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9114,\"section\":\"6.1\"}|the client's first request occurs on QUIC stream 0": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9114,\"section\":\"7.2.2\"}|The HEADERS frame (type=0x01) is used to carry an HTTP field section that is encoded using QPACK.": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9110,\"section\":\"9.3.1\"}|The GET method requests transfer of a current selected representation for the target resource.": {
+    "status": "verified"
+  },
+  "scenario:https-h3|{\"rfc\":9114,\"section\":\"4.3.1\"}|\"http\" or \"https\" URIs that do not contain a path component MUST include a value of / (ASCII 0x2f)": {
+    "status": "verified"
   }
 }
