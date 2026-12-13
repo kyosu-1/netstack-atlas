@@ -5,23 +5,27 @@
 
   // 時系列図。登場人物ごとの縦線と、メッセージの矢印。ラベルは折り返せるよう HTML で組む
   function sequenceHtml(sc, step, U) {
-    const actors = sc.actors, N = actors.length;
+    const actors = sc.actors;
     const col = (id) => actors.findIndex((a) => a.id === id);
     const msgs = step.messages || [];
     const involved = new Set(msgs.flatMap((m) => [m.from, m.to]));
-    const pct = (k) => ((k + 0.5) / N) * 100;
+    // そのステップに関わらない登場人物の列は細くして、矢印と文字に幅を回す
+    const w = actors.map((a) => (involved.has(a.id) ? 1 : 0.55));
+    const W = w.reduce((x, y) => x + y, 0);
+    const pct = (k) => ((w.slice(0, k).reduce((x, y) => x + y, 0) + w[k] / 2) / W) * 100;
     const lifelines = actors.map((a, k) => `<span class="life${involved.has(a.id) ? " on" : ""}" style="left:${pct(k)}%"></span>`).join("");
     const head = actors.map((a) => `<span class="actor${involved.has(a.id) ? " on" : ""}">${U.esc(a.name)}</span>`).join("");
     const rows = msgs.map((m) => {
       const a = col(m.from), b = col(m.to);
       const left = pct(Math.min(a, b)), width = Math.abs(pct(b) - pct(a));
       const dir = b >= a ? "right" : "left";
+      // 補足は矢印の幅に押し込めず、図の全幅で矢印のすぐ下に置く
       return `<li class="seq-row"><div class="seq-msg ${dir}" style="margin-left:${left}%;width:${width}%">
-        <span class="seq-label">${U.esc(m.label)}</span><span class="seq-arrow"></span>
-        ${m.note ? `<span class="seq-note">${U.esc(m.note)}</span>` : ""}</div></li>`;
+        <span class="seq-label">${U.esc(m.label)}</span><span class="seq-arrow"></span></div>
+        ${m.note ? `<p class="seq-note">${U.esc(m.note)}</p>` : ""}</li>`;
     }).join("");
     const label = "時系列図：" + msgs.map((m) => `${name(sc, m.from)}から${name(sc, m.to)}へ ${m.label}`).join("、");
-    return `<div class="seq" role="img" aria-label="${U.esc(label)}" style="--n:${N}">
+    return `<div class="seq" role="img" aria-label="${U.esc(label)}" style="--cols:${w.map((x) => x + "fr").join(" ")}">
       <div class="seq-head">${head}</div>
       <div class="seq-body">${lifelines}<ol class="seq-rows">${rows}</ol></div></div>`;
   }

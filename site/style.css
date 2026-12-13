@@ -230,21 +230,21 @@ details.quote blockquote { margin: 6px 0 0; padding: 6px 10px; background: var(-
 .panel .step-count + h2 { margin-top: 0; }
 .seq-wrap { margin: 12px 0 4px; overflow-x: auto; background: var(--surface); }
 .seq { min-width: 300px; font-size: 12px; }
-.seq-head { display: grid; grid-template-columns: repeat(var(--n), 1fr); text-align: center; }
-.seq .actor { color: var(--muted); font-size: 11.5px; line-height: 1.3; padding: 0 2px 6px; }
+.seq-head { display: grid; grid-template-columns: var(--cols); text-align: center; }
+.seq .actor { color: var(--muted); font-size: 11.5px; line-height: 1.3; padding: 0 2px 6px; word-break: keep-all; overflow-wrap: anywhere; }
 .seq .actor.on { color: var(--ink); font-weight: 700; }
 .seq-body { position: relative; padding: 4px 0 8px; }
 .seq .life { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--rule); }
 .seq .life.on { border-left: 1px solid #9aa7b2; }
 .seq-rows { list-style: none; margin: 0; padding: 0; position: relative; }
-.seq-row { padding: 5px 0; }
+.seq-row { padding: 6px 0; }
 .seq-msg { position: relative; text-align: center; }
-.seq-label { display: block; font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 1.35; padding: 0 4px 3px; overflow-wrap: anywhere; background: color-mix(in srgb, var(--surface) 85%, transparent); }
+.seq-label { display: block; font-family: var(--mono); font-size: 11px; font-weight: 500; line-height: 1.35; padding: 0 4px 3px; word-break: keep-all; overflow-wrap: anywhere; background: color-mix(in srgb, var(--surface) 85%, transparent); }
 .seq-arrow { display: block; position: relative; height: 0; border-top: 1.6px solid var(--ink); margin: 0 3px; }
 .seq-msg.right .seq-arrow::after, .seq-msg.left .seq-arrow::after { content: ""; position: absolute; top: -5px; border: 4.5px solid transparent; }
 .seq-msg.right .seq-arrow::after { right: -2px; border-left: 7px solid var(--ink); border-right: 0; }
 .seq-msg.left .seq-arrow::after { left: -2px; border-right: 7px solid var(--ink); border-left: 0; }
-.seq-note { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.35; padding-top: 3px; }
+.seq-note { position: relative; margin: 5px 6px 0; padding: 4px 8px; font-size: 11.5px; line-height: 1.5; color: #3d4852; background: var(--paper); border-radius: 4px; }
 .step-body { font-size: 14.5px; }
 
 /* パケットの断面 */
