@@ -17,6 +17,10 @@
       <h1>netstack-atlas</h1>
       <p class="lede">ネットワークのプロトコルを、<strong>何の上に乗って運ばれるか</strong>で積んだ地図</p>
     </div>
+    <nav class="modes" aria-label="表示の切り替え">
+      <a id="mode-map" href="#/">地図</a>
+      <a id="mode-scenario" href="#/">シナリオ</a>
+    </nav>
     <div class="tools">
       <label class="search">
         <span class="visually-hidden">プロトコルを探す</span>
@@ -30,6 +34,7 @@
   <main class="layout">
     <section class="map-wrap" aria-label="プロトコルの地図">
       <div id="map" class="map"></div>
+      <nav id="steps" class="steps" aria-label="シナリオのステップ" hidden></nav>
       <div class="legend" aria-label="凡例">
         <div class="legend-group" id="role-legend"></div>
         <div class="legend-group lines">
@@ -57,12 +62,17 @@
     <p>点線で囲んだ「メモ」と「先に読むと良い順」は解釈です。事実と同じ扱いはしていません。</p>
     <p>「置き換えた・更新した」の関係は手で書かず、RFC Editor の公式索引から自動で生成しています。</p>
 
+    <h3>シナリオ</h3>
+    <p>「シナリオ」では、実際の通信を 1 ステップずつ追えます。各ステップで、地図上の関わるプロトコルが光り、誰が誰に何を送るかを時系列図で示します。「パケットを割って見る」を開くと、そのステップで送られる 1 パケットを外側から順に割り、各層のヘッダで「次に中身を渡す相手」を決める欄（EtherType・プロトコル番号・ポートなど）を強調します。</p>
+    <p>断面の値は 2 種類に分けています。「仕様で決まる値」は出典つきで原文と照合済みです。「例」の値（IP アドレス・MAC アドレス・ドメインなど）は、文書用に予約された値（192.0.2.0/24、2001:db8::/32、example.com など）を使っています。</p>
+
     <h3>引用と権利</h3>
     <p>RFC からの引用は IETF Trust Legal Provisions に基づき、改変せず RFC 番号を明記して掲載しています。要約・地図・メモはこのサイト独自のものです。誤りを見つけたら GitHub の Issue で教えてください。</p>
     <p><a href="https://github.com/kyosu-1/netstack-atlas">ソースコードとデータ（GitHub）</a></p>
   </dialog>
 
   <script src="data.js"></script>
+  <script src="scenario.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

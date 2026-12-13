@@ -142,17 +142,69 @@
   const panel = document.getElementById("panel");
   let current = null;
   function go(id) { location.hash = id ? `#/${id}` : "#/"; }
+  const stepsEl = document.getElementById("steps");
+  const scenarios = A.scenarios || [];
   function fromHash() {
-    const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-    select(byId.has(id) ? id : null);
+    const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    const m = h.match(/^scenario\/([^/]+)(?:\/(\d+))?$/);
+    if (m && scenarios.length && window.ATLAS_SCENARIO) { showScenario(m[1], Number(m[2] || 1)); return; }
+    leaveScenario();
+    select(byId.has(h) ? h : null);
+  }
+
+  // ---------- シナリオ表示 ----------
+  function showScenario(id, n) {
+    const sc = scenarios.find((x) => x.id === id) || scenarios[0];
+    const step = Math.min(Math.max(1, n || 1), sc.steps.length);
+    if (sc.id !== id || step !== n) { history.replaceState(null, "", `#/scenario/${sc.id}/${step}`); }
+    document.body.classList.add("mode-scenario");
+    setModeTabs("scenario", sc.id);
+    current = null;
+    stepsEl.hidden = false;
+    window.ATLAS_SCENARIO.render(panel, stepsEl, sc, step - 1);
+    highlightNodes(sc.steps[step - 1].nodes || []);
+    panel.scrollTop = 0;
+  }
+  function leaveScenario() {
+    if (!document.body.classList.contains("mode-scenario")) { setModeTabs("map"); return; }
+    document.body.classList.remove("mode-scenario");
+    stepsEl.hidden = true;
+    stepsEl.innerHTML = "";
+    setModeTabs("map");
+  }
+  function setModeTabs(mode, scenarioId) {
+    const mapTab = document.getElementById("mode-map"), scTab = document.getElementById("mode-scenario");
+    if (!mapTab || !scTab) return;
+    mapTab.toggleAttribute("aria-current", mode === "map");
+    scTab.toggleAttribute("aria-current", mode === "scenario");
+    if (scenarios.length) scTab.href = `#/scenario/${scenarioId || scenarios[0].id}/1`;
+    else scTab.hidden = true;
+  }
+  function clearMarks() {
+    for (const g of nodeEls.values()) g.classList.remove("is-selected", "is-below", "is-above", "is-related");
+    for (const e of edgeEls) e.el.classList.remove("is-chain", "is-up", "is-related", "flow");
+  }
+  function highlightNodes(ids) {
+    const set = new Set(ids);
+    clearMarks();
+    svg.classList.toggle("has-selection", set.size > 0);
+    for (const id of set) nodeEls.get(id)?.classList.add("is-below");
+    for (const e of edgeEls) if (e.type === "ridesOn" && set.has(e.from) && set.has(e.to)) e.el.classList.add("is-chain", "flow");
+    // 狭い画面では、光らせたノードの範囲が見えるように地図を横に寄せる
+    const els = [...set].map((id) => nodeEls.get(id)).filter(Boolean);
+    if (els.length && mapEl.scrollWidth > mapEl.clientWidth) {
+      const rs = els.map((g) => g.getBoundingClientRect()), m = mapEl.getBoundingClientRect();
+      const mid = (Math.min(...rs.map((r) => r.left)) + Math.max(...rs.map((r) => r.right))) / 2;
+      // 読み込み直後は滑らかなスクロールが効かないことがあるので、初回は即座に寄せる
+      mapEl.scrollBy({ left: mid - (m.left + m.width / 2), behavior: booted ? "smooth" : "auto" });
+    }
   }
   window.addEventListener("hashchange", fromHash);
 
   function select(id) {
     current = id;
     svg.classList.toggle("has-selection", !!id);
-    for (const g of nodeEls.values()) g.classList.remove("is-selected", "is-below", "is-above", "is-related");
-    for (const e of edgeEls) e.el.classList.remove("is-chain", "is-up", "is-related", "flow");
+    clearMarks();
     if (!id) { renderIntro(); return; }
     const below = closure(id, ridesOn), above = closure(id, carries);
     nodeEls.get(id)?.classList.add("is-selected");
@@ -172,7 +224,7 @@
     // 狭い画面で地図が横に流れているときは、選んだノードを中央に寄せる
     if (mapEl.scrollWidth > mapEl.clientWidth) {
       const r = nodeEls.get(id).getBoundingClientRect(), m = mapEl.getBoundingClientRect();
-      mapEl.scrollBy({ left: r.left + r.width / 2 - (m.left + m.width / 2), behavior: "smooth" });
+      mapEl.scrollBy({ left: r.left + r.width / 2 - (m.left + m.width / 2), behavior: booted ? "smooth" : "auto" });
     }
   }
 
@@ -333,7 +385,9 @@
           <div class="stat"><b>${s.facts}</b><span>出典つきの事実</span></div>
           <div class="stat"><b>${s.verified}</b><span>原文と照合済み</span></div>
         </div>
-        <h3>ここから始める</h3>
+        ${scenarios.length ? `<h3>実際の通信を順に追う</h3>
+        <div class="starts">${scenarios.map((sc) => `<button class="start" data-go="scenario/${esc(sc.id)}/1">${esc(sc.title)}<small>${esc(sc.summary)}</small></button>`).join("")}</div>` : ""}
+        <h3>地図をたどる</h3>
         <div class="starts">
           ${byId.has("http3") ? `<button class="start" data-go="http3">HTTP/3 から下をたどる<small>HTTP/3 → QUIC → UDP → IP → リンク。TCP を使わない Web</small></button>` : ""}
           ${byId.has("bgp") ? `<button class="start" data-go="bgp">BGP と OSPF を見比べる<small>同じ経路制御でも、運ばれ方がまったく違う</small></button>` : ""}
@@ -343,10 +397,19 @@
       </div>`;
   }
 
-  panel.addEventListener("click", (ev) => {
+  const clickGo = (ev) => {
     const t = ev.target.closest("[data-go]");
-    if (t) go(t.dataset.go || null);
-  });
+    if (t) { ev.preventDefault(); go(t.dataset.go || null); }
+  };
+  panel.addEventListener("click", clickGo);
+  stepsEl.addEventListener("click", clickGo);
 
+  window.ATLAS_UI = {
+    go, esc, citeHtml, nodeLink,
+    nodeName: (id) => byId.get(id)?.name ?? id,
+    roleColor: (id) => ROLE[byId.get(id)?.role]?.color ?? "var(--base)",
+  };
+  let booted = false;
   fromHash();
+  booted = true;
 })();
